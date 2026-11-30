@@ -134,6 +134,7 @@ export function Projects({ narrow }: { narrow: boolean }) {
                 <span className="project-role-name">{p.role}</span>
               </div>
             )}
+            {(p.live || p.github) && (
             <div className="project-links">
               {p.live && (
                 <a href={p.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {p.liveLabel}</a>
@@ -142,6 +143,7 @@ export function Projects({ narrow }: { narrow: boolean }) {
                 <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-github">GitHub</a>
               )}
             </div>
+            )}
             {!hasBiz && (
               <div className="project-challenge">
                 <span className="label"><b>{challengeLabel}</b></span>
