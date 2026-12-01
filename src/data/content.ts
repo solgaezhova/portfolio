@@ -496,7 +496,19 @@ export const QUOTES: Quote[] = [
     "name": "Dan Garvin",
     "initials": "DG",
     "role": "Consulting Application System Engineer, HCA Healthcare",
-    "text": "What sets Olya apart is her rare combination of big-picture thinking and meticulous execution. Her UI/UX instincts are second to none; she consistently creates solutions that are intuitive, elegant, and user-centered-even when the underlying problem is highly complex. Working with her, I saw firsthand how her design decisions elevated not just the interface, but the entire product experience."
+    "text": "What sets Olya apart is her rare combination of big-picture thinking and meticulous execution. Her UI/UX instincts are second to none; she consistently creates solutions that are intuitive, elegant, and user-centered-even when the underlying problem is highly complex."
+  },
+  {
+    "name": "Randi Eichenbaum",
+    "initials": "RE",
+    "role": "Client · Building a digital companion for hereditary cancer risk (MOTA)",
+    "text": "Olya did a tremendous job helping refine a key community-building feature for us on MOTA (mota.care). She took a thoughtful, thorough approach that was both user-centric and helped push our business objectives forward. Her work was not only tremendously helpful in getting us to focus our efforts but also yielded the right outcomes in our funnel."
+  },
+  {
+    "name": "Hamid Bahrevar",
+    "initials": "HB",
+    "role": "Senior SQL Server Database Developer · Data Integration Engineer",
+    "text": "From the moment Olya joined our team, she made an immediate impact. Olya is creative, exceptionally talented in UI/UX design, and a strong developer. Every product she touches becomes more intuitive, polished, visually engaging, and effective for the end user. Any organization would be fortunate to have Olya on their team."
   }
 ];
 
