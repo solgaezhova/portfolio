@@ -162,6 +162,8 @@ export const PROJECTS: Project[] = [
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
+    "live": "https://practice-info-card.figma.site/",
+    "liveLabel": "Interactive prototype",
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [
       "Figma Make",
@@ -324,12 +326,15 @@ export const PROJECTS: Project[] = [
     "title": "Healthcare Market Dashboard",
     "kicker": "PERSONAL · CONCEPT · DESIGN",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
+    "live": "https://solgaezhova.github.io/market-dashboard/",
+    "liveLabel": "Interactive demo",
     "challenge": "Designed as a personal concept to explore how healthcare leaders could monitor multi-clinic performance in one view, with a focus on prioritizing exceptions and trends.",
     "stack": [
       "Figma",
       "UI/UX Design",
       "Data Visualization",
-      "Dashboard Design"
+      "Dashboard Design",
+      "Claude Code"
     ],
     "impactLabel": "KEY FEATURES",
     "impact": [
