@@ -496,7 +496,7 @@ export const QUOTES: Quote[] = [
     "name": "Dan Garvin",
     "initials": "DG",
     "role": "Consulting Application System Engineer, HCA Healthcare",
-    "text": "What sets Olya apart is her rare combination of big-picture thinking and meticulous execution. Her UI/UX instincts are second to none; she consistently creates solutions that are intuitive, elegant, and user-centered-even when the underlying problem is highly complex."
+    "text": "What sets Olya apart is her rare combination of big-picture thinking and meticulous execution. Her UI/UX instincts are second to none; she consistently creates solutions that are intuitive, elegant, and user-centered-even when the underlying problem is highly complex. Working with her, I saw firsthand how her design decisions elevated not just the interface, but the entire product experience."
   },
   {
     "name": "Randi Eichenbaum",
