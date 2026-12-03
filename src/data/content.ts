@@ -306,7 +306,8 @@ export const PROJECTS: Project[] = [
       {
         "caption": "Interactive dashboard with trends, data tables, and dark mode",
         "video": "/videos/project3-recording.mp4",
-        "poster": project3Screenshot1DashboardLight
+        "poster": project3Screenshot3DashboardDark,
+        "posterDark": project3Screenshot1DashboardLight
       },
       {
         "caption": "Light mode - metric cards (patients, wait time, exam rooms, staff) and patient trend chart",

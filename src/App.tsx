@@ -29,7 +29,7 @@ export default function App() {
       <Stats vw={vw} wide={wide} />
       <About wide={wide} />
       <Philosophy />
-      <Projects narrow={!wide} />
+      <Projects narrow={!wide} theme={theme} />
       <Skills wide={wide} />
       <Articles vw={vw} />
       <Testimonials />

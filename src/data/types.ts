@@ -15,6 +15,8 @@ export interface ProjectMedia {
   /** Video URL; `poster` is used as its thumbnail and to size the frame. */
   video?: string;
   poster?: string;
+  /** Poster to use instead in dark mode. */
+  posterDark?: string;
 }
 
 export interface Project {
