@@ -4,9 +4,8 @@
 .hero-copy { position: relative; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .hero-name { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(48px, 6.6vw, 96px); line-height: .9; letter-spacing: -.045em; }
 .hero-name-accent { background-image: linear-gradient(100deg, oklch(0.6 0.11 190), oklch(0.52 0.19 258)); }
-.hero-roles { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.hero-title-pill { padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--on-dark); font-weight: 500; font-size: 15px; }
-.hero-role { font-family: var(--display); font-size: 24px; font-weight: 500; color: var(--teal); min-width: 180px; }
+/* Job title above the name, in the same style as the section labels. */
+.hero-title { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; color: var(--teal); margin-bottom: -4px; }
 .hero-lede { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); max-width: 30ch; text-wrap: pretty; }
 .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-cta-primary, .hero-cta-secondary { display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 15px; }
