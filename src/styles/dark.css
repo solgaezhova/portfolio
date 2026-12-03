@@ -53,6 +53,11 @@
 /* Metric cards */
 :root[data-theme='dark'] .stat-front { background: linear-gradient(140deg, color-mix(in oklch, var(--tint) 22%, var(--white)), var(--white) 60%); border-color: var(--line); }
 :root[data-theme='dark'] .stat-hint { color: var(--muted); }
+/* Flipped cards: white with dark text in dark mode (dark navy in light mode). */
+:root[data-theme='dark'] .stat-back { background: oklch(0.995 0 0); color: oklch(0.22 0.025 245); }
+:root[data-theme='dark'] .stat-back-item { color: oklch(0.35 0.02 245); }
+:root[data-theme='dark'] .stat-back-item > span { background: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .stat-back-outcome { border-top-color: oklch(0.9 0.015 215); color: oklch(0.42 0.08 195); }
 
 /* About */
 :root[data-theme='dark'] .about { background: var(--section-alt); }
