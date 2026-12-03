@@ -30,9 +30,12 @@
 :root[data-theme='dark'] .nav-contact,
 :root[data-theme='dark'] .nav-contact:hover,
 :root[data-theme='dark'] .nav-drawer-contact { color: var(--on-dark); }
-:root[data-theme='dark'] .nav-menu-btn,
-:root[data-theme='dark'] .nav-theme-btn { border-color: var(--line); }
+:root[data-theme='dark'] .nav-menu-btn { border-color: var(--line); }
+/* The nav's sun (switch to light) button: neutral outline like Menu, teal icon. */
+:root[data-theme='dark'] .nav-theme-btn { border-color: var(--line); color: var(--teal); }
 :root[data-theme='dark'] .nav-theme-btn:hover { border-color: var(--teal); }
+/* Hero sun button: teal icon too, outline stays like the email button. */
+:root[data-theme='dark'] .hero-cta-secondary.hero-theme-btn { color: var(--teal); }
 :root[data-theme='dark'] .nav-drawer-link { border-bottom-color: var(--line); color: var(--ink); }
 
 /* Hero */
