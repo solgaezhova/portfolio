@@ -1,3 +1,5 @@
+import type { Theme } from '../hooks/useTheme';
+import { ThemeToggle } from './ThemeToggle';
 import './Nav.css';
 
 const LINKS = [
@@ -12,9 +14,11 @@ interface Props {
   menuOpen: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
+  theme: Theme;
+  onToggleTheme: () => void;
 }
 
-export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu }: Props) {
+export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, theme, onToggleTheme }: Props) {
   return (
     <nav className="nav">
       <div className="nav-bar">
@@ -22,6 +26,7 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu }: Props) {
           <span className="nav-logo">OE</span>
           Olya Ezhova
         </a>
+        <div className="nav-actions">
         {wide ? (
           <div className="nav-links">
             {LINKS.map(l => (
@@ -36,6 +41,8 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu }: Props) {
             {menuOpen ? 'Close' : 'Menu'}
           </button>
         )}
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        </div>
       </div>
       {!wide && menuOpen && (
         <div className="nav-drawer">

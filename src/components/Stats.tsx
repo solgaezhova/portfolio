@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { STATS } from '../data/content';
 import type { StatFormat } from '../data/types';
 import { useCountUp } from '../hooks/useCountUp';
@@ -40,7 +40,7 @@ export function Stats({ vw, wide }: { vw: number; wide: boolean }) {
               }}
             >
               <div className="stat-inner" style={{ transform: `rotateY(${flipped ? '180deg' : '0deg'})` }}>
-                <div className="stat-front" style={{ background: `linear-gradient(140deg,${TINTS[i]},oklch(0.995 0 0) 60%)` }}>
+                <div className="stat-front" style={{ '--tint': TINTS[i] } as CSSProperties}>
                   <span className="stat-bar" style={{ background: ACCENTS[i] }} />
                   <span className="stat-value">{format(Math.round(s.value * t), s.format)}</span>
                   <span className="stat-label">{s.label}</span>

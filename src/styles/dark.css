@@ -1,0 +1,120 @@
+/*
+ * Dark theme. Activated by <html data-theme="dark"> (see index.html and useTheme).
+ * Swaps the shared tokens, then overrides the few component colours that are set directly.
+ * Laptop frames, screenshots, card backs and the contact footer keep their own colours.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: oklch(0.24 0.018 245);
+  --ink: oklch(0.96 0.006 220);
+  --white: oklch(0.29 0.02 245);
+  --on-dark: oklch(0.22 0.02 245);
+  --teal: oklch(0.8 0.1 190);
+  --blue: oklch(0.74 0.15 258);
+  --body: oklch(0.87 0.01 230);
+  --muted: oklch(0.83 0.01 230);
+  --line: oklch(0.38 0.02 240);
+  --section-alt: oklch(0.27 0.02 240);
+  --faint: oklch(0.78 0.012 235);
+}
+
+/* :where keeps this below component link styles in specificity. */
+:where(:root[data-theme='dark']) a { color: var(--blue); }
+:root[data-theme='dark'] .label { color: var(--faint); }
+
+/* Nav */
+:root[data-theme='dark'] .nav { background: oklch(0.24 0.018 245 / .8); border-bottom-color: var(--line); }
+:root[data-theme='dark'] .nav-brand { color: var(--ink); }
+:root[data-theme='dark'] .nav-link { color: var(--muted); }
+:root[data-theme='dark'] .nav-link:hover { background: oklch(0.34 0.025 240); color: var(--ink); }
+:root[data-theme='dark'] .nav-contact,
+:root[data-theme='dark'] .nav-contact:hover,
+:root[data-theme='dark'] .nav-drawer-contact { color: var(--on-dark); }
+:root[data-theme='dark'] .nav-menu-btn,
+:root[data-theme='dark'] .nav-theme-btn { border-color: var(--line); }
+:root[data-theme='dark'] .nav-theme-btn:hover { border-color: var(--teal); }
+:root[data-theme='dark'] .nav-drawer-link { border-bottom-color: var(--line); color: var(--ink); }
+
+/* Hero */
+:root[data-theme='dark'] .hero-glow { background: radial-gradient(circle, oklch(0.45 0.09 200 / .35), transparent 65%); }
+:root[data-theme='dark'] .hero-name-accent { background-image: linear-gradient(100deg, oklch(0.78 0.12 190), oklch(0.72 0.16 258)); }
+:root[data-theme='dark'] .hero-cta-primary,
+:root[data-theme='dark'] .hero-cta-primary:hover { color: var(--on-dark); }
+:root[data-theme='dark'] .hero-cta-secondary { border-color: var(--line); color: var(--ink); }
+:root[data-theme='dark'] .hero-cta-secondary:hover { border-color: var(--teal); color: var(--teal); }
+:root[data-theme='dark'] .hero-visual-glow { background: radial-gradient(closest-side, oklch(0.55 0.1 200 / .35), transparent); }
+/* Screenshots are light, so their screens stay white. */
+:root[data-theme='dark'] .hero-laptop-screen,
+:root[data-theme='dark'] .laptop-screen,
+:root[data-theme='dark'] .laptop-screen img,
+:root[data-theme='dark'] .laptop-screen video { background: oklch(0.995 0 0); }
+:root[data-theme='dark'] .hero-laptop-shadow { background: oklch(0.05 0.02 240 / .6); }
+
+/* Metric cards */
+:root[data-theme='dark'] .stat-front { background: linear-gradient(140deg, color-mix(in oklch, var(--tint) 22%, var(--white)), var(--white) 60%); border-color: var(--line); }
+:root[data-theme='dark'] .stat-hint { color: var(--muted); }
+/* Flipped cards: white with dark text in dark mode (dark navy in light mode). */
+:root[data-theme='dark'] .stat-back { background: oklch(0.995 0 0); color: oklch(0.22 0.025 245); }
+:root[data-theme='dark'] .stat-back-item { color: oklch(0.35 0.02 245); }
+:root[data-theme='dark'] .stat-back-item > span { background: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .stat-back-outcome { border-top-color: oklch(0.9 0.015 215); color: oklch(0.42 0.08 195); }
+
+/* About */
+:root[data-theme='dark'] .about { background: var(--section-alt); }
+:root[data-theme='dark'] .about-portrait img { border-color: var(--bg); }
+:root[data-theme='dark'] .about-enjoy-label,
+:root[data-theme='dark'] .about-enjoy-n { color: var(--faint); }
+:root[data-theme='dark'] .about-enjoy-item { border-bottom-color: var(--line); }
+:root[data-theme='dark'] .about-step { border-color: var(--line); }
+:root[data-theme='dark'] .about-step.is-done { background: oklch(0.36 0.05 195); }
+:root[data-theme='dark'] .about-step.is-active { border-color: var(--ink); }
+:root[data-theme='dark'] .about-card:hover { box-shadow: 0 20px 40px -20px oklch(0 0 0 / .6); }
+:root[data-theme='dark'] .about-card-icon { background: oklch(from var(--accent) 0.32 calc(c * .6) h) !important; color: oklch(from var(--accent) 0.82 c h) !important; }
+:root[data-theme='dark'] .about-card-label { color: oklch(from var(--accent) 0.8 c h) !important; }
+:root[data-theme='dark'] .philosophy-quote span { background-image: linear-gradient(100deg, oklch(0.78 0.11 190), oklch(0.72 0.16 258)); }
+
+/* Projects */
+:root[data-theme='dark'] .projects { background: oklch(0.27 0.03 215); }
+:root[data-theme='dark'] .projects-count { color: var(--faint); }
+:root[data-theme='dark'] .btn-ghost { border-color: var(--line); }
+:root[data-theme='dark'] .btn-ghost:hover { border-color: var(--teal); }
+:root[data-theme='dark'] .projects-tab { border-color: var(--line); }
+:root[data-theme='dark'] .projects-tab.is-active { border-color: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .projects-tab-n { color: var(--faint); }
+:root[data-theme='dark'] .projects-tab.is-active .projects-tab-n { color: var(--teal); }
+:root[data-theme='dark'] .laptop { filter: drop-shadow(0 30px 40px oklch(0 0 0 / .5)); }
+:root[data-theme='dark'] .project-thumb { border-color: var(--line); }
+:root[data-theme='dark'] .project-thumb.is-active { border-color: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .project-github { border-color: var(--line); color: var(--ink); }
+:root[data-theme='dark'] .project-github:hover { border-color: var(--teal); }
+:root[data-theme='dark'] .biz { border-color: var(--line); }
+:root[data-theme='dark'] .biz-label { color: var(--teal); }
+:root[data-theme='dark'] .biz-metric { background: oklch(0.35 0.05 258); }
+:root[data-theme='dark'] .biz-metric-head { color: oklch(0.8 0.12 258); }
+:root[data-theme='dark'] .biz-bars span { background: oklch(0.7 0.15 258 / .25); }
+:root[data-theme='dark'] .case-feature,
+:root[data-theme='dark'] .case-list-row { border-color: var(--line); }
+
+/* Skills */
+:root[data-theme='dark'] .skill { border-color: var(--line); }
+:root[data-theme='dark'] .skill:hover { border-color: oklch(0.6 0.09 195); box-shadow: 0 24px 50px -24px oklch(0 0 0 / .6); }
+:root[data-theme='dark'] .skill-n { color: oklch(0.4 0.04 205); }
+:root[data-theme='dark'] .skill-text { color: var(--muted); }
+
+/* Articles */
+:root[data-theme='dark'] .articles { background: var(--section-alt); }
+:root[data-theme='dark'] .articles-lede { color: var(--muted); }
+:root[data-theme='dark'] .article { border-color: var(--line); }
+:root[data-theme='dark'] .article:hover { box-shadow: 0 24px 50px -28px oklch(0 0 0 / .7); }
+:root[data-theme='dark'] .article-meta { color: var(--faint); }
+:root[data-theme='dark'] .article-tags span { background: oklch(0.36 0.05 258); color: oklch(0.85 0.08 258); }
+:root[data-theme='dark'] .article-toggle { border-color: var(--line); }
+:root[data-theme='dark'] .article-toggle:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Testimonials */
+:root[data-theme='dark'] .testimonials-person { border-color: var(--line); }
+:root[data-theme='dark'] .testimonials-person.is-active { border-color: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .testimonial { background: linear-gradient(140deg, oklch(0.32 0.04 200), oklch(0.31 0.04 255)); }
+
+/* Contact is already dark; separate it from the page above. */
+:root[data-theme='dark'] .contact { background: oklch(0.2 0.025 235); border-top: 1px solid var(--line); }

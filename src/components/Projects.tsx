@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../data/content';
 import { scrollToProjectsHeading } from '../utils/scroll';
+import type { ProjectMedia } from '../data/types';
+import type { Theme } from '../hooks/useTheme';
 import './Projects.css';
 
 const BIZ_BARS = [32, 46, 58, 70, 82, 94, 100];
@@ -15,7 +17,7 @@ function splitLead(text: string) {
 function useImageRatios() {
   const [ratios, setRatios] = useState<Record<string, string>>({});
   useEffect(() => {
-    const srcs = new Set(PROJECTS.flatMap(p => p.media.map(m => (m.poster || m.src) as string)));
+    const srcs = new Set(PROJECTS.flatMap(p => p.media.flatMap(m => [m.poster || m.src, m.posterDark].filter(Boolean) as string[])));
     srcs.forEach(src => {
       const im = new Image();
       im.onload = () => setRatios(r => ({ ...r, [src]: im.naturalWidth + '/' + im.naturalHeight }));
@@ -25,7 +27,7 @@ function useImageRatios() {
   return ratios;
 }
 
-export function Projects({ narrow }: { narrow: boolean }) {
+export function Projects({ narrow, theme }: { narrow: boolean; theme: Theme }) {
   const [proj, setProj] = useState(0);
   const [shot, setShot] = useState(0);
   const [caseOpen, setCaseOpen] = useState(false);
@@ -41,6 +43,8 @@ export function Projects({ narrow }: { narrow: boolean }) {
 
   const p = PROJECTS[proj];
   const m = p.media[Math.min(shot, p.media.length - 1)];
+  const posterOf = (x: ProjectMedia) => (theme === 'dark' && x.posterDark) || x.poster;
+  const poster = posterOf(m);
   const hasBiz = !!p.biz;
   const challengeLabel = proj >= 2 ? 'GOAL' : 'CHALLENGE';
 
@@ -103,9 +107,9 @@ export function Projects({ narrow }: { narrow: boolean }) {
             <div className="laptop">
               <div className="laptop-lid">
                 <span className="laptop-camera" />
-                <div className="laptop-screen" style={{ aspectRatio: ratios[(m.poster || m.src) as string] || '16/10' }}>
+                <div className="laptop-screen" style={{ aspectRatio: ratios[(poster || m.src) as string] || '16/10' }}>
                   {m.video ? (
-                    <video key={`${proj}-${shot}`} src={m.video} poster={m.poster} controls muted playsInline preload="none" />
+                    <video key={`${proj}-${shot}`} src={m.video} poster={poster} controls muted playsInline preload="none" />
                   ) : (
                     <img src={m.src} alt={m.caption} />
                   )}
@@ -117,7 +121,7 @@ export function Projects({ narrow }: { narrow: boolean }) {
             <div className="project-thumbs">
               {p.media.map((x, i) => (
                 <button key={i} onClick={() => setShot(i)} aria-label={x.caption} className={`project-thumb ${i === shot ? 'is-active' : ''}`}>
-                  <img src={x.poster || x.src} alt="" />
+                  <img src={posterOf(x) || x.src} alt="" />
                   {x.video && <span className="project-thumb-play">▶</span>}
                 </button>
               ))}

@@ -32,7 +32,7 @@
 .project-thumb:hover { opacity: 1; }
 .project-thumb.is-active { border-color: oklch(0.6 0.11 190); opacity: 1; }
 .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
-.project-thumb-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: oklch(0.2 0.03 240 / .45); color: oklch(0.99 0 0); font-size: 14px; }
+.project-thumb-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: oklch(0.2 0.03 240 / .6); color: oklch(0.99 0 0); font-size: 14px; }
 
 .project-summary { display: flex; flex-direction: column; gap: 22px; }
 .project-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--teal); }
@@ -41,7 +41,7 @@
 .project-role { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .project-role-name { font-size: 15px; font-weight: 500; }
 .project-links { display: flex; gap: 10px; flex-wrap: wrap; }
-.project-live { padding: 12px 20px; border-radius: 999px; background: linear-gradient(100deg, oklch(0.68 0.12 185), oklch(0.58 0.17 255)); color: oklch(0.99 0 0); font-weight: 500; font-size: 14px; }
+.project-live { padding: 12px 20px; border-radius: 999px; background: linear-gradient(100deg, oklch(0.5 0.1 195), oklch(0.5 0.17 255)); color: oklch(0.99 0 0); font-weight: 500; font-size: 14px; }
 .project-live:hover { color: oklch(0.99 0 0); filter: brightness(1.08); }
 .project-github { padding: 12px 20px; border-radius: 999px; border: 1px solid oklch(0.82 0.02 220); color: var(--ink); font-weight: 500; font-size: 14px; }
 .project-github:hover { border-color: var(--teal); color: var(--ink); }

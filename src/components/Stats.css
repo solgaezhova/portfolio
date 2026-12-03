@@ -5,7 +5,7 @@
 .stat-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.45, 0, .2, 1); }
 .stat-front, .stat-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; }
 
-.stat-front { border: 1px solid oklch(0.91 0.012 215); padding: 18px 20px; gap: 6px; }
+.stat-front { background: linear-gradient(140deg, var(--tint), var(--white) 60%); border: 1px solid oklch(0.91 0.012 215); padding: 18px 20px; gap: 6px; }
 .stat-bar { width: 44px; height: 6px; border-radius: 999px; }
 .stat-value { margin-top: 6px; font-family: var(--display); font-size: clamp(36px, 3.8vw, 50px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 15px; color: var(--body); }
