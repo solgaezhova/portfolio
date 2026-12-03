@@ -14,3 +14,9 @@
 .nav-drawer { display: flex; flex-direction: column; padding: 4px var(--gutter) 20px; background: var(--bg); }
 .nav-drawer-link { padding: 14px 4px; border-bottom: 1px solid oklch(0.92 0.01 220); color: var(--ink); font-size: 17px; font-weight: 500; }
 .nav-drawer-contact { margin-top: 14px; padding: 14px; border-radius: 999px; background: var(--ink); color: var(--on-dark); text-align: center; font-weight: 500; }
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-theme-btn { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid oklch(0.88 0.02 220); background: var(--white); color: var(--ink); transition: border-color .2s, color .2s; }
+.nav-theme-btn:hover { border-color: oklch(0.6 0.11 190); color: var(--teal); }
+/* Phones: a larger tap target, still no taller than the Menu button. */
+@media (max-width: 759px) { .nav-theme-btn { width: 44px; height: 44px; } }

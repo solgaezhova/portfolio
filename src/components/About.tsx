@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import olya from '../assets/olya.jpeg';
 import { ENJOY, STEPS } from '../data/content';
 import './About.css';
@@ -77,7 +77,7 @@ export function About({ wide }: { wide: boolean }) {
 
         <div className="about-highlights">
           {HIGHLIGHTS.map(h => (
-            <div key={h.label} className="about-card">
+            <div key={h.label} className="about-card" style={{ '--accent': h.color } as CSSProperties}>
               <span className="about-card-icon" style={{ background: h.iconBg, color: h.color }}>{h.icon}</span>
               <span className="about-card-label" style={{ color: h.color }}>{h.label}</span>
               <p>{h.body}</p>

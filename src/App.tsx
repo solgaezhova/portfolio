@@ -8,12 +8,14 @@ import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
 import { Stats } from './components/Stats';
 import { Testimonials } from './components/Testimonials';
+import { useTheme } from './hooks/useTheme';
 import { useViewportWidth, WIDE_MIN } from './hooks/useViewportWidth';
 
 export default function App() {
   const vw = useViewportWidth();
   const wide = vw >= WIDE_MIN;
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggle: toggleTheme } = useTheme();
 
   // The mobile menu closes itself when the window grows to desktop width.
   useEffect(() => {
@@ -22,7 +24,7 @@ export default function App() {
 
   return (
     <div className="page">
-      <Nav wide={wide} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} onCloseMenu={() => setMenuOpen(false)} />
+      <Nav wide={wide} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} onCloseMenu={() => setMenuOpen(false)} theme={theme} onToggleTheme={toggleTheme} />
       <Hero wide={wide} />
       <Stats vw={vw} wide={wide} />
       <About wide={wide} />
