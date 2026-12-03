@@ -114,6 +114,7 @@
 /* Testimonials */
 :root[data-theme='dark'] .testimonials-person { border-color: var(--line); }
 :root[data-theme='dark'] .testimonials-person.is-active { border-color: oklch(0.6 0.11 190); }
+:root[data-theme='dark'] .quote-highlight { background: linear-gradient(transparent 55%, oklch(0.55 0.1 190 / .6) 55%, oklch(0.55 0.1 190 / .6) 92%, transparent 92%); }
 :root[data-theme='dark'] .testimonial { background: linear-gradient(140deg, oklch(0.32 0.04 200), oklch(0.31 0.04 255)); }
 
 /* Contact is already dark; separate it from the page above. */

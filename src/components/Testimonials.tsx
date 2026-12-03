@@ -3,6 +3,13 @@ import { QUOTES } from '../data/content';
 import { useInterval } from '../hooks/useInterval';
 import './Testimonials.css';
 
+/** Renders **phrase** in a quote as a highlighted phrase. */
+function withHighlights(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? <mark key={i} className="quote-highlight">{part}</mark> : part,
+  );
+}
+
 export function Testimonials() {
   const [idx, setIdx] = useState(0);
   // Auto-rotation stops once the visitor picks a quote.
@@ -37,7 +44,7 @@ export function Testimonials() {
       <div className="testimonial">
         <span className="testimonial-mark">“</span>
         <div className="testimonial-body">
-          <p className="testimonial-text">{q.text}</p>
+          <p className="testimonial-text">{withHighlights(q.text)}</p>
           <div className="testimonial-author">
             <span className="testimonial-avatar">{q.initials}</span>
             <div className="testimonial-who">
