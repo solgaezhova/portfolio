@@ -30,7 +30,7 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
           <span className="gradient-text hero-name-accent">Ezhova</span>
         </h1>
         <p className="hero-lede">
-          Designing and building intuitive healthcare and digital products through the intersection of engineering, UX, and AI.
+          Designing and building intuitive digital products through the intersection of engineering, UX, and AI.
         </p>
         <div className="hero-ctas">
           <a href="#projects" className="hero-cta-primary">View my work →</a>
