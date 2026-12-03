@@ -12,7 +12,7 @@
 .hero-cta-primary, .hero-cta-secondary { display: flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 15px; }
 .hero-cta-primary { background: var(--ink); color: var(--on-dark); }
 .hero-cta-primary:hover { background: var(--teal); color: var(--on-dark); }
-.hero-cta-secondary { border: 1px solid oklch(0.85 0.02 220); color: var(--ink); }
+.hero-cta-secondary { border: 1px solid oklch(0.6 0.11 190); color: var(--ink); }
 .hero-cta-secondary:hover { border-color: oklch(0.6 0.11 190); color: var(--teal); }
 /* Round icon button so it fits on the same row as the two CTAs. */
 .hero-theme-btn { width: 50px; height: 50px; padding: 0; justify-content: center; background: transparent; font-family: inherit; }
