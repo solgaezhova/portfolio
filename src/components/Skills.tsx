@@ -6,7 +6,7 @@ export function Skills({ wide }: { wide: boolean }) {
     <section id="skills" className={`skills ${wide ? '' : 'is-compact'}`}>
       <div className="stack-16">
         <span className="eyebrow">03 — SKILLS</span>
-        <h2 className="section-title">Core <span className="gradient-text accent-text">strengths</span></h2>
+        <h2 className="section-title">Core strengths</h2>
       </div>
       <div className="skills-grid">
         {SKILLS.map(k => (
