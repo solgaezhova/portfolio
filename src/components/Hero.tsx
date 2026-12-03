@@ -1,9 +1,11 @@
 import { useState, type MouseEvent } from 'react';
 import { EMAIL, HERO_SHOTS, ROLES } from '../data/content';
 import { useInterval } from '../hooks/useInterval';
+import type { Theme } from '../hooks/useTheme';
+import { MoonIcon, SunIcon } from './ThemeToggle';
 import './Hero.css';
 
-export function Hero({ wide }: { wide: boolean }) {
+export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: Theme; onToggleTheme: () => void }) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [shot, setShot] = useState(0);
   const [tilt, setTilt] = useState<[string, string] | null>(null);
@@ -37,6 +39,14 @@ export function Hero({ wide }: { wide: boolean }) {
         <div className="hero-ctas">
           <a href="#projects" className="hero-cta-primary">View my work →</a>
           <a href={`mailto:${EMAIL}`} className="hero-cta-secondary">{EMAIL}</a>
+          <button
+            onClick={onToggleTheme}
+            className="hero-cta-secondary hero-theme-btn"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
         </div>
       </div>
 

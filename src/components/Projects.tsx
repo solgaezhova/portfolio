@@ -84,7 +84,7 @@ export function Projects({ narrow, theme }: { narrow: boolean; theme: Theme }) {
         <div className="projects-head">
           <div className="stack-16">
             <span className="eyebrow">02 — PROJECTS</span>
-            <h2 className="section-title">Selected work</h2>
+            <h2 className="section-title">Selected <span className="gradient-text accent-text">work</span></h2>
           </div>
           <div className="projects-pager">
             <span className="projects-count">{proj + 1} / {PROJECTS.length}</span>

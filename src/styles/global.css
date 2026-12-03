@@ -38,6 +38,8 @@ button { font: inherit; cursor: pointer; }
 .section-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(44px, 6vw, 80px); line-height: .95; letter-spacing: -.04em; }
 .stack-16 { display: flex; flex-direction: column; gap: 16px; }
 .gradient-text { -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Accent word in section titles, same teal-to-blue as "Ezhova" in the hero. */
+.accent-text { background-image: linear-gradient(100deg, oklch(0.6 0.11 190), oklch(0.52 0.19 258)); }
 
 /* Shared buttons */
 .btn { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; }
