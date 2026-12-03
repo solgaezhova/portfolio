@@ -1,17 +1,19 @@
 import { useState, type MouseEvent } from 'react';
-import { EMAIL, HERO_SHOTS, ROLES } from '../data/content';
+import { EMAIL, HERO_SHOTS } from '../data/content';
 import { useInterval } from '../hooks/useInterval';
 import type { Theme } from '../hooks/useTheme';
 import { MoonIcon, SunIcon } from './ThemeToggle';
 import './Hero.css';
 
 export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: Theme; onToggleTheme: () => void }) {
-  const [roleIdx, setRoleIdx] = useState(0);
   const [shot, setShot] = useState(0);
   const [tilt, setTilt] = useState<[string, string] | null>(null);
 
-  useInterval(() => setRoleIdx(i => (i + 1) % ROLES.length), 2200);
   useInterval(() => setShot(i => (i + 1) % HERO_SHOTS.length), 3800);
+
+  // PREVIEW ONLY: ?title=1..4 switches between the job-title styles being compared.
+  const variant = (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('title')) || '1';
+  const title = 'Product Designer & Developer';
 
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -24,15 +26,20 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
     <header id="top" className="hero">
       <div className="hero-glow" />
       <div className="hero-copy">
+        {variant === '2' && <span className="hero-title-eyebrow">{title.toUpperCase()}</span>}
         <h1 className="hero-name">
           Olya
           <br />
           <span className="gradient-text hero-name-accent">Ezhova</span>
         </h1>
-        <div className="hero-roles">
-          <span className="hero-title-pill">Product Designer &amp; Developer</span>
-          <span className="hero-role">{ROLES[roleIdx]}</span>
-        </div>
+        {variant === '1' && <p className="hero-title-subtitle">{title}</p>}
+        {variant === '3' && (
+          <span className="hero-title-tag">
+            <span className="hero-title-dot" />
+            {title}
+          </span>
+        )}
+        {variant === '4' && <p className="hero-title-plain">{title}</p>}
         <p className="hero-lede">
           Designing and building intuitive healthcare products through the intersection of engineering, UX, and AI.
         </p>
