@@ -14,11 +14,6 @@ import project4Screenshot1MarketToday from '../assets/screenshots/project4-scree
 import project4Screenshot2MarketMonthly from '../assets/screenshots/project4-screenshot2-market-monthly.png';
 import type { Article, Project, Quote, StatCard } from './types';
 
-export const ROLES = [
-  "Healthcare",
-  "Digital Products"
-];
-
 export const STATS: StatCard[] = [
   {
     "value": 20,

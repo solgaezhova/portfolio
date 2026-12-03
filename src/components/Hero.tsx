@@ -11,9 +11,6 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
 
   useInterval(() => setShot(i => (i + 1) % HERO_SHOTS.length), 3800);
 
-  // PREVIEW ONLY: ?title=1..4 switches between the job-title styles being compared.
-  const variant = (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('title')) || '1';
-  const title = 'Product Designer & Developer';
 
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -26,22 +23,14 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
     <header id="top" className="hero">
       <div className="hero-glow" />
       <div className="hero-copy">
-        {variant === '2' && <span className="hero-title-eyebrow">{title.toUpperCase()}</span>}
+        <span className="hero-title">PRODUCT DESIGNER &amp; DEVELOPER</span>
         <h1 className="hero-name">
           Olya
           <br />
           <span className="gradient-text hero-name-accent">Ezhova</span>
         </h1>
-        {variant === '1' && <p className="hero-title-subtitle">{title}</p>}
-        {variant === '3' && (
-          <span className="hero-title-tag">
-            <span className="hero-title-dot" />
-            {title}
-          </span>
-        )}
-        {variant === '4' && <p className="hero-title-plain">{title}</p>}
         <p className="hero-lede">
-          Designing and building intuitive healthcare products through the intersection of engineering, UX, and AI.
+          Designing and building intuitive digital products through the intersection of engineering, UX, and AI.
         </p>
         <div className="hero-ctas">
           <a href="#projects" className="hero-cta-primary">View my work →</a>

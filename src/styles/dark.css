@@ -41,7 +41,6 @@
 /* Hero */
 :root[data-theme='dark'] .hero-glow { background: radial-gradient(circle, oklch(0.45 0.09 200 / .35), transparent 65%); }
 :root[data-theme='dark'] .hero-name-accent { background-image: linear-gradient(100deg, oklch(0.78 0.12 190), oklch(0.72 0.16 258)); }
-:root[data-theme='dark'] .hero-title-tag { background: oklch(0.32 0.05 195); border-color: oklch(0.42 0.06 195); }
 :root[data-theme='dark'] .hero-cta-primary,
 :root[data-theme='dark'] .hero-cta-primary:hover { color: var(--on-dark); }
 :root[data-theme='dark'] .hero-cta-secondary { border-color: var(--line); color: var(--ink); }
