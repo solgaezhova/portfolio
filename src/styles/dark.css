@@ -30,9 +30,10 @@
 :root[data-theme='dark'] .nav-contact,
 :root[data-theme='dark'] .nav-contact:hover,
 :root[data-theme='dark'] .nav-drawer-contact { color: var(--on-dark); }
-:root[data-theme='dark'] .nav-menu-btn,
-:root[data-theme='dark'] .nav-theme-btn { border-color: var(--line); }
-:root[data-theme='dark'] .nav-theme-btn:hover { border-color: var(--teal); }
+:root[data-theme='dark'] .nav-menu-btn { border-color: var(--line); }
+/* The sun (switch to light) buttons get a teal outline in dark mode. */
+:root[data-theme='dark'] .nav-theme-btn,
+:root[data-theme='dark'] .hero-theme-btn { border-color: var(--teal); color: var(--teal); }
 :root[data-theme='dark'] .nav-drawer-link { border-bottom-color: var(--line); color: var(--ink); }
 
 /* Hero */
