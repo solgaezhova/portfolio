@@ -33,7 +33,7 @@
 :root[data-theme='dark'] .nav-menu-btn { border-color: var(--line); }
 /* The sun (switch to light) buttons get a teal outline in dark mode. */
 :root[data-theme='dark'] .nav-theme-btn,
-:root[data-theme='dark'] .hero-theme-btn { border-color: var(--teal); color: var(--teal); }
+:root[data-theme='dark'] .hero-cta-secondary.hero-theme-btn { border-color: var(--teal); color: var(--teal); }
 :root[data-theme='dark'] .nav-drawer-link { border-bottom-color: var(--line); color: var(--ink); }
 
 /* Hero */
@@ -41,7 +41,7 @@
 :root[data-theme='dark'] .hero-name-accent { background-image: linear-gradient(100deg, oklch(0.78 0.12 190), oklch(0.72 0.16 258)); }
 :root[data-theme='dark'] .hero-cta-primary,
 :root[data-theme='dark'] .hero-cta-primary:hover { color: var(--on-dark); }
-:root[data-theme='dark'] .hero-cta-secondary { border-color: var(--teal); color: var(--ink); }
+:root[data-theme='dark'] .hero-cta-secondary { border-color: var(--line); color: var(--ink); }
 :root[data-theme='dark'] .hero-cta-secondary:hover { border-color: var(--teal); color: var(--teal); }
 :root[data-theme='dark'] .hero-visual-glow { background: radial-gradient(closest-side, oklch(0.55 0.1 200 / .35), transparent); }
 /* Screenshots are light, so their screens stay white. */
