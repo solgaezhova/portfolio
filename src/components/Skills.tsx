@@ -11,7 +11,7 @@ export function Skills({ wide }: { wide: boolean }) {
       <div className="skills-grid">
         {SKILLS.map(k => (
           <div key={k.n} className="skill">
-            <span className="skill-n">{k.n}</span>
+            <span className="skill-n" aria-hidden="true">{k.n}</span>
             <div className="skill-body">
               <span className="skill-title">{k.title}</span>
               <span className="skill-text">{k.text}</span>
