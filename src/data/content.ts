@@ -1,4 +1,9 @@
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
+import kaleidoEvaluators from '../assets/screenshots/project4-kaleido-evaluators.webp';
+import kaleidoGuide from '../assets/screenshots/project4-kaleido-guide.webp';
+import kaleidoHome from '../assets/screenshots/project4-kaleido-home.webp';
+import kaleidoQuestions from '../assets/screenshots/project4-kaleido-questions.webp';
+import kaleidoSteps from '../assets/screenshots/project4-kaleido-steps.webp';
 import project2NewHome from '../assets/screenshots/project2-new-home.webp';
 import project2NewPractice from '../assets/screenshots/project2-new-practice.webp';
 import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
@@ -317,6 +322,91 @@ export const PROJECTS: Project[] = [
       {
         "caption": "Dark mode - full color token switching for 24/7 clinical operations",
         "src": project3Screenshot3DashboardDark
+      }
+    ]
+  },
+  {
+    "title": "Kaleido",
+    "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
+    "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
+    "role": "UX Researcher, Product Designer & Builder",
+    "live": "https://kaleido-next-step.vercel.app/",
+    "liveLabel": "Try the app",
+    "caseStudy": "/case-studies/kaleido",
+    "caseStudyTeaser": "From 42 parent posts and 6 usability tests to a working app",
+    "challenge": "Parents who suspect ADHD or dyslexia don’t know whether to worry, are often told to wait, and can’t tell who evaluates what or what it will cost. Each delay can mean months without support at school.",
+    "stack": [
+      "Social listening",
+      "Usability testing",
+      "MoSCoW prioritization",
+      "Claude (AI builder)",
+      "Vercel",
+      "WCAG 2.2 AA"
+    ],
+    "impactLabel": "KEY FEATURES",
+    "impact": [
+      {
+        "title": "6 questions",
+        "sub": "One recommended route, with reasons"
+      },
+      {
+        "title": "Next steps",
+        "sub": "In order, marked done as you go"
+      },
+      {
+        "title": "Evaluators",
+        "sub": "Compared by wait, cost and insurance"
+      },
+      {
+        "title": "Private",
+        "sub": "No account; answers stay on the device"
+      }
+    ],
+    "built": [
+      "Coded 42 parent posts from Reddit into five barriers, and let the evidence change my assumptions.",
+      "Designed a next-step finder: six questions, one route, numbered steps and who to contact.",
+      "Built a working app with Claude through 12 iterations, with accessibility, privacy and fact checks.",
+      "Tested with six people, prioritized feedback with MoSCoW, and shipped every Must change."
+    ],
+    "challenges": [
+      {
+        "title": "Never a diagnosis",
+        "text": "Rule-based, transparent routes and hedged claims, so the app guides without suggesting a condition."
+      },
+      {
+        "title": "Designed for stress",
+        "text": "One recommended route, plain language, calm colors and dyslexia-friendly type."
+      },
+      {
+        "title": "Privacy by design",
+        "text": "No account, no child’s name, answers stay on the device and delete after 90 days."
+      },
+      {
+        "title": "Two systems",
+        "text": "The journey crosses healthcare and schools, so the app explains both routes."
+      }
+    ],
+    "media": [
+      {
+        "caption": "The flow: six answers, a recommended route and next steps, then evaluators and the Guide",
+        "video": "/videos/project4-kaleido-flow.mp4",
+        "poster": kaleidoHome
+      },
+      {
+        "caption": "Six short questions, with privacy notes beside them",
+        "src": kaleidoQuestions
+      },
+      {
+        "caption": "Your next steps - one recommended route with reasons, numbered steps and progress",
+        "src": kaleidoSteps
+      },
+      {
+        "caption": "Evaluators - filtered by insurance, concern and age, with wait and cost",
+        "src": kaleidoEvaluators
+      },
+      {
+        "caption": "Guide - ADHD and dyslexia explained, with when to talk to your pediatrician",
+        "src": kaleidoGuide
       }
     ]
   },

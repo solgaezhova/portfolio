@@ -148,5 +148,17 @@
 :root[data-theme='dark'] .case-tag--after { color: oklch(0.88 0.1 160); }
 :root[data-theme='dark'] .case-ba { border-top-color: var(--line); }
 
+:root[data-theme='dark'] .case-table-wrap, :root[data-theme='dark'] .case-principle, :root[data-theme='dark'] .case-tester,
+:root[data-theme='dark'] .case-moscow-col, :root[data-theme='dark'] .case-ba-img img { border-color: var(--line); }
+:root[data-theme='dark'] .case-moscow--must { border-top-color: oklch(0.75 0.13 160); }
+:root[data-theme='dark'] .case-moscow--should { border-top-color: oklch(0.72 0.12 240); }
+:root[data-theme='dark'] .case-moscow--could { border-top-color: oklch(0.55 0.03 240); }
+:root[data-theme='dark'] .case-moscow--wont { border-top-color: oklch(0.42 0.02 240); }
+:root[data-theme='dark'] .case-table th, :root[data-theme='dark'] .case-table td { border-color: var(--line); }
+:root[data-theme='dark'] .case-timeline li { border-color: var(--line); }
+:root[data-theme='dark'] .case-bar-track { background: oklch(0.32 0.02 240); }
+:root[data-theme='dark'] .case-bar-track span { background: oklch(0.55 0.02 240); }
+:root[data-theme='dark'] .case-check { color: oklch(0.8 0.12 160); }
+
 /* Contact is already dark; separate it from the page above. */
 :root[data-theme='dark'] .contact { background: oklch(0.2 0.025 235); border-top: 1px solid var(--line); }
