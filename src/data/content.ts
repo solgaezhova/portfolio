@@ -1,12 +1,12 @@
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
+import project2NewHome from '../assets/screenshots/project2-new-home.webp';
+import project2NewPractice from '../assets/screenshots/project2-new-practice.webp';
+import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
+import project2NewSearch from '../assets/screenshots/project2-new-search.webp';
 import project1Poster from '../assets/posters/project1-poster.png';
 import project1Screenshot2SearchResults from '../assets/screenshots/project1-screenshot2-search-results.png';
 import project1Screenshot3NearbyClinics from '../assets/screenshots/project1-screenshot3-nearby-clinics.png';
 import project1Screenshot4MapView from '../assets/screenshots/project1-screenshot4-map-view.png';
-import project2Screenshot1Home from '../assets/screenshots/project2-screenshot1-home.png';
-import project2Screenshot2ProviderPage from '../assets/screenshots/project2-screenshot2-provider-page.png';
-import project2Screenshot3PracticeDetails from '../assets/screenshots/project2-screenshot3-practice-details.png';
-import project2Screenshot4PracticePage from '../assets/screenshots/project2-screenshot4-practice-page.png';
 import project3Screenshot1DashboardLight from '../assets/screenshots/project3-screenshot1-dashboard-light.png';
 import project3Screenshot3DashboardDark from '../assets/screenshots/project3-screenshot3-dashboard-dark.png';
 import project3Screenshot5DashboardFullAlt from '../assets/screenshots/project3-screenshot5-dashboard-full-alt.png';
@@ -157,7 +157,9 @@ export const PROJECTS: Project[] = [
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
-    "live": "https://practice-info-card.figma.site/",
+    "live": "https://provider-lookup-tool.vercel.app/",
+    "caseStudy": "/case-studies/practice-information-card",
+    "caseStudyTeaser": "9 usability issues, ranked by severity, and how I fixed them",
     "liveLabel": "Interactive prototype",
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [
@@ -191,7 +193,7 @@ export const PROJECTS: Project[] = [
       "Redesigned the provider and practice information experience.",
       "Designed categorized autocomplete search and filters.",
       "Restructured dense provider and practice data.",
-      "Designed and prototyped the experience in Figma Make."
+      "Built a working prototype in React and TypeScript."
     ],
     "challenges": [
       {
@@ -213,25 +215,25 @@ export const PROJECTS: Project[] = [
     ],
     "media": [
       {
-        "caption": "Redesigned provider search and practice information experience",
-        "video": "/videos/project2-recording.mp4",
-        "poster": project2Screenshot2ProviderPage
+        "caption": "The flow: search for “bro”, open a provider, jump to their practice and its details",
+        "video": "/videos/project2-flow.mp4",
+        "poster": project2NewHome
       },
       {
-        "caption": "Home - autosuggest search with categorized Clinics & Providers results and filter chips",
-        "src": project2Screenshot1Home
+        "caption": "Home - search with guidance text, recently viewed practices and help resources",
+        "src": project2NewHome
       },
       {
-        "caption": "Provider page - header with status badges, specialty chips, and quick action buttons",
-        "src": project2Screenshot2ProviderPage
+        "caption": "Search - suggestions after 3 characters, grouped into Clinics and Providers, with filter chips",
+        "src": project2NewSearch
       },
       {
-        "caption": "Practice page - header card with key metrics, tabbed navigation, and provider cards with status badges",
-        "src": project2Screenshot4PracticePage
+        "caption": "Practice page - header card with address and hours, important notice, tabs and provider cards with status badges",
+        "src": project2NewPractice
       },
       {
-        "caption": "Practice Details tab - general info, policies, contact cards, hours, and insurance accepted",
-        "src": project2Screenshot3PracticeDetails
+        "caption": "Provider page - status badges, specialty chips, quick actions and a link back to the practice",
+        "src": project2NewProvider
       }
     ]
   },

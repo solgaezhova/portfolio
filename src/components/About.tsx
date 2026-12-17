@@ -39,7 +39,7 @@ export function About({ wide }: { wide: boolean }) {
             <h2 className="about-title">
               Designing products.
               <br />
-              <span>Building the technology.</span>
+              <span className="gradient-text about-title-accent">Building the technology.</span>
             </h2>
             <p className="about-p">
               I'm a Product Designer with <b>5+ years</b> of experience designing and building healthcare and SaaS applications.

@@ -27,6 +27,10 @@ export interface Project {
   live?: string;
   liveLabel?: string;
   github?: string;
+  /** Path of a separate UX case study page. */
+  caseStudy?: string;
+  /** One line shown on the case study button. */
+  caseStudyTeaser?: string;
   challenge: string;
   stack: string[];
   impactLabel: string;
