@@ -202,8 +202,9 @@ export const PROJECTS: Project[] = [
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [
       "Figma Make",
+      "Claude Design",
+      "Claude Code",
       "UX Research",
-      "UI/UX Design",
       "Accessibility"
     ],
     "impactLabel": "BUSINESS IMPACT",
@@ -468,7 +469,8 @@ export const PROJECTS: Project[] = [
     "title": "Healthcare Market Dashboard",
     "mobile": mobileMarket,
     "tab": "Multi-clinic performance and exceptions in one view",
-    "kicker": "PERSONAL · CONCEPT · DESIGN",
+    "kicker": "PERSONAL PROJECT · CONCEPT · DESIGN & BUILD",
+    "role": "UI/UX Designer & Frontend Engineer",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
     "liveLabel": "Try the demo",
@@ -482,11 +484,10 @@ export const PROJECTS: Project[] = [
     },
     "challenge": "Designed as a personal concept to explore how healthcare leaders could monitor multi-clinic performance in one view, with a focus on prioritizing exceptions and trends.",
     "stack": [
-      "Figma",
-      "UI/UX Design",
+      "Figma Make",
+      "Claude Code",
       "Data Visualization",
-      "Dashboard Design",
-      "Claude Code"
+      "Dashboard Design"
     ],
     "impactLabel": "KEY FEATURES",
     "impact": [
@@ -508,7 +509,7 @@ export const PROJECTS: Project[] = [
       "Created a Market Health Score and executive KPIs.",
       "Designed exception monitoring and clinic performance rankings.",
       "Designed data visualizations for trends, utilization, and satisfaction.",
-      "Created a high-fidelity interactive prototype in Figma."
+      "Built a working, interactive demo with Figma Make and Claude Code."
     ],
     "challenges": [
       {
