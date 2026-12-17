@@ -148,3 +148,4 @@
 .case-zoom { display: block; border-radius: 12px; cursor: zoom-in; }
 .case-zoom:hover img { filter: brightness(1.03); }
 .case-section > p.case-hint { font-size: 14px; color: var(--muted); margin-top: -4px; }
+.case-video { display: block; width: 100%; max-width: 1000px; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 1px solid oklch(0.9 0.015 215); background: #000; }

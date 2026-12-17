@@ -350,6 +350,10 @@ export function PracticeInfoCardCaseStudy() {
 
         <section className="case-section case-try">
           <span className="eyebrow">07 — TRY IT</span>
+          <h2 className="case-h2">Watch the flow, then try it yourself</h2>
+          <video className="case-video" src="/videos/project2-flow.mp4" poster={afterHome} controls muted playsInline preload="metadata">
+            Search for “bro”, open a provider, then jump to their practice and its details.
+          </video>
           <ol>
             <li>Type “bro” in the search.</li>
             <li>Select any clinic or provider from the grouped results.</li>

@@ -215,6 +215,11 @@ export const PROJECTS: Project[] = [
     ],
     "media": [
       {
+        "caption": "The flow: search for “bro”, open a provider, jump to their practice and its details",
+        "video": "/videos/project2-flow.mp4",
+        "poster": project2NewHome
+      },
+      {
         "caption": "Home - search with guidance text, recently viewed practices and help resources",
         "src": project2NewHome
       },
