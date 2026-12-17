@@ -9,6 +9,7 @@ import beforeHome from '../assets/case-studies/pic/before-home.webp';
 import beforePractice from '../assets/case-studies/pic/before-practice.webp';
 import beforeProvider from '../assets/case-studies/pic/before-provider.webp';
 import beforeSearch from '../assets/case-studies/pic/before-search.webp';
+import { MoreWork } from '../components/MoreWork';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -367,6 +368,7 @@ export function PracticeInfoCardCaseStudy() {
           </div>
         </section>
       </main>
+      <MoreWork title={project.title} />
     </div>
   );
 }

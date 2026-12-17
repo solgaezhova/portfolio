@@ -1,0 +1,2 @@
+.project-page-body { display: flex; flex-direction: column; gap: 40px; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 7vw, 96px); }
+.project-page .project-title { font-size: clamp(36px, 4.4vw, 56px); }

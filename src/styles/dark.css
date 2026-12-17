@@ -122,6 +122,14 @@
 :root[data-theme='dark'] .quote-highlight { padding: 0; font-weight: inherit; background: linear-gradient(100deg, oklch(0.82 0.12 190), oklch(0.76 0.15 258)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root[data-theme='dark'] .testimonial { background: linear-gradient(140deg, oklch(0.32 0.04 200), oklch(0.31 0.04 255)); }
 
+/* Project grid */
+:root[data-theme='dark'] .project-card-link { border-color: var(--line); }
+:root[data-theme='dark'] .project-card--case .project-card-link { border-color: oklch(0.5 0.07 200); }
+:root[data-theme='dark'] .project-card-cover { border-color: var(--line); background: oklch(0.3 0.02 240); }
+:root[data-theme='dark'] .project-card-n { color: var(--faint); }
+:root[data-theme='dark'] .project-card-cta { color: var(--blue); }
+:root[data-theme='dark'] .project-card-link:hover { box-shadow: 0 18px 40px oklch(0.1 0.02 240 / .5); }
+
 /* Case study pages */
 :root[data-theme='dark'] .project-case { box-shadow: 0 12px 28px oklch(0.1 0.02 240 / .5); }
 :root[data-theme='dark'] .project-case-label { color: oklch(0.42 0.08 195); }

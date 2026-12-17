@@ -8,6 +8,7 @@ import baRename from '../assets/case-studies/kaleido/ba-rename-plan.webp';
 import heroSteps from '../assets/case-studies/kaleido/hero-steps.webp';
 import phones from '../assets/case-studies/kaleido/phones.webp';
 import kaleidoHome from '../assets/screenshots/project4-kaleido-home.webp';
+import { MoreWork } from '../components/MoreWork';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -410,6 +411,7 @@ export function KaleidoCaseStudy() {
           </div>
         </section>
       </main>
+      <MoreWork title={project.title} />
     </div>
   );
 }
