@@ -98,6 +98,7 @@ export function Projects({ narrow, theme }: { narrow: boolean; theme: Theme }) {
             <button key={x.title} onClick={() => pick(i)} className={`projects-tab ${i === proj ? 'is-active' : ''}`} aria-pressed={i === proj}>
               <span className="projects-tab-n">0{i + 1}</span>
               <span className="projects-tab-title">{x.title}</span>
+              {x.tab && <span className="projects-tab-desc">{x.tab}</span>}
             </button>
           ))}
         </div>

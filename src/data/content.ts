@@ -74,6 +74,7 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
+    "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
     "desc": "A production healthcare application that helps call-center teams find clinic services and availability faster.",
     "role": "Product Designer & Frontend Engineer",
@@ -159,6 +160,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Practice Information Card",
+    "tab": "UX audit and redesign of a provider lookup tool",
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
@@ -244,6 +246,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Clinic Dashboard",
+    "tab": "Accessible charts and tables for clinic operations",
     "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
     "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
     "role": "Healthcare UI/UX Designer & Frontend Engineer",
@@ -327,6 +330,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Kaleido",
+    "tab": "Helps parents find the next step for a child’s focus or reading",
     "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
     "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
     "role": "UX Researcher, Product Designer & Engineer",
@@ -412,6 +416,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Market Dashboard",
+    "tab": "Multi-clinic performance and exceptions in one view",
     "kicker": "PERSONAL · CONCEPT · DESIGN",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",

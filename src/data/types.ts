@@ -21,6 +21,8 @@ export interface ProjectMedia {
 
 export interface Project {
   title: string;
+  /** One short line shown under the title in the project tabs. */
+  tab?: string;
   kicker: string;
   desc: string;
   role?: string;
