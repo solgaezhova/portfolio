@@ -130,5 +130,13 @@
 :root[data-theme='dark'] .case-outcome { background: linear-gradient(140deg, oklch(0.32 0.04 200), oklch(0.31 0.04 255)); }
 :root[data-theme='dark'] .case-outcome-value { color: oklch(0.8 0.12 258); }
 
+:root[data-theme='dark'] .case-severity { border-top-color: var(--line); border-right-color: var(--line); border-bottom-color: var(--line); }
+:root[data-theme='dark'] .case-stat,
+:root[data-theme='dark'] .case-priority { border-color: var(--line); }
+:root[data-theme='dark'] .case-severity--high .case-severity-badge { background: oklch(0.33 0.08 27); color: oklch(0.86 0.08 27); }
+:root[data-theme='dark'] .case-severity--medium .case-severity-badge { background: oklch(0.34 0.06 70); color: oklch(0.88 0.1 80); }
+:root[data-theme='dark'] .case-severity--low .case-severity-badge { background: oklch(0.32 0.04 215); color: oklch(0.86 0.06 215); }
+:root[data-theme='dark'] .case-finding-meta { color: oklch(0.78 0.09 195); }
+
 /* Contact is already dark; separate it from the page above. */
 :root[data-theme='dark'] .contact { background: oklch(0.2 0.025 235); border-top: 1px solid var(--line); }

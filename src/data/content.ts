@@ -192,7 +192,7 @@ export const PROJECTS: Project[] = [
       "Redesigned the provider and practice information experience.",
       "Designed categorized autocomplete search and filters.",
       "Restructured dense provider and practice data.",
-      "Designed and prototyped the experience in Figma Make."
+      "Built a working prototype in React and TypeScript."
     ],
     "challenges": [
       {
