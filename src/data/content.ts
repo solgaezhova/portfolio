@@ -78,6 +78,17 @@ export const PROJECTS: Project[] = [
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
     "desc": "A production healthcare application that helps call-center teams find clinic services and availability faster.",
     "role": "Product Designer & Frontend Engineer",
+    "live": "https://solgaezhova.github.io/servicesdashboard/",
+    "liveLabel": "Try the demo",
+    "demo": {
+      "note": "The production app is internal to HCA, so this demo is a reproduction I built to show how it works. It uses sample clinics and data.",
+      "steps": [
+        "Type at least 3 letters of a clinic name, for example “Cypress”, and pick it from the list.",
+        "Select a service, for example BAT, and press Search to see today’s hours for that service.",
+        "Open nearby clinics to compare other locations sorted by distance.",
+        "Switch to the map to see the clinics in context, then go back to the list."
+      ]
+    },
     "challenge": "When a patient called the call center, operators needed to find a clinic that could provide the requested service. Previously, operators had to contact clinics individually to find availability.",
     "stack": [
       "React",

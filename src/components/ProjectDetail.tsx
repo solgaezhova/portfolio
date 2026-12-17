@@ -82,6 +82,13 @@ export function ProjectDetail({ p, theme, challengeLabel = 'CHALLENGE' }: { p: P
               {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-github">GitHub</a>}
             </div>
           )}
+          {p.demo && (
+            <div className="project-demo">
+              <p>{p.demo.note}</p>
+              <span className="label">HOW TO TRY IT</span>
+              <ol>{p.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>
+            </div>
+          )}
           <div className="project-challenge">
             <span className="label"><b>{challengeLabel}</b></span>
             <p>{p.challenge}</p>
