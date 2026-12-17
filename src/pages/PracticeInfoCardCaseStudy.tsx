@@ -286,11 +286,11 @@ export function PracticeInfoCardCaseStudy() {
         <section className="case-section">
           <span className="eyebrow">04 — BEFORE → AFTER</span>
           <h2 className="case-h2">Four screens, redesigned</h2>
-          <aside className="case-callout" aria-label="About the before screens">
-            <b>About the “before” screens.</b> They are not exact copies of the original tool. I recreated them with
-            fictional data to keep the client’s screens confidential, while showing the same problems. The red numbered
-            markers match the finding numbers.
-          </aside>
+          <p>
+            The “before” screens are recreations, not exact copies of the original tool. I rebuilt them with fictional data
+            to keep the client’s screens confidential while showing the same problems. The red numbered markers match the
+            finding numbers.
+          </p>
           <p className="case-hint">Select any screen to open it at full size.</p>
           <div className="case-ba-list">
             {BEFORE_AFTER.map(x => (
