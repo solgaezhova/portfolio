@@ -74,6 +74,7 @@
 :root[data-theme='dark'] .about-card:hover { box-shadow: 0 20px 40px -20px oklch(0 0 0 / .6); }
 :root[data-theme='dark'] .about-card-icon { background: oklch(from var(--accent) 0.32 calc(c * .6) h) !important; color: oklch(from var(--accent) 0.82 c h) !important; }
 :root[data-theme='dark'] .about-card-label { color: oklch(from var(--accent) 0.8 c h) !important; }
+:root[data-theme='dark'] .about-title-accent { background-image: linear-gradient(100deg, oklch(0.78 0.11 190), oklch(0.72 0.16 258)); }
 :root[data-theme='dark'] .philosophy-quote span { background-image: linear-gradient(100deg, oklch(0.78 0.11 190), oklch(0.72 0.16 258)); }
 
 /* Projects */
