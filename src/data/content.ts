@@ -157,7 +157,8 @@ export const PROJECTS: Project[] = [
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
-    "live": "https://practice-info-card.figma.site/",
+    "live": "https://provider-lookup-tool.vercel.app/",
+    "caseStudy": "/case-studies/practice-information-card",
     "liveLabel": "Interactive prototype",
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [

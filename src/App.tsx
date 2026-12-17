@@ -10,12 +10,23 @@ import { Stats } from './components/Stats';
 import { Testimonials } from './components/Testimonials';
 import { useTheme } from './hooks/useTheme';
 import { useViewportWidth, WIDE_MIN } from './hooks/useViewportWidth';
+import { navHeight } from './utils/scroll';
 
 export default function App() {
   const vw = useViewportWidth();
   const wide = vw >= WIDE_MIN;
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle: toggleTheme } = useTheme();
+
+  // Arriving from another page with a #section link: scroll there once the page has rendered.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navHeight(), behavior: 'instant' });
+    });
+  }, []);
 
   // The mobile menu closes itself when the window grows to desktop width.
   useEffect(() => {
