@@ -9,6 +9,7 @@ import heroSteps from '../assets/case-studies/kaleido/hero-steps.webp';
 import phones from '../assets/case-studies/kaleido/phones.webp';
 import kaleidoHome from '../assets/screenshots/project4-kaleido-home.webp';
 import { MoreWork } from '../components/MoreWork';
+import { ProjectActions } from '../components/ProjectActions';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -185,10 +186,7 @@ export function KaleidoCaseStudy() {
               </div>
             ))}
           </dl>
-          <div className="case-actions">
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Try the app</a>
-            <a href="#watch" className="project-github">▶ Watch the flow</a>
-          </div>
+          <ProjectActions p={project} watchHref="#watch" />
         </div>
         <div className="case-figure container">
           <img src={heroSteps} alt="Kaleido’s Your next steps page: a recommended route with reasons, numbered steps and progress" />
@@ -400,14 +398,9 @@ export function KaleidoCaseStudy() {
           <video className="case-video" src="/videos/project4-kaleido-flow.mp4" poster={kaleidoHome} controls muted playsInline preload="metadata">
             A parent answers six questions, sees a recommended route and next steps, then opens Evaluators and the Guide.
           </video>
-          <ol>
-            <li>Pick your child’s age on the home page.</li>
-            <li>Answer the other five questions. Try “We asked, but were told to wait”.</li>
-            <li>Read your recommended route, then open Evaluators and the Guide.</li>
-          </ol>
+          {project.demo && <ol>{project.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>}
           <div className="case-actions">
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Try the app</a>
-            <a href="/#projects" className="project-github">← Back to portfolio</a>
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {project.liveLabel}</a>
           </div>
         </section>
       </main>

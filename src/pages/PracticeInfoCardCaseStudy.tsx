@@ -10,6 +10,7 @@ import beforePractice from '../assets/case-studies/pic/before-practice.webp';
 import beforeProvider from '../assets/case-studies/pic/before-provider.webp';
 import beforeSearch from '../assets/case-studies/pic/before-search.webp';
 import { MoreWork } from '../components/MoreWork';
+import { ProjectActions } from '../components/ProjectActions';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -192,11 +193,7 @@ export function PracticeInfoCardCaseStudy() {
             </div>
           ))}
         </dl>
-        {project.live && (
-          <div className="case-actions">
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Open the prototype</a>
-          </div>
-        )}
+        <ProjectActions p={project} watchHref="#watch" />
       </div>
 
       <div className="case-figure container">
@@ -349,22 +346,17 @@ export function PracticeInfoCardCaseStudy() {
           </div>
         </section>
 
-        <section className="case-section case-try">
+        <section className="case-section case-try" id="watch">
           <span className="eyebrow">07 — TRY IT</span>
           <h2 className="case-h2">Watch the flow, then try it yourself</h2>
           <video className="case-video" src="/videos/project2-flow.mp4" poster={afterHome} controls muted playsInline preload="metadata">
             Search for “bro”, open a provider, then jump to their practice and its details.
           </video>
-          <ol>
-            <li>Type “bro” in the search.</li>
-            <li>Select any clinic or provider from the grouped results.</li>
-            <li>Move between the provider and practice pages, and use the breadcrumbs to go back.</li>
-          </ol>
+          {project.demo && <ol>{project.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>}
           <div className="case-actions">
             {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Open the prototype</a>
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {project.liveLabel}</a>
             )}
-            <a href="/#projects" className="project-github">← Back to portfolio</a>
           </div>
         </section>
       </main>

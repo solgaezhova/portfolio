@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Project, ProjectMedia } from '../data/types';
 import type { Theme } from '../hooks/useTheme';
+import { ProjectActions } from './ProjectActions';
 import './Projects.css';
 
 const BIZ_BARS = [32, 46, 58, 70, 82, 94, 100];
@@ -41,7 +42,7 @@ export function ProjectDetail({ p, theme, challengeLabel = 'CHALLENGE' }: { p: P
   return (
     <>
       <div className="project">
-        <div className="project-media">
+        <div className="project-media" id="flow">
           <div className="laptop">
             <div className="laptop-lid">
               <span className="laptop-camera" />
@@ -76,19 +77,11 @@ export function ProjectDetail({ p, theme, challengeLabel = 'CHALLENGE' }: { p: P
               <span className="project-role-name">{p.role}</span>
             </div>
           )}
-          {(p.live || p.github) && (
-            <div className="project-links">
-              {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {p.liveLabel}</a>}
-              {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-github">GitHub</a>}
-            </div>
-          )}
-          {p.demo && (
-            <div className="project-demo">
-              <p>{p.demo.note}</p>
-              <span className="label">HOW TO TRY IT</span>
-              <ol>{p.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>
-            </div>
-          )}
+          <ProjectActions
+            p={p}
+            watchHref="#flow"
+            onWatch={() => setShot(Math.max(0, p.media.findIndex(x => x.video)))}
+          />
           <div className="project-challenge">
             <span className="label"><b>{challengeLabel}</b></span>
             <p>{p.challenge}</p>

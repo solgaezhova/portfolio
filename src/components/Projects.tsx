@@ -1,15 +1,7 @@
 import { PROJECTS } from '../data/content';
-import type { Project } from '../data/types';
 import type { Theme } from '../hooks/useTheme';
-import { pageOf } from '../utils/projects';
+import { coverOf, flowOf, pageOf } from '../utils/projects';
 import './Projects.css';
-
-/** The first still of a project, for its card. */
-const coverOf = (p: Project, theme: Theme) => {
-  if (p.cover) return p.cover;
-  const m = p.media[0];
-  return (theme === 'dark' && m.posterDark) || m.poster || m.src || p.media.find(x => x.src)?.src;
-};
 
 /** Selected work: every project visible at once, each card opening its case study or project page. */
 export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
@@ -51,6 +43,12 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
                     <div><dt>Type</dt><dd className="project-card-kicker">{p.kicker}</dd></div>
                     {p.role && <div><dt>Role</dt><dd>{p.role}</dd></div>}
                   </dl>
+                  {(p.live || flowOf(p)) && (
+                    <span className="project-card-includes">
+                      {p.live && <span className="project-card-tag">↗ Live demo</span>}
+                      {flowOf(p) && <span className="project-card-tag">▶ Flow video</span>}
+                    </span>
+                  )}
                   <span className="project-card-cta">
                     {p.caseStudy ? 'Read case study' : 'View project'} <span aria-hidden="true">→</span>
                   </span>

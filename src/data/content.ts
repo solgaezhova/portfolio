@@ -179,7 +179,15 @@ export const PROJECTS: Project[] = [
     "live": "https://provider-lookup-tool.vercel.app/",
     "caseStudy": "/case-studies/practice-information-card",
     "caseStudyTeaser": "9 usability issues, ranked by severity, and how I fixed them",
-    "liveLabel": "Interactive prototype",
+    "liveLabel": "Try the prototype",
+    "demo": {
+      "note": "A concept redesign built as a working prototype. All practices, providers and details are fictional.",
+      "steps": [
+        "Start typing “bro” in the search.",
+        "Open Dr. Brown or the clinic from the grouped results.",
+        "Move between the provider and clinic pages in either direction."
+      ]
+    },
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [
       "Figma Make",
@@ -264,6 +272,14 @@ export const PROJECTS: Project[] = [
     "role": "UX Researcher, Product Designer & Engineer",
     "live": "https://kaleido-next-step.vercel.app/",
     "liveLabel": "Try the app",
+    "demo": {
+      "note": "A free, working app. Answers stay on your device.",
+      "steps": [
+        "Pick your child’s age on the Home page.",
+        "Answer six short questions.",
+        "Open My steps, then compare Evaluators."
+      ]
+    },
     "caseStudy": "/case-studies/kaleido",
     "caseStudyTeaser": "From 42 parent posts and 6 usability tests to a working app",
     "challenge": "Parents who suspect ADHD or dyslexia don’t know whether to worry, are often told to wait, and can’t tell who evaluates what or what it will cost. Each delay can mean months without support at school.",
@@ -350,7 +366,15 @@ export const PROJECTS: Project[] = [
     "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
     "role": "Healthcare UI/UX Designer & Frontend Engineer",
     "live": "https://solgaezhova.github.io/shadcn-dashboard/",
-    "liveLabel": "Interactive demo",
+    "liveLabel": "Try the demo",
+    "demo": {
+      "note": "A personal open-source project with sample data.",
+      "steps": [
+        "Switch the trend chart between 3 months, 30 days and 7 days.",
+        "Sort, filter and customize the columns of the data table.",
+        "Toggle dark mode."
+      ]
+    },
     "github": "https://github.com/solgaezhova/shadcn-dashboard",
     "challenge": "Built as a personal project to explore modern frontend patterns for healthcare dashboards, with a focus on accessibility, data visualization, and reusable UI components.",
     "stack": [
@@ -433,7 +457,15 @@ export const PROJECTS: Project[] = [
     "kicker": "PERSONAL · CONCEPT · DESIGN",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
-    "liveLabel": "Interactive demo",
+    "liveLabel": "Try the demo",
+    "demo": {
+      "note": "All clinics and figures are fictional sample data.",
+      "steps": [
+        "Switch between the Today and Monthly views.",
+        "Sort the clinic performance table by any column.",
+        "Hover the charts, or open “Show chart data as a table”."
+      ]
+    },
     "challenge": "Designed as a personal concept to explore how healthcare leaders could monitor multi-clinic performance in one view, with a focus on prioritizing exceptions and trends.",
     "stack": [
       "Figma",

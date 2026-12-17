@@ -174,3 +174,4 @@
 :root[data-theme='dark'] .contact { background: oklch(0.2 0.025 235); border-top: 1px solid var(--line); }
 :root[data-theme='dark'] .project-card-facts { border-color: var(--line); }
 :root[data-theme='dark'] .project-demo { background: oklch(0.26 0.02 240); border-color: var(--line); }
+:root[data-theme='dark'] .project-card-tag { border-color: var(--line); color: var(--body); }

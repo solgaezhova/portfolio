@@ -29,7 +29,7 @@ export interface Project {
   live?: string;
   liveLabel?: string;
   /** Short note under the live link: what the demo is and how to try it. */
-  demo?: { note: string; steps: string[] };
+  demo?: { note?: string; steps: string[] };
   github?: string;
   /** Path of a separate UX case study page. */
   caseStudy?: string;
