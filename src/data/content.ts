@@ -1,3 +1,8 @@
+import mobileUrgent from '../assets/mobile/urgent.webp';
+import mobilePic from '../assets/mobile/pic.webp';
+import mobileKaleido from '../assets/mobile/kaleido.webp';
+import mobileClinic from '../assets/mobile/clinic.webp';
+import mobileMarket from '../assets/mobile/market.webp';
 import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
 import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
@@ -76,6 +81,7 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
+    "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
     "desc": "A production healthcare application that helps call-center teams find clinic services and availability faster.",
@@ -174,6 +180,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Practice Information Card",
+    "mobile": mobilePic,
     "tab": "UX audit and redesign of a provider lookup tool",
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
@@ -268,6 +275,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Kaleido",
+    "mobile": mobileKaleido,
     "tab": "Helps parents find the next step for a child’s focus or reading",
     "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
     "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
@@ -362,6 +370,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Clinic Dashboard",
+    "mobile": mobileClinic,
     "cover": project3Screenshot1DashboardLight,
     "tab": "Accessible charts and tables for clinic operations",
     "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
@@ -455,6 +464,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Market Dashboard",
+    "mobile": mobileMarket,
     "tab": "Multi-clinic performance and exceptions in one view",
     "kicker": "PERSONAL · CONCEPT · DESIGN",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",

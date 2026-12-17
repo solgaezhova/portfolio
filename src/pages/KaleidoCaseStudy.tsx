@@ -5,11 +5,10 @@ import baGuide from '../assets/case-studies/kaleido/ba-guide.webp';
 import baLetter from '../assets/case-studies/kaleido/ba-letter-note.webp';
 import baProgress from '../assets/case-studies/kaleido/ba-progress.webp';
 import baRename from '../assets/case-studies/kaleido/ba-rename-plan.webp';
-import heroSteps from '../assets/case-studies/kaleido/hero-steps.webp';
 import phones from '../assets/case-studies/kaleido/phones.webp';
 import kaleidoHome from '../assets/screenshots/project4-kaleido-home.webp';
 import { MoreWork } from '../components/MoreWork';
-import { ProjectActions } from '../components/ProjectActions';
+import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -170,28 +169,14 @@ export function KaleidoCaseStudy() {
         </div>
       </nav>
 
-      <header>
-        <div className="case-hero container">
-          <span className="eyebrow">PERSONAL PROJECT · UX CASE STUDY</span>
-          <h1 className="case-title">{project.title}</h1>
-          <p className="case-lede">
-            A free web app for parents who wonder whether their child should be evaluated for ADHD or dyslexia. Six
-            questions lead to a recommended route, next steps in order, and who to contact.
-          </p>
-          <dl className="case-facts">
-            {FACTS.map(f => (
-              <div key={f.label}>
-                <dt className="label">{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ProjectActions p={project} watchHref="#watch" />
-        </div>
-        <div className="case-figure container">
-          <img src={heroSteps} alt="Kaleido’s Your next steps page: a recommended route with reasons, numbered steps and progress" />
-        </div>
-      </header>
+      <ProjectHero
+        p={project}
+        theme={theme}
+        eyebrow="PERSONAL PROJECT · UX CASE STUDY"
+        lede="A free web app for parents who wonder whether their child should be evaluated for ADHD or dyslexia. Six questions lead to a recommended route, next steps in order, and who to contact."
+        facts={FACTS}
+        watchHref="#watch"
+      />
 
       <main className="container case-body">
         <section className="case-section">

@@ -35,6 +35,8 @@ export interface Project {
   caseStudy?: string;
   /** Path of a custom project page, used instead of the standard one. */
   page?: string;
+  /** Phone-size screenshot (390 × 844) shown in the phone frame at the top of the page. */
+  mobile?: string;
   /** Image for the home page card, in both light and dark mode. */
   cover?: string;
   /** One line shown on the case study button. */

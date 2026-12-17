@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import devices from '../assets/case-studies/practice-info-card-devices.jpg';
 import afterHome from '../assets/case-studies/pic/after-home.webp';
 import afterMobile from '../assets/case-studies/pic/after-mobile.webp';
 import afterPractice from '../assets/case-studies/pic/after-practice.webp';
@@ -10,7 +9,7 @@ import beforePractice from '../assets/case-studies/pic/before-practice.webp';
 import beforeProvider from '../assets/case-studies/pic/before-provider.webp';
 import beforeSearch from '../assets/case-studies/pic/before-search.webp';
 import { MoreWork } from '../components/MoreWork';
-import { ProjectActions } from '../components/ProjectActions';
+import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -177,29 +176,14 @@ export function PracticeInfoCardCaseStudy() {
         </div>
       </nav>
 
-      <header>
-      <div className="case-hero container">
-        <span className="eyebrow">UX AUDIT · CASE STUDY</span>
-        <h1 className="case-title">{project.title}</h1>
-        <p className="case-lede">
-          A heuristic evaluation of a call-center provider lookup tool, and a coded redesign of the screens agents use on
-          every call.
-        </p>
-        <dl className="case-facts">
-          {FACTS.map(f => (
-            <div key={f.label}>
-              <dt className="label">{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <ProjectActions p={project} watchHref="#watch" />
-      </div>
-
-      <div className="case-figure container">
-        <img src={devices} alt="Practice Information Card redesign on a laptop and a phone" />
-      </div>
-      </header>
+      <ProjectHero
+        p={project}
+        theme={theme}
+        eyebrow="UX AUDIT · CASE STUDY"
+        lede="A heuristic evaluation of a call-center provider lookup tool, and a coded redesign of the screens agents use on every call."
+        facts={FACTS}
+        watchHref="#watch"
+      />
 
       <main className="container case-body">
         <section className="case-section">
