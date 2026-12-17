@@ -1,4 +1,4 @@
-import mobileUrgent from '../assets/mobile/urgent.webp';
+import mobileUrgent from '../assets/mobile/urgent-hca.webp';
 import mobilePic from '../assets/mobile/pic.webp';
 import mobileKaleido from '../assets/mobile/kaleido.webp';
 import mobileClinic from '../assets/mobile/clinic.webp';
