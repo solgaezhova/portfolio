@@ -16,8 +16,8 @@ import './CaseStudy.css';
 const project = PROJECTS.find(p => p.title === 'Kaleido')!;
 
 const FACTS = [
-  { label: 'MY ROLE', value: 'Solo: research, UX and visual design, and building the app with Claude as my AI builder' },
-  { label: 'CONTEXT', value: 'Personal project in a UX for Healthcare course, weeks 1–2, Nov–Dec 2026' },
+  { label: 'MY ROLE', value: 'UX Researcher, Product Designer & Engineer. Solo, building with Claude as my AI builder' },
+  { label: 'TIMELINE', value: 'Personal project, Nov–Dec 2026' },
   { label: 'USERS', value: 'Parents of children aged 5–17 who suspect ADHD or dyslexia' },
   { label: 'METHODS', value: 'Social listening, AI-assisted coding, usability testing, MoSCoW prioritization' },
 ];
@@ -78,7 +78,7 @@ const TESTERS = [
   ['T6', 'Parent, 38, three children; graphic designer'],
 ];
 
-/** Usability findings from Week 2, grouped by severity. */
+/** Usability findings, grouped by severity. */
 const TEST_FINDINGS = [
   {
     level: 'High', tone: 'high', meaning: 'Blocks the task or breaks trust',
@@ -118,17 +118,17 @@ const WORKED = [
 ];
 
 const MOSCOW = [
-  { tag: 'Must', tone: 'must', count: 10, note: 'All shipped in Week 2', examples: 'Keep answers, route follows “go private”, higher contrast, completion states, rename “plan”, ADHD and dyslexia Guide' },
+  { tag: 'Must', tone: 'must', count: 10, note: 'All shipped', examples: 'Keep answers, route follows “go private”, higher contrast, completion states, rename “plan”, ADHD and dyslexia Guide' },
   { tag: 'Should', tone: 'should', count: 12, note: '6 shipped, 6 planned', examples: 'Plain-language pass, pediatrician notes, print summary, “All done” screen, about the creator' },
   { tag: 'Could', tone: 'could', count: 4, note: 'Later', examples: 'Reading the report after an evaluation, parent stories, side-by-side compare' },
   { tag: 'Won’t', tone: 'wont', count: 2, note: 'Ruled out', examples: 'Parent community (moderation and privacy), AI symptom checker (too close to medical screening)' },
 ];
 
-/** Week 1 → Week 2 changes, each with the tester evidence behind it. */
+/** Changes after testing, each with the evidence behind it. */
 const BEFORE_AFTER = [
-  { title: 'Completed steps show what comes next', why: 'In Week 1 a done step only got a checkmark. Parents come back after acting and need to know what’s next.', what: 'A done step collapses to a dated badge and one line, says what comes next, and keeps Undo visible.', img: baCompleted },
+  { title: 'Completed steps show what comes next', why: 'In the first version a done step only got a checkmark. Parents come back after acting and need to know what’s next.', what: 'A done step collapses to a dated badge and one line, says what comes next, and keeps Undo visible.', img: baCompleted },
   { title: 'Progress is marked apart from actions', why: 'A tester hit a dead end after “joined the waitlist”, which looked like an action button.', what: 'A separate “Mark your progress” area with choice chips, and different advice for a waitlist and a booked appointment.', img: baProgress },
-  { title: 'Evaluator cards say who they suit', why: 'A tester couldn’t tell which evaluator fits her concern. The instructor warned that waits and costs go stale.', what: 'Each card names its evaluation type, adds a “Best if…” line, and says when the wait and cost were last checked.', img: baEvaluator },
+  { title: 'Evaluator cards say who they suit', why: 'A tester couldn’t tell which evaluator fits her concern, and waits and costs go stale quickly.', what: 'Each card names its evaluation type, adds a “Best if…” line, and says when the wait and cost were last checked.', img: baEvaluator },
   { title: 'The school letter shows its source and limits', why: 'The letter cites a legal timeline and could read as legal advice.', what: 'A note to keep a dated copy, the 60-day rule linked to IDEA (34 CFR §300.301), and “general information, not legal advice”.', img: baLetter },
   { title: '“Plan” became “next steps”', why: 'Two of six testers read “plan” as a paid subscription.', what: 'The tab is “My steps”, the page is “Your next steps”, and “plan” now appears only for insurance plans.', img: baRename },
   { title: 'A Guide on ADHD and dyslexia', why: 'Three of six testers wanted to understand the conditions, and when to worry, before acting.', what: 'Common signs and a “Talk to your pediatrician if…” box for each condition, with sources from CDC, NIMH, NICHD and AAP.', img: baGuide },
@@ -343,9 +343,9 @@ export function KaleidoCaseStudy() {
         </section>
 
         <section className="case-section">
-          <span className="eyebrow">07 — WEEK 1 → WEEK 2</span>
+          <span className="eyebrow">07 — BEFORE → AFTER TESTING</span>
           <h2 className="case-h2">What changed after testing</h2>
-          <p>Each change below came from a tester or the instructor’s review. The screenshots show the app before and after.</p>
+          <p>Each change below came from testing or a design review. The screenshots show the app before and after.</p>
           <div className="case-ba-list">
             {BEFORE_AFTER.map(x => (
               <article key={x.title} className="case-ba case-ba--split">
@@ -355,7 +355,7 @@ export function KaleidoCaseStudy() {
                   <div className="case-fix-row"><span className="label case-after">WHAT CHANGED</span><p>{x.what}</p></div>
                 </div>
                 <a href={x.img} target="_blank" rel="noopener noreferrer" className="case-zoom case-ba-img" aria-label={`Open the before and after screenshots for “${x.title}” at full size`}>
-                  <img src={x.img} alt={`Before (Week 1) and after (Week 2): ${x.title.toLowerCase()}`} loading="lazy" />
+                  <img src={x.img} alt={`Before and after testing: ${x.title.toLowerCase()}`} loading="lazy" />
                 </a>
               </article>
             ))}

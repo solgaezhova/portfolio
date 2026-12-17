@@ -329,7 +329,7 @@ export const PROJECTS: Project[] = [
     "title": "Kaleido",
     "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
     "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
-    "role": "UX Researcher, Product Designer & Builder",
+    "role": "UX Researcher, Product Designer & Engineer",
     "live": "https://kaleido-next-step.vercel.app/",
     "liveLabel": "Try the app",
     "caseStudy": "/case-studies/kaleido",
