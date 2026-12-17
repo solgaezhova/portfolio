@@ -327,9 +327,9 @@ export function KaleidoCaseStudy() {
         </section>
 
         <section className="case-section">
-          <span className="eyebrow">07 — BEFORE → AFTER TESTING</span>
+          <span className="eyebrow">07 — VERSION 1 → VERSION 2</span>
           <h2 className="case-h2">What changed after testing</h2>
-          <p>Each change below came from testing or a design review. The screenshots show the app before and after.</p>
+          <p>Each change below came from usability testing or a design review. The screenshots show version 1, then version 2 after usability testing.</p>
           <div className="case-ba-list">
             {BEFORE_AFTER.map(x => (
               <article key={x.title} className="case-ba case-ba--split">
@@ -338,8 +338,8 @@ export function KaleidoCaseStudy() {
                   <div className="case-fix-row"><span className="label">WHY</span><p>{x.why}</p></div>
                   <div className="case-fix-row"><span className="label case-after">WHAT CHANGED</span><p>{x.what}</p></div>
                 </div>
-                <a href={x.img} target="_blank" rel="noopener noreferrer" className="case-zoom case-ba-img" aria-label={`Open the before and after screenshots for “${x.title}” at full size`}>
-                  <img src={x.img} alt={`Before and after testing: ${x.title.toLowerCase()}`} loading="lazy" />
+                <a href={x.img} target="_blank" rel="noopener noreferrer" className="case-zoom case-ba-img" aria-label={`Open the version 1 and version 2 screenshots for “${x.title}” at full size`}>
+                  <img src={x.img} alt={`Version 1 and version 2 after usability testing: ${x.title.toLowerCase()}`} loading="lazy" />
                 </a>
               </article>
             ))}
