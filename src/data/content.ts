@@ -159,6 +159,7 @@ export const PROJECTS: Project[] = [
     "role": "UX Researcher & UI/UX Designer",
     "live": "https://provider-lookup-tool.vercel.app/",
     "caseStudy": "/case-studies/practice-information-card",
+    "caseStudyTeaser": "9 usability issues, ranked by severity, and how I fixed them",
     "liveLabel": "Interactive prototype",
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [

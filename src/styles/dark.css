@@ -122,6 +122,8 @@
 :root[data-theme='dark'] .testimonial { background: linear-gradient(140deg, oklch(0.32 0.04 200), oklch(0.31 0.04 255)); }
 
 /* Case study pages */
+:root[data-theme='dark'] .project-case { box-shadow: 0 12px 28px oklch(0.1 0.02 240 / .5); }
+:root[data-theme='dark'] .project-case-label { color: oklch(0.42 0.08 195); }
 :root[data-theme='dark'] .case-back:hover { background: oklch(0.34 0.025 240); color: var(--ink); }
 :root[data-theme='dark'] .case-facts > div,
 :root[data-theme='dark'] .case-fix,
@@ -133,10 +135,17 @@
 :root[data-theme='dark'] .case-severity { border-top-color: var(--line); border-right-color: var(--line); border-bottom-color: var(--line); }
 :root[data-theme='dark'] .case-stat,
 :root[data-theme='dark'] .case-priority { border-color: var(--line); }
-:root[data-theme='dark'] .case-severity--high .case-severity-badge { background: oklch(0.33 0.08 27); color: oklch(0.86 0.08 27); }
-:root[data-theme='dark'] .case-severity--medium .case-severity-badge { background: oklch(0.34 0.06 70); color: oklch(0.88 0.1 80); }
-:root[data-theme='dark'] .case-severity--low .case-severity-badge { background: oklch(0.32 0.04 215); color: oklch(0.86 0.06 215); }
 :root[data-theme='dark'] .case-finding-meta { color: oklch(0.78 0.09 195); }
+
+/* Case study: severity and before/after colors, tuned for the dark background */
+:root[data-theme='dark'] .case { --sev-high: oklch(0.66 0.19 27); --sev-high-bg: oklch(0.33 0.08 27); --sev-high-ink: oklch(0.87 0.08 27);
+  --sev-medium: oklch(0.78 0.15 75); --sev-medium-bg: oklch(0.34 0.06 75); --sev-medium-ink: oklch(0.9 0.1 85);
+  --sev-low: oklch(0.7 0.1 235); --sev-low-bg: oklch(0.32 0.05 235); --sev-low-ink: oklch(0.88 0.06 235);
+  --before: oklch(0.66 0.19 27); --before-bg: oklch(0.3 0.06 27); --after-bg: oklch(0.32 0.06 160); }
+:root[data-theme='dark'] .case-ref--high { color: oklch(0.15 0.02 27); }
+:root[data-theme='dark'] .case-ref--low { color: oklch(0.15 0.02 235); }
+:root[data-theme='dark'] .case-tag--after { color: oklch(0.88 0.1 160); }
+:root[data-theme='dark'] .case-ba { border-top-color: var(--line); }
 
 /* Contact is already dark; separate it from the page above. */
 :root[data-theme='dark'] .contact { background: oklch(0.2 0.025 235); border-top: 1px solid var(--line); }

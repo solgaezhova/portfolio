@@ -138,16 +138,22 @@ export function Projects({ narrow, theme }: { narrow: boolean; theme: Theme }) {
                 <span className="project-role-name">{p.role}</span>
               </div>
             )}
-            {(p.live || p.github || p.caseStudy) && (
+            {p.caseStudy && (
+              <a href={p.caseStudy} className="project-case">
+                <span className="project-case-text">
+                  <span className="project-case-label">UX CASE STUDY</span>
+                  <span className="project-case-title">{p.caseStudyTeaser ?? 'Read the case study'}</span>
+                </span>
+                <span className="project-case-arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {(p.live || p.github) && (
             <div className="project-links">
               {p.live && (
                 <a href={p.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {p.liveLabel}</a>
               )}
               {p.github && (
                 <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-github">GitHub</a>
-              )}
-              {p.caseStudy && (
-                <a href={p.caseStudy} className="project-github">Read UX case study →</a>
               )}
             </div>
             )}

@@ -25,18 +25,19 @@ const FACTS = [
 
 const STATS = [
   { value: '9', label: 'usability issues found' },
-  { value: '5', label: 'high-severity issues on the main call path' },
+  { value: '5', label: 'high-severity issues on the main call path', tone: 'high' },
   { value: '4', label: 'screens redesigned in a working coded prototype' },
 ];
 
 type Finding = { n: number; title: string; heuristic: string; where: string; impact: string };
 
 /** Findings from the audit, grouped by severity on Nielsen's 0–4 scale. */
-const SEVERITIES: { level: string; score: string; tone: string; findings: Finding[] }[] = [
+const SEVERITIES: { level: string; score: string; tone: string; meaning: string; findings: Finding[] }[] = [
   {
     level: 'High',
     score: '3',
     tone: 'high',
+    meaning: 'Slows agents down on the main call path. Fix first.',
     findings: [
       { n: 1, title: 'Search has no suggestions and returns a bulky table', heuristic: 'H7 Flexibility and efficiency of use', where: 'Home page, results', impact: 'Agents type a full query, submit it, then scan a long table to find one practice. That adds time to every call.' },
       { n: 2, title: 'Key practice details are buried in dense tables', heuristic: 'H8 Aesthetic and minimalist design', where: 'Practice page', impact: 'Address, hours and website are what callers ask for most, but they sit among low-priority data while the caller waits.' },
@@ -49,6 +50,7 @@ const SEVERITIES: { level: string; score: string; tone: string; findings: Findin
     level: 'Medium',
     score: '2',
     tone: 'medium',
+    meaning: 'Causes mistakes or extra steps, mostly for newer agents.',
     findings: [
       { n: 6, title: 'No guidance on what to type in search', heuristic: 'H10 Help and documentation', where: 'Home page', impact: 'New agents don’t know whether to search by name, provider or COID, so they make failed searches.' },
       { n: 7, title: 'Provider table lacks clear headers and a color legend', heuristic: 'H6 Recognition rather than recall', where: 'Practice page', impact: 'Agents have to remember what each color and unlabeled column means, so new staff misread provider status.' },
@@ -59,6 +61,7 @@ const SEVERITIES: { level: string; score: string; tone: string; findings: Findin
     level: 'Low',
     score: '1',
     tone: 'low',
+    meaning: 'Wastes space or limits devices. Fix when time allows.',
     findings: [
       { n: 9, title: 'Layout wastes space on desktop and breaks on mobile', heuristic: 'H8 Aesthetic and minimalist design', where: 'Home page, all pages', impact: 'Large empty areas push useful content down, and the tool can’t be used on a phone or tablet.' },
     ],
@@ -134,7 +137,20 @@ const MOBILE = [
   'Every link and button is at least 24px tall, and long practice names wrap instead of being cut off.',
 ];
 
-const Ref = ({ n }: { n: number }) => <span className="case-ref" title={`Finding ${n}`}>{String(n).padStart(2, '0')}</span>;
+/** Severity of each finding number, so every reference to a finding carries its color. */
+const SEVERITY_OF: Record<number, { tone: string; level: string }> = Object.fromEntries(
+  SEVERITIES.flatMap(s => s.findings.map(f => [f.n, { tone: s.tone, level: s.level }])),
+);
+
+/** A finding number, colored by its severity. Screen readers hear the number and severity. */
+const Ref = ({ n }: { n: number }) => {
+  const s = SEVERITY_OF[n];
+  return (
+    <span className={`case-ref case-ref--${s.tone}`} role="img" aria-label={`Finding ${n}, ${s.level.toLowerCase()} severity`}>
+      {String(n).padStart(2, '0')}
+    </span>
+  );
+};
 
 export function PracticeInfoCardCaseStudy() {
   const { theme, toggle } = useTheme();
@@ -159,7 +175,8 @@ export function PracticeInfoCardCaseStudy() {
         </div>
       </nav>
 
-      <header className="case-hero container">
+      <header>
+      <div className="case-hero container">
         <span className="eyebrow">UX AUDIT · CASE STUDY</span>
         <h1 className="case-title">{project.title}</h1>
         <p className="case-lede">
@@ -179,11 +196,12 @@ export function PracticeInfoCardCaseStudy() {
             <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Open the prototype</a>
           </div>
         )}
-      </header>
+      </div>
 
       <div className="case-figure container">
         <img src={devices} alt="Practice Information Card redesign on a laptop and a phone" />
       </div>
+      </header>
 
       <main className="container case-body">
         <section className="case-section">
@@ -196,7 +214,7 @@ export function PracticeInfoCardCaseStudy() {
           </p>
           <div className="case-stats">
             {STATS.map(s => (
-              <div key={s.label} className="case-stat">
+              <div key={s.label} className={`case-stat ${'tone' in s ? `case-stat--${s.tone}` : ''}`}>
                 <span className="case-stat-value">{s.value}</span>
                 <span>{s.label}</span>
               </div>
@@ -207,13 +225,17 @@ export function PracticeInfoCardCaseStudy() {
         <section className="case-section">
           <span className="eyebrow">02 — FINDINGS BY SEVERITY</span>
           <h2 className="case-h2">The worst problems were in search and finding key details</h2>
-          <p>Those are the tasks agents repeat on every call. Severity uses Nielsen’s scale, from 4 (catastrophe) to 1 (cosmetic).</p>
+          <p>
+            Those are the tasks agents repeat on every call. Severity uses Nielsen’s scale from 4 (catastrophe) to 1
+            (cosmetic). The color of each finding number matches its severity everywhere on this page.
+          </p>
           <div className="case-severities">
             {SEVERITIES.map(s => (
               <div key={s.level} className={`case-severity case-severity--${s.tone}`}>
                 <div className="case-severity-head">
-                  <span className="case-severity-badge">{s.score} · {s.level}</span>
+                  <h3 className="case-severity-badge">{s.level} · {s.score}</h3>
                   <span className="case-severity-count">{s.findings.length} {s.findings.length === 1 ? 'finding' : 'findings'}</span>
+                  <span className="case-severity-meaning">{s.meaning}</span>
                 </div>
                 <div className="case-findings">
                   {s.findings.map(f => (
@@ -264,27 +286,35 @@ export function PracticeInfoCardCaseStudy() {
         <section className="case-section">
           <span className="eyebrow">04 — BEFORE → AFTER</span>
           <h2 className="case-h2">Four screens, redesigned</h2>
-          <p className="case-note">
-            The “before” screens are recreations with fictional data, to keep the client’s screens confidential. They show
-            the same layout problems, and the red markers match the finding numbers.
-          </p>
+          <aside className="case-callout" aria-label="About the before screens">
+            <b>About the “before” screens.</b> They are not exact copies of the original tool. I recreated them with
+            fictional data to keep the client’s screens confidential, while showing the same problems. The red numbered
+            markers match the finding numbers.
+          </aside>
+          <p className="case-hint">Select any screen to open it at full size.</p>
           <div className="case-ba-list">
             {BEFORE_AFTER.map(x => (
               <article key={x.title} className="case-ba">
                 <h3 className="case-fix-title">{x.title}</h3>
                 <div className="case-ba-pair">
-                  <figure className="case-screen">
-                    <span className="label">BEFORE · RECREATED</span>
-                    <img src={x.before} alt={`${x.title} of the original tool, recreated`} loading="lazy" />
+                  <figure className="case-screen case-screen--before">
+                    <span className="case-tag case-tag--before">Before</span>
+                    <a href={x.before} target="_blank" rel="noopener noreferrer" className="case-zoom" aria-label={`Open the recreated ${x.title.toLowerCase()} at full size`}>
+                      <img src={x.before} alt={`${x.title} of the original tool, recreated to show its issues`} loading="lazy" />
+                    </a>
+                    <figcaption>Recreated screen, not an exact copy of the original. It shows the issues of the old version.</figcaption>
                   </figure>
-                  <figure className="case-screen">
-                    <span className="label case-after">AFTER</span>
-                    <img src={x.after} alt={`Redesigned ${x.title.toLowerCase()}`} loading="lazy" />
+                  <figure className="case-screen case-screen--after">
+                    <span className="case-tag case-tag--after">After</span>
+                    <a href={x.after} target="_blank" rel="noopener noreferrer" className="case-zoom" aria-label={`Open the redesigned ${x.title.toLowerCase()} at full size`}>
+                      <img src={x.after} alt={`Redesigned ${x.title.toLowerCase()}`} loading="lazy" />
+                    </a>
+                    <figcaption>The redesign in the working prototype.</figcaption>
                   </figure>
                 </div>
                 <ul className="case-changes">
                   {x.changes.map(([text, n]) => (
-                    <li key={text}>{n ? <Ref n={n} /> : <span className="case-ref case-ref--none" />}<span>{text}</span></li>
+                    <li key={text}>{n ? <Ref n={n} /> : <span className="case-dot" />}<span>{text}</span></li>
                   ))}
                 </ul>
               </article>
