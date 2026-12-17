@@ -129,8 +129,6 @@
 .case-dot { flex: 0 0 8px; width: 8px; height: 8px; margin: 8px 14px 0 14px; }
 
 /* Before and after: red for the old version, green for the redesign, each with a text tag. */
-.case-callout { padding: 16px 20px; border-radius: 14px; background: var(--before-bg); border-left: 4px solid var(--before); font-size: 16px; line-height: 1.6; color: var(--ink); max-width: 72ch; }
-.case-callout b { font-weight: 600; }
 .case-tag { align-self: flex-start; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
 .case-tag--before { background: var(--before-bg); color: var(--sev-high-ink); }
 .case-tag--after { background: var(--after-bg); color: oklch(0.38 0.1 160); }
