@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import devices from '../assets/case-studies/practice-info-card-devices.jpg';
 import afterHome from '../assets/case-studies/pic/after-home.webp';
 import afterMobile from '../assets/case-studies/pic/after-mobile.webp';
 import afterPractice from '../assets/case-studies/pic/after-practice.webp';
@@ -9,6 +8,8 @@ import beforeHome from '../assets/case-studies/pic/before-home.webp';
 import beforePractice from '../assets/case-studies/pic/before-practice.webp';
 import beforeProvider from '../assets/case-studies/pic/before-provider.webp';
 import beforeSearch from '../assets/case-studies/pic/before-search.webp';
+import { MoreWork } from '../components/MoreWork';
+import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { PROJECTS } from '../data/content';
 import { useTheme } from '../hooks/useTheme';
@@ -175,33 +176,14 @@ export function PracticeInfoCardCaseStudy() {
         </div>
       </nav>
 
-      <header>
-      <div className="case-hero container">
-        <span className="eyebrow">UX AUDIT · CASE STUDY</span>
-        <h1 className="case-title">{project.title}</h1>
-        <p className="case-lede">
-          A heuristic evaluation of a call-center provider lookup tool, and a coded redesign of the screens agents use on
-          every call.
-        </p>
-        <dl className="case-facts">
-          {FACTS.map(f => (
-            <div key={f.label}>
-              <dt className="label">{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {project.live && (
-          <div className="case-actions">
-            <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Open the prototype</a>
-          </div>
-        )}
-      </div>
-
-      <div className="case-figure container">
-        <img src={devices} alt="Practice Information Card redesign on a laptop and a phone" />
-      </div>
-      </header>
+      <ProjectHero
+        p={project}
+        theme={theme}
+        eyebrow="UX AUDIT · CASE STUDY"
+        lede="A heuristic evaluation of a call-center provider lookup tool, and a coded redesign of the screens agents use on every call."
+        facts={FACTS}
+        watchHref="#watch"
+      />
 
       <main className="container case-body">
         <section className="case-section">
@@ -348,25 +330,21 @@ export function PracticeInfoCardCaseStudy() {
           </div>
         </section>
 
-        <section className="case-section case-try">
+        <section className="case-section case-try" id="watch">
           <span className="eyebrow">07 — TRY IT</span>
           <h2 className="case-h2">Watch the flow, then try it yourself</h2>
           <video className="case-video" src="/videos/project2-flow.mp4" poster={afterHome} controls muted playsInline preload="metadata">
             Search for “bro”, open a provider, then jump to their practice and its details.
           </video>
-          <ol>
-            <li>Type “bro” in the search.</li>
-            <li>Select any clinic or provider from the grouped results.</li>
-            <li>Move between the provider and practice pages, and use the breadcrumbs to go back.</li>
-          </ol>
+          {project.demo && <ol>{project.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>}
           <div className="case-actions">
             {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ Open the prototype</a>
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {project.liveLabel}</a>
             )}
-            <a href="/#projects" className="project-github">← Back to portfolio</a>
           </div>
         </section>
       </main>
+      <MoreWork title={project.title} />
     </div>
   );
 }

@@ -1,0 +1,25 @@
+.phero { display: flex; flex-direction: column; gap: 20px; padding-top: clamp(24px, 3.5vw, 48px); padding-bottom: 24px; }
+.phero-head { display: flex; flex-direction: column; gap: 12px; }
+.phero-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.phero-lede { margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: var(--muted); max-width: 70ch; text-wrap: pretty; }
+
+/* Laptop with the phone in front of its right corner */
+.phero-stage { position: relative; margin-top: 4px; padding: clamp(18px, 3vw, 40px) clamp(18px, 6vw, 96px) clamp(18px, 3vw, 36px); border-radius: 28px; background: radial-gradient(120% 100% at 50% 0%, oklch(0.97 0.025 200), oklch(0.91 0.035 215)); display: flex; justify-content: center; }
+.phero-laptop { margin: 0; width: min(100%, 860px); display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 24px 30px oklch(0.4 0.08 220 / .25)); }
+.phero-laptop-lid { width: 88%; padding: 2% 2% 2.4%; border-radius: 16px 16px 4px 4px; background: oklch(0.24 0.02 245); box-shadow: inset 0 0 0 1px oklch(0.36 0.02 245); }
+.phero-laptop-screen { aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; background: #fff; }
+.phero-laptop-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.phero-laptop-base { width: 100%; height: clamp(8px, 1.2vw, 14px); border-radius: 2px 2px 14px 14px; background: linear-gradient(180deg, oklch(0.9 0.008 230), oklch(0.76 0.012 235)); }
+.phero-phone { position: absolute; right: clamp(12px, 5vw, 72px); bottom: clamp(10px, 2vw, 24px); margin: 0; width: clamp(92px, 15vw, 200px); padding: 2.2%; padding: clamp(4px, .55vw, 8px); border-radius: clamp(16px, 2.4vw, 32px); background: oklch(0.2 0.02 245); box-shadow: 0 24px 40px oklch(0.3 0.06 230 / .35), inset 0 0 0 1px oklch(0.38 0.02 245); }
+.phero-phone-screen { aspect-ratio: 390 / 844; border-radius: clamp(12px, 1.9vw, 25px); overflow: hidden; background: #fff; }
+.phero-phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.phero-facts { margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .phero-stage { padding: 16px 12px; border-radius: 20px; justify-content: space-between; align-items: flex-end; gap: 8px; }
+  .phero-laptop { width: 72%; }
+  .phero-phone { position: static; flex: none; width: 25%; }
+}
+:root[data-theme='dark'] .phero-stage { background: radial-gradient(120% 100% at 50% 0%, oklch(0.34 0.03 220), oklch(0.24 0.02 240)); }
+:root[data-theme='dark'] .phero-laptop { filter: drop-shadow(0 24px 30px oklch(0 0 0 / .5)); }
+:root[data-theme='dark'] .phero-laptop-lid, :root[data-theme='dark'] .phero-phone { background: oklch(0.14 0.01 245); box-shadow: inset 0 0 0 1px oklch(0.42 0.02 245); }

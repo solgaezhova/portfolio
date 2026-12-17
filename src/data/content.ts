@@ -1,9 +1,22 @@
+import mobileUrgent from '../assets/mobile/urgent-hca.webp';
+import mobilePic from '../assets/mobile/pic.webp';
+import mobileKaleido from '../assets/mobile/kaleido.webp';
+import mobileClinic from '../assets/mobile/clinic.webp';
+import mobileMarket from '../assets/mobile/market.webp';
+import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
+import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
+import kaleidoEvaluators from '../assets/screenshots/project4-kaleido-evaluators.webp';
+import kaleidoGuide from '../assets/screenshots/project4-kaleido-guide.webp';
+import kaleidoHome from '../assets/screenshots/project4-kaleido-home.webp';
+import kaleidoQuestions from '../assets/screenshots/project4-kaleido-questions.webp';
+import kaleidoSteps from '../assets/screenshots/project4-kaleido-steps.webp';
 import project2NewHome from '../assets/screenshots/project2-new-home.webp';
 import project2NewPractice from '../assets/screenshots/project2-new-practice.webp';
 import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
 import project2NewSearch from '../assets/screenshots/project2-new-search.webp';
-import project1Poster from '../assets/posters/project1-poster.png';
+import project1Poster from '../assets/posters/project1-demo-poster.webp';
+import project1HcaHome from '../assets/posters/project1-poster.png';
 import project1Screenshot2SearchResults from '../assets/screenshots/project1-screenshot2-search-results.png';
 import project1Screenshot3NearbyClinics from '../assets/screenshots/project1-screenshot3-nearby-clinics.png';
 import project1Screenshot4MapView from '../assets/screenshots/project1-screenshot4-map-view.png';
@@ -69,9 +82,24 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
+    "cover": project1HcaHome,
+    "mobile": mobileUrgent,
+    "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
     "desc": "A production healthcare application that helps call-center teams find clinic services and availability faster.",
     "role": "Product Designer & Frontend Engineer",
+    "live": "https://solgaezhova.github.io/servicesdashboard/",
+    "liveLabel": "Try the demo",
+    "github": "https://github.com/solgaezhova/servicesdashboard",
+    "demo": {
+      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data.",
+      "steps": [
+        "Type “Woodlands” in the clinic search and pick it from the suggestions.",
+        "Choose any service and click Search.",
+        "Check availability for today, then click Check Tomorrow.",
+        "Click Show Nearby Options and view them as a list or on the map."
+      ]
+    },
     "challenge": "When a patient called the call center, operators needed to find a clinic that could provide the requested service. Previously, operators had to contact clinics individually to find availability.",
     "stack": [
       "React",
@@ -134,7 +162,7 @@ export const PROJECTS: Project[] = [
     ],
     "media": [
       {
-        "caption": "From clinic search to availability and nearby alternatives",
+        "caption": "The flow in the demo: search a clinic and service, check today and tomorrow, then nearby clinics as a list and on the map",
         "video": "/videos/project1-recording.mp4",
         "poster": project1Poster
       },
@@ -154,18 +182,29 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Practice Information Card",
+    "mobile": mobilePic,
+    "tab": "UX audit and redesign of a provider lookup tool",
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
     "live": "https://provider-lookup-tool.vercel.app/",
     "caseStudy": "/case-studies/practice-information-card",
     "caseStudyTeaser": "9 usability issues, ranked by severity, and how I fixed them",
-    "liveLabel": "Interactive prototype",
+    "liveLabel": "Try the prototype",
+    "demo": {
+      "note": "A concept redesign built as a working prototype. All practices, providers and details are fictional.",
+      "steps": [
+        "Start typing “bro” in the search.",
+        "Open Dr. Brown or the clinic from the grouped results.",
+        "Move between the provider and clinic pages in either direction."
+      ]
+    },
     "challenge": "Call center teams needed a faster way to find providers, services, and practice details. The existing experience was difficult to scan and slowed access to critical information.",
     "stack": [
       "Figma Make",
+      "Claude Design",
+      "Claude Code",
       "UX Research",
-      "UI/UX Design",
       "Accessibility"
     ],
     "impactLabel": "BUSINESS IMPACT",
@@ -238,12 +277,118 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    "title": "Kaleido",
+    "mobile": mobileKaleido,
+    "tab": "Helps parents find the next step for a child’s focus or reading",
+    "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
+    "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
+    "role": "UX Researcher, Product Designer & Engineer",
+    "live": "https://kaleido-next-step.vercel.app/",
+    "liveLabel": "Try the app",
+    "demo": {
+      "note": "A free, working app. Answers stay on your device.",
+      "steps": [
+        "Pick your child’s age on the Home page.",
+        "Answer six short questions.",
+        "Open My steps, then compare Evaluators."
+      ]
+    },
+    "caseStudy": "/case-studies/kaleido",
+    "caseStudyTeaser": "From 42 parent posts and 6 usability tests to a working app",
+    "challenge": "Parents who suspect ADHD or dyslexia don’t know whether to worry, are often told to wait, and can’t tell who evaluates what or what it will cost. Each delay can mean months without support at school.",
+    "stack": [
+      "Social listening",
+      "Usability testing",
+      "MoSCoW prioritization",
+      "Claude (AI builder)",
+      "Vercel",
+      "WCAG 2.2 AA"
+    ],
+    "impactLabel": "KEY FEATURES",
+    "impact": [
+      {
+        "title": "6 questions",
+        "sub": "One recommended route, with reasons"
+      },
+      {
+        "title": "Next steps",
+        "sub": "In order, marked done as you go"
+      },
+      {
+        "title": "Evaluators",
+        "sub": "Compared by wait, cost and insurance"
+      },
+      {
+        "title": "Private",
+        "sub": "No account; answers stay on the device"
+      }
+    ],
+    "built": [
+      "Coded 42 parent posts from Reddit into five barriers, and let the evidence change my assumptions.",
+      "Designed a next-step finder: six questions, one route, numbered steps and who to contact.",
+      "Built a working app with Claude through 12 iterations, with accessibility, privacy and fact checks.",
+      "Tested with six people, prioritized feedback with MoSCoW, and shipped every Must change."
+    ],
+    "challenges": [
+      {
+        "title": "Never a diagnosis",
+        "text": "Rule-based, transparent routes and hedged claims, so the app guides without suggesting a condition."
+      },
+      {
+        "title": "Designed for stress",
+        "text": "One recommended route, plain language, calm colors and dyslexia-friendly type."
+      },
+      {
+        "title": "Privacy by design",
+        "text": "No account, no child’s name, answers stay on the device and delete after 90 days."
+      },
+      {
+        "title": "Two systems",
+        "text": "The journey crosses healthcare and schools, so the app explains both routes."
+      }
+    ],
+    "media": [
+      {
+        "caption": "The flow: six answers, a recommended route and next steps, then evaluators and the Guide",
+        "video": "/videos/project4-kaleido-flow.mp4",
+        "poster": kaleidoHome
+      },
+      {
+        "caption": "Six short questions, with privacy notes beside them",
+        "src": kaleidoQuestions
+      },
+      {
+        "caption": "Your next steps - one recommended route with reasons, numbered steps and progress",
+        "src": kaleidoSteps
+      },
+      {
+        "caption": "Evaluators - filtered by insurance, concern and age, with wait and cost",
+        "src": kaleidoEvaluators
+      },
+      {
+        "caption": "Guide - ADHD and dyslexia explained, with when to talk to your pediatrician",
+        "src": kaleidoGuide
+      }
+    ]
+  },
+  {
     "title": "Healthcare Clinic Dashboard",
+    "mobile": mobileClinic,
+    "cover": project3Screenshot1DashboardLight,
+    "tab": "Accessible charts and tables for clinic operations",
     "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
     "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
     "role": "Healthcare UI/UX Designer & Frontend Engineer",
     "live": "https://solgaezhova.github.io/shadcn-dashboard/",
-    "liveLabel": "Interactive demo",
+    "liveLabel": "Try the demo",
+    "demo": {
+      "note": "A personal open-source project with sample data.",
+      "steps": [
+        "Switch the trend chart between 3 months, 30 days and 7 days.",
+        "Sort, filter and customize the columns of the data table.",
+        "Toggle dark mode."
+      ]
+    },
     "github": "https://github.com/solgaezhova/shadcn-dashboard",
     "challenge": "Built as a personal project to explore modern frontend patterns for healthcare dashboards, with a focus on accessibility, data visualization, and reusable UI components.",
     "stack": [
@@ -322,17 +467,27 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Market Dashboard",
-    "kicker": "PERSONAL · CONCEPT · DESIGN",
+    "mobile": mobileMarket,
+    "tab": "Multi-clinic performance and exceptions in one view",
+    "kicker": "PERSONAL PROJECT · CONCEPT · DESIGN & BUILD",
+    "role": "UI/UX Designer & Frontend Engineer",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
-    "liveLabel": "Interactive demo",
+    "liveLabel": "Try the demo",
+    "demo": {
+      "note": "All clinics and figures are fictional sample data.",
+      "steps": [
+        "Switch between the Today and Monthly views.",
+        "Sort the clinic performance table by any column.",
+        "Hover the charts, or open “Show chart data as a table”."
+      ]
+    },
     "challenge": "Designed as a personal concept to explore how healthcare leaders could monitor multi-clinic performance in one view, with a focus on prioritizing exceptions and trends.",
     "stack": [
-      "Figma",
-      "UI/UX Design",
+      "Figma Make",
+      "Claude Code",
       "Data Visualization",
-      "Dashboard Design",
-      "Claude Code"
+      "Dashboard Design"
     ],
     "impactLabel": "KEY FEATURES",
     "impact": [
@@ -354,7 +509,7 @@ export const PROJECTS: Project[] = [
       "Created a Market Health Score and executive KPIs.",
       "Designed exception monitoring and clinic performance rankings.",
       "Designed data visualizations for trends, utilization, and satisfaction.",
-      "Created a high-fidelity interactive prototype in Figma."
+      "Built a working, interactive demo with Figma Make and Claude Code."
     ],
     "challenges": [
       {
@@ -384,6 +539,23 @@ export const PROJECTS: Project[] = [
         "src": project4Screenshot2MarketMonthly
       }
     ]
+  },
+  {
+    "title": "UI Refinements",
+    "hidden": true,
+    "tab": "Before-and-after redesigns of three production apps",
+    "kicker": "MAJOR US HEALTHCARE SYSTEM · UI DESIGN · BEFORE & AFTER",
+    "desc": "Refinements to three production apps used every day across clinics: a scheduling system, a mobile operations app and a clinic dashboard. Same data and workflows, clearer screens.",
+    "role": "UI/UX Designer & Frontend Engineer",
+    "page": "/projects/ui-refinements",
+    "cover": uiSchedCover,
+    "challenge": "",
+    "stack": [],
+    "impactLabel": "",
+    "impact": [],
+    "built": [],
+    "challenges": [],
+    "media": [{ "caption": "Scheduling system after refinement", "src": uiSchedAfter }]
   }
 ];
 
@@ -539,3 +711,6 @@ export const CONTACTS = [
 ];
 
 export const EMAIL = 'olya.yezhova@gmail.com';
+
+/** Projects shown in the projects list and the next/previous links. */
+export const LISTED_PROJECTS = PROJECTS.filter(p => !p.hidden);

@@ -36,6 +36,7 @@ export default function App() {
   return (
     <div className="page">
       <Nav wide={wide} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} onCloseMenu={() => setMenuOpen(false)} theme={theme} onToggleTheme={toggleTheme} />
+      <main>
       <Hero wide={wide} theme={theme} onToggleTheme={toggleTheme} />
       <Stats vw={vw} wide={wide} />
       <About wide={wide} />
@@ -45,6 +46,7 @@ export default function App() {
       <Articles vw={vw} />
       <Testimonials />
       <Contact />
+      </main>
     </div>
   );
 }
