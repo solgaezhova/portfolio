@@ -23,14 +23,14 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
     <header id="top" className="hero">
       <div className="hero-glow" />
       <div className="hero-copy">
-        <span className="hero-title">PRODUCT DESIGNER &amp; DEVELOPER</span>
+        <span className="hero-title">PRODUCT DESIGNER &amp; UX ENGINEER</span>
         <h1 className="hero-name">
           Olya
           <br />
           <span className="gradient-text hero-name-accent">Ezhova</span>
         </h1>
         <p className="hero-lede">
-          Designing and building intuitive digital products through the intersection of engineering, UX, and AI.
+          I design and build healthcare software used by 5,000+ people a day across 330+ clinics, from research to production code.
         </p>
         <div className="hero-ctas">
           <a href="#projects" className="hero-cta-primary">View my work →</a>
@@ -44,6 +44,10 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
+        <p className="hero-availability">
+          <span className="hero-availability-dot" aria-hidden="true" />
+          Open to full-time and part-time roles · Houston, TX · Remote
+        </p>
       </div>
 
       <div className="hero-visual" onMouseMove={onMove} onMouseLeave={() => setTilt(null)}>
@@ -66,8 +70,13 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
             <span />
           </div>
         </div>
-        {/* Empty row kept from the design: with the column gap it adds space under the laptop. */}
-        <div className="hero-visual-footer" />
+        <p className="hero-visual-caption" aria-live="off">
+          <span className="hero-visual-caption-n">{HERO_SHOTS[shot].n}</span>
+          {HERO_SHOTS[shot].project}
+          <span className="hero-visual-dots" aria-hidden="true">
+            {HERO_SHOTS.map((s, i) => <span key={s.src} className={i === shot ? 'is-on' : ''} />)}
+          </span>
+        </p>
       </div>
     </header>
   );

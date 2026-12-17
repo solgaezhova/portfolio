@@ -9,7 +9,7 @@ export function Contact() {
       <div className="contact-inner">
         <div className="contact-grid">
           <div className="contact-intro">
-            <span className="eyebrow contact-eyebrow">06 — CONTACT</span>
+            <span className="eyebrow contact-eyebrow">05 — CONTACT</span>
             <h2 className="contact-title">
               Let's build something <span className="gradient-text">great.</span>
             </h2>

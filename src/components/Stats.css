@@ -18,3 +18,20 @@
 .stat-back-item { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.35; color: oklch(0.88 0.01 230); }
 .stat-back-item > span { width: 4px; height: 4px; flex-shrink: 0; border-radius: 50%; background: oklch(0.78 0.1 190); transform: translateY(-3px); }
 .stat-back-outcome { margin-top: auto; padding-top: 8px; border-top: 1px solid oklch(0.33 0.025 240); font-size: 12.5px; font-weight: 500; line-height: 1.4; color: oklch(0.85 0.09 185); }
+
+/* Phones: two cards per row, so the four stats take one screen instead of two. */
+@media (max-width: 559px) {
+  .stats { padding-bottom: 56px; }
+  .stats-grid { gap: 10px; }
+  .stat { height: 188px; }
+  .stat-front { padding: 14px 14px; }
+  .stat-bar { width: 32px; height: 5px; }
+  .stat-value { font-size: 30px; }
+  .stat-label { font-size: 13px; line-height: 1.3; }
+  .stat-hint { font-size: 10px; letter-spacing: .04em; }
+  .stat-back { padding: 12px 12px; gap: 6px; }
+  .stat-back-title { font-size: 13.5px; gap: 7px; }
+  .stat-back-items { gap: 2px; }
+  .stat-back-item { font-size: 11px; line-height: 1.3; gap: 7px; }
+  .stat-back-outcome { display: none; }
+}

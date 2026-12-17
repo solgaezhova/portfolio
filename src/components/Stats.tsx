@@ -16,7 +16,7 @@ export function Stats({ vw, wide }: { vw: number; wide: boolean }) {
   const [flips, setFlips] = useState<Record<number, boolean>>({});
   // Mouse users flip on hover; touch / keyboard users flip on click.
   const pointer = useRef<string | null>(null);
-  const cols = vw >= 1100 ? 4 : vw >= 560 ? 2 : 1;
+  const cols = vw >= 1100 ? 4 : 2;
 
   return (
     <section className="stats">

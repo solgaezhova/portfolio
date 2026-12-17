@@ -683,8 +683,10 @@ export const QUOTES: Quote[] = [
 ];
 
 export const HERO_SHOTS = [
-  { src: project3Screenshot1DashboardLight, label: 'Overview' },
-  { src: project3Screenshot3DashboardDark, label: 'Dark mode' },
+  { src: project1Screenshot3NearbyClinics, n: '01', project: 'Urgent Care Services Dashboard', label: 'Urgent Care Services Dashboard: service hours and a list of nearby clinics' },
+  { src: project2NewSearch, n: '02', project: 'Practice Information Card', label: 'Practice Information Card: search results grouped into clinics and providers' },
+  { src: kaleidoHome, n: '03', project: 'Kaleido', label: 'Kaleido: home page asking parents their child’s age to start' },
+  { src: project3Screenshot1DashboardLight, n: '04', project: 'Healthcare Clinic Dashboard', label: 'Healthcare Clinic Dashboard: patient metrics and trend chart' },
 ];
 
 export const ENJOY = [
