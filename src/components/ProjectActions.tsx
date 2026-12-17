@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { useId, useState, type MouseEvent } from 'react';
 import type { Project } from '../data/types';
 import { flowOf } from '../utils/projects';
 import './Projects.css';
@@ -9,6 +9,8 @@ import './Projects.css';
  */
 export function ProjectActions({ p, watchHref, onWatch }: { p: Project; watchHref: string; onWatch?: () => void }) {
   const flow = flowOf(p);
+  const [howOpen, setHowOpen] = useState(false);
+  const howId = useId();
   // Bring the recording to the middle of the screen and start it. Images above it can still be loading and
   // push it down, so center it again once they settle.
   const watch = (e: MouseEvent) => {
@@ -31,12 +33,22 @@ export function ProjectActions({ p, watchHref, onWatch }: { p: Project; watchHre
         {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="project-live">↗ {p.liveLabel}</a>}
         {flow && <a href={watchHref} onClick={watch} className="project-github">▶ Watch the flow</a>}
         {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-github">Code on GitHub</a>}
+        {p.demo && (
+          <button
+            type="button"
+            className="project-howto-toggle"
+            aria-expanded={howOpen}
+            aria-controls={howId}
+            onClick={() => setHowOpen(o => !o)}
+          >
+            How to try it <span aria-hidden="true">{howOpen ? '▴' : '▾'}</span>
+          </button>
+        )}
       </div>
       {p.demo && (
-        <div className="project-demo">
-          {p.demo.note && <p>{p.demo.note}</p>}
-          <span className="label">HOW TO TRY IT</span>
+        <div id={howId} className="project-demo" hidden={!howOpen}>
           <ol>{p.demo.steps.map(s => <li key={s}>{s}</li>)}</ol>
+          {p.demo.note && <p className="project-demo-note">{p.demo.note}</p>}
         </div>
       )}
     </div>
