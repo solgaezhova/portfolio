@@ -15,7 +15,7 @@ import project2NewHome from '../assets/screenshots/project2-new-home.webp';
 import project2NewPractice from '../assets/screenshots/project2-new-practice.webp';
 import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
 import project2NewSearch from '../assets/screenshots/project2-new-search.webp';
-import project1Poster from '../assets/posters/project1-poster.png';
+import project1Poster from '../assets/posters/project1-demo-poster.webp';
 import project1Screenshot2SearchResults from '../assets/screenshots/project1-screenshot2-search-results.png';
 import project1Screenshot3NearbyClinics from '../assets/screenshots/project1-screenshot3-nearby-clinics.png';
 import project1Screenshot4MapView from '../assets/screenshots/project1-screenshot4-map-view.png';
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     ],
     "media": [
       {
-        "caption": "From clinic search to availability and nearby alternatives",
+        "caption": "The flow in the demo: search a clinic and service, check today and tomorrow, then nearby clinics as a list and on the map",
         "video": "/videos/project1-recording.mp4",
         "poster": project1Poster
       },
@@ -539,6 +539,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "UI Refinements",
+    "hidden": true,
     "tab": "Before-and-after redesigns of three production apps",
     "kicker": "MAJOR US HEALTHCARE SYSTEM · UI DESIGN · BEFORE & AFTER",
     "desc": "Refinements to three production apps used every day across clinics: a scheduling system, a mobile operations app and a clinic dashboard. Same data and workflows, clearer screens.",
@@ -707,3 +708,6 @@ export const CONTACTS = [
 ];
 
 export const EMAIL = 'olya.yezhova@gmail.com';
+
+/** Projects shown in the projects list and the next/previous links. */
+export const LISTED_PROJECTS = PROJECTS.filter(p => !p.hidden);

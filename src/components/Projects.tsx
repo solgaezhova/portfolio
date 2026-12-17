@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/content';
+import { LISTED_PROJECTS as PROJECTS } from '../data/content';
 import type { Theme } from '../hooks/useTheme';
 import { coverOf, flowOf, pageOf } from '../utils/projects';
 import './Projects.css';
@@ -14,7 +14,7 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
             <h2 className="section-title">Selected work</h2>
           </div>
           <p className="projects-intro">
-            Six projects in healthcare and beyond. Two include a full case study with research, design decisions and results.
+            Five projects in healthcare and beyond. Two include a full case study with research, design decisions and results.
           </p>
         </div>
 

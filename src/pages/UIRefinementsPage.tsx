@@ -69,6 +69,12 @@ export function UIRefinementsPage() {
   useEffect(() => {
     document.title = 'UI Refinements — before and after · Olya Ezhova';
     window.scrollTo(0, 0);
+    // Hidden from the projects list, so keep it out of search results too.
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    return () => robots.remove();
   }, []);
 
   return (

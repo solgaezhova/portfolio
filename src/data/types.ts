@@ -33,6 +33,8 @@ export interface Project {
   github?: string;
   /** Path of a separate UX case study page. */
   caseStudy?: string;
+  /** Left out of the projects list and next/previous links; its page still opens from a direct link. */
+  hidden?: boolean;
   /** Path of a custom project page, used instead of the standard one. */
   page?: string;
   /** Phone-size screenshot (390 × 844) shown in the phone frame at the top of the page. */
