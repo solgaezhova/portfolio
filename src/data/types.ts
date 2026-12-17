@@ -33,6 +33,8 @@ export interface Project {
   github?: string;
   /** Path of a separate UX case study page. */
   caseStudy?: string;
+  /** Path of a custom project page, used instead of the standard one. */
+  page?: string;
   /** Image for the home page card, in both light and dark mode. */
   cover?: string;
   /** One line shown on the case study button. */

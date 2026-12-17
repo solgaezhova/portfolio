@@ -1,3 +1,5 @@
+import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
+import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
 import kaleidoEvaluators from '../assets/screenshots/project4-kaleido-evaluators.webp';
 import kaleidoGuide from '../assets/screenshots/project4-kaleido-guide.webp';
@@ -82,7 +84,7 @@ export const PROJECTS: Project[] = [
     "liveLabel": "Try the demo",
     "github": "https://github.com/solgaezhova/servicesdashboard",
     "demo": {
-      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data, with my former employer’s approval.",
+      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data.",
       "steps": [
         "Type “Woodlands” in the clinic search and pick it from the suggestions.",
         "Choose any service and click Search.",
@@ -524,6 +526,22 @@ export const PROJECTS: Project[] = [
         "src": project4Screenshot2MarketMonthly
       }
     ]
+  },
+  {
+    "title": "UI Refinements",
+    "tab": "Before-and-after redesigns of three production apps",
+    "kicker": "MAJOR US HEALTHCARE SYSTEM · UI DESIGN · BEFORE & AFTER",
+    "desc": "Refinements to three production apps used every day across clinics: a scheduling system, a mobile operations app and a clinic dashboard. Same data and workflows, clearer screens.",
+    "role": "UI/UX Designer & Frontend Engineer",
+    "page": "/projects/ui-refinements",
+    "cover": uiSchedCover,
+    "challenge": "",
+    "stack": [],
+    "impactLabel": "",
+    "impact": [],
+    "built": [],
+    "challenges": [],
+    "media": [{ "caption": "Scheduling system after refinement", "src": uiSchedAfter }]
   }
 ];
 
