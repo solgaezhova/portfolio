@@ -80,13 +80,14 @@ export const PROJECTS: Project[] = [
     "role": "Product Designer & Frontend Engineer",
     "live": "https://solgaezhova.github.io/servicesdashboard/",
     "liveLabel": "Try the demo",
+    "github": "https://github.com/solgaezhova/servicesdashboard",
     "demo": {
-      "note": "The production app is internal to HCA, so this demo is a reproduction I built to show how it works. It uses sample clinics and data.",
+      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data, with my former employer’s approval.",
       "steps": [
-        "Type at least 3 letters of a clinic name, for example “Cypress”, and pick it from the list.",
-        "Select a service, for example BAT, and press Search to see today’s hours for that service.",
-        "Open nearby clinics to compare other locations sorted by distance.",
-        "Switch to the map to see the clinics in context, then go back to the list."
+        "Type “Woodlands” in the clinic search and pick it from the suggestions.",
+        "Choose any service and click Search.",
+        "Check availability for today, then click Check Tomorrow.",
+        "Click Show Nearby Options and view them as a list or on the map."
       ]
     },
     "challenge": "When a patient called the call center, operators needed to find a clinic that could provide the requested service. Previously, operators had to contact clinics individually to find availability.",
