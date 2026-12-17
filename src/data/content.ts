@@ -332,6 +332,7 @@ export const PROJECTS: Project[] = [
   },
   {
     "title": "Healthcare Clinic Dashboard",
+    "cover": project3Screenshot1DashboardLight,
     "tab": "Accessible charts and tables for clinic operations",
     "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
     "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",

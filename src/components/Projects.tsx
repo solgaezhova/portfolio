@@ -6,6 +6,7 @@ import './Projects.css';
 
 /** The first still of a project, for its card. */
 const coverOf = (p: Project, theme: Theme) => {
+  if (p.cover) return p.cover;
   const m = p.media[0];
   return (theme === 'dark' && m.posterDark) || m.poster || m.src || p.media.find(x => x.src)?.src;
 };
@@ -21,8 +22,7 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
             <h2 className="section-title">Selected work</h2>
           </div>
           <p className="projects-intro">
-            {PROJECTS.length} projects. The ones marked <span className="project-card-badge">Case study</span> walk through
-            research, decisions and results.
+            Five projects in healthcare and beyond. Two include a full case study with research, design decisions and results.
           </p>
         </div>
 
