@@ -31,17 +31,26 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
             <li key={p.title} className={`project-card ${p.caseStudy ? 'project-card--case' : ''}`}>
               <a href={pageOf(p)} className="project-card-link">
                 <div className="project-card-cover">
-                  <img src={coverOf(p, theme)} alt="" loading="lazy" />
-                  {p.caseStudy && <span className="project-card-badge project-card-badge--float">Case study</span>}
+                  <div className="card-laptop" aria-hidden="true">
+                    <div className="card-laptop-lid">
+                      <div className="card-laptop-screen">
+                        <img src={coverOf(p, theme)} alt="" loading="lazy" />
+                      </div>
+                    </div>
+                    <div className="card-laptop-base" />
+                  </div>
                 </div>
                 <div className="project-card-body">
                   <span className="project-card-meta">
                     <span className="project-card-n">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="project-kicker">{p.kicker}</span>
+                    {p.caseStudy && <span className="project-card-badge">Case study</span>}
                   </span>
                   <h3 className="project-card-title">{p.title}</h3>
                   {p.tab && <p className="project-card-desc">{p.tab}</p>}
-                  {p.role && <span className="project-card-role">{p.role}</span>}
+                  <dl className="project-card-facts">
+                    <div><dt>Type</dt><dd className="project-card-kicker">{p.kicker}</dd></div>
+                    {p.role && <div><dt>Role</dt><dd>{p.role}</dd></div>}
+                  </dl>
                   <span className="project-card-cta">
                     {p.caseStudy ? 'Read case study' : 'View project'} <span aria-hidden="true">→</span>
                   </span>

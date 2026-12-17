@@ -245,90 +245,6 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    "title": "Healthcare Clinic Dashboard",
-    "tab": "Accessible charts and tables for clinic operations",
-    "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
-    "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
-    "role": "Healthcare UI/UX Designer & Frontend Engineer",
-    "live": "https://solgaezhova.github.io/shadcn-dashboard/",
-    "liveLabel": "Interactive demo",
-    "github": "https://github.com/solgaezhova/shadcn-dashboard",
-    "challenge": "Built as a personal project to explore modern frontend patterns for healthcare dashboards, with a focus on accessibility, data visualization, and reusable UI components.",
-    "stack": [
-      "Next.js 16",
-      "TypeScript",
-      "shadcn/ui",
-      "Tailwind CSS",
-      "Recharts",
-      "TanStack Table",
-      "GitHub Pages",
-      "GitHub Actions"
-    ],
-    "impactLabel": "KEY FEATURES",
-    "impact": [
-      {
-        "title": "4 metric cards",
-        "sub": "Patients, wait time, rooms, staff"
-      },
-      {
-        "title": "Trend analysis",
-        "sub": "3-month, 30-day, and 7-day"
-      },
-      {
-        "title": "Data table",
-        "sub": "Sorting, filtering, table controls"
-      },
-      {
-        "title": "Dark mode",
-        "sub": "Full theme switching"
-      }
-    ],
-    "built": [
-      "Designed and implemented the complete healthcare dashboard UI.",
-      "Built interactive metric cards, charts, and data tables.",
-      "Implemented responsive layouts and dark mode.",
-      "Used Figma Make and GitHub Copilot to accelerate design and development."
-    ],
-    "challenges": [
-      {
-        "title": "Accessible data visualization",
-        "text": "Designed an OKLCH-based color system to distinguish chart data without relying on color alone."
-      },
-      {
-        "title": "Reusable UI system",
-        "text": "Built dashboard components with shared tokens and shadcn/ui for consistent styling."
-      },
-      {
-        "title": "Dense clinical data",
-        "text": "Organized metrics, charts, and tables into a clear hierarchy without overwhelming the user."
-      },
-      {
-        "title": "Responsive dashboard",
-        "text": "Designed two-column layout to adapt across desktop, tablet, and mobile."
-      }
-    ],
-    "media": [
-      {
-        "caption": "Interactive dashboard with trends, data tables, and dark mode",
-        "video": "/videos/project3-recording.mp4",
-        "poster": project3Screenshot3DashboardDark,
-        "posterDark": project3Screenshot1DashboardLight
-      },
-      {
-        "caption": "Light mode - metric cards (patients, wait time, exam rooms, staff) and patient trend chart",
-        "src": project3Screenshot1DashboardLight
-      },
-      {
-        "caption": "Full view - trend chart with tooltip active and clinic operations table",
-        "src": project3Screenshot5DashboardFullAlt
-      },
-      {
-        "caption": "Dark mode - full color token switching for 24/7 clinical operations",
-        "src": project3Screenshot3DashboardDark
-      }
-    ]
-  },
-  {
     "title": "Kaleido",
     "tab": "Helps parents find the next step for a child’s focus or reading",
     "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
@@ -411,6 +327,90 @@ export const PROJECTS: Project[] = [
       {
         "caption": "Guide - ADHD and dyslexia explained, with when to talk to your pediatrician",
         "src": kaleidoGuide
+      }
+    ]
+  },
+  {
+    "title": "Healthcare Clinic Dashboard",
+    "tab": "Accessible charts and tables for clinic operations",
+    "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
+    "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
+    "role": "Healthcare UI/UX Designer & Frontend Engineer",
+    "live": "https://solgaezhova.github.io/shadcn-dashboard/",
+    "liveLabel": "Interactive demo",
+    "github": "https://github.com/solgaezhova/shadcn-dashboard",
+    "challenge": "Built as a personal project to explore modern frontend patterns for healthcare dashboards, with a focus on accessibility, data visualization, and reusable UI components.",
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "shadcn/ui",
+      "Tailwind CSS",
+      "Recharts",
+      "TanStack Table",
+      "GitHub Pages",
+      "GitHub Actions"
+    ],
+    "impactLabel": "KEY FEATURES",
+    "impact": [
+      {
+        "title": "4 metric cards",
+        "sub": "Patients, wait time, rooms, staff"
+      },
+      {
+        "title": "Trend analysis",
+        "sub": "3-month, 30-day, and 7-day"
+      },
+      {
+        "title": "Data table",
+        "sub": "Sorting, filtering, table controls"
+      },
+      {
+        "title": "Dark mode",
+        "sub": "Full theme switching"
+      }
+    ],
+    "built": [
+      "Designed and implemented the complete healthcare dashboard UI.",
+      "Built interactive metric cards, charts, and data tables.",
+      "Implemented responsive layouts and dark mode.",
+      "Used Figma Make and GitHub Copilot to accelerate design and development."
+    ],
+    "challenges": [
+      {
+        "title": "Accessible data visualization",
+        "text": "Designed an OKLCH-based color system to distinguish chart data without relying on color alone."
+      },
+      {
+        "title": "Reusable UI system",
+        "text": "Built dashboard components with shared tokens and shadcn/ui for consistent styling."
+      },
+      {
+        "title": "Dense clinical data",
+        "text": "Organized metrics, charts, and tables into a clear hierarchy without overwhelming the user."
+      },
+      {
+        "title": "Responsive dashboard",
+        "text": "Designed two-column layout to adapt across desktop, tablet, and mobile."
+      }
+    ],
+    "media": [
+      {
+        "caption": "Interactive dashboard with trends, data tables, and dark mode",
+        "video": "/videos/project3-recording.mp4",
+        "poster": project3Screenshot3DashboardDark,
+        "posterDark": project3Screenshot1DashboardLight
+      },
+      {
+        "caption": "Light mode - metric cards (patients, wait time, exam rooms, staff) and patient trend chart",
+        "src": project3Screenshot1DashboardLight
+      },
+      {
+        "caption": "Full view - trend chart with tooltip active and clinic operations table",
+        "src": project3Screenshot5DashboardFullAlt
+      },
+      {
+        "caption": "Dark mode - full color token switching for 24/7 clinical operations",
+        "src": project3Screenshot3DashboardDark
       }
     ]
   },
