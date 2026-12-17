@@ -95,7 +95,8 @@ export function PracticeInfoCardCaseStudy() {
           <span className="eyebrow">01 — THE PROBLEM</span>
           <h2 className="case-h2">Finding the right provider took too long</h2>
           <p>
-            Call-center agents and clinic staff use this internal app to look up clinics and providers. {project.challenge}
+            Call-center agents and clinic staff use this internal app to look up providers, services and practice details while a
+            patient is on the line. The old experience was hard to scan, so every lookup slowed the call down.
           </p>
         </section>
 
@@ -124,7 +125,7 @@ export function PracticeInfoCardCaseStudy() {
           <div className="case-list">
             {project.challenges.map(c => (
               <div key={c.title} className="case-list-row">
-                <b>{c.title}</b> - {c.text}
+                <b>{c.title}:</b> {c.text}
               </div>
             ))}
           </div>
