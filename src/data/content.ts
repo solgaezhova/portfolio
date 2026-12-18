@@ -83,6 +83,8 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
+    "caseStudy": "/case-studies/urgent-care",
+    "caseStudyTeaser": "From calling clinics one by one to a single search",
     "cover": project1Cover,
     "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
@@ -93,7 +95,7 @@ export const PROJECTS: Project[] = [
     "liveLabel": "Try the demo",
     "github": "https://github.com/solgaezhova/servicesdashboard",
     "demo": {
-      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data.",
+      "note": "The production app is internal to HCA, so this demo is a recreation of it, built with my own code and mock data. It uses Leaflet instead of Azure Maps, so the map looks different.",
       "steps": [
         "Type “Woodlands” in the clinic search and pick it from the suggestions.",
         "Choose any service and click Search.",

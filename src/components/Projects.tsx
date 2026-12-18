@@ -14,7 +14,7 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
             <h2 className="section-title">Selected work</h2>
           </div>
           <p className="projects-intro">
-            Five projects in healthcare and beyond. Two include a full case study with research, design decisions and results.
+            Five projects in healthcare and beyond. Three include a full case study with research, design decisions and results.
           </p>
         </div>
 

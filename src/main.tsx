@@ -5,6 +5,7 @@ import './styles/global.css';
 import './styles/dark.css';
 import App from './App';
 import { KaleidoCaseStudy } from './pages/KaleidoCaseStudy';
+import { UrgentCareCaseStudy } from './pages/UrgentCareCaseStudy';
 import { UIRefinementsPage } from './pages/UIRefinementsPage';
 import { ProjectPage } from './pages/ProjectPage';
 import { projectBySlug } from './utils/projects';
@@ -14,6 +15,7 @@ import { PracticeInfoCardCaseStudy } from './pages/PracticeInfoCardCaseStudy';
 const CASE_STUDIES: Record<string, () => JSX.Element> = {
   '/case-studies/practice-information-card': PracticeInfoCardCaseStudy,
   '/case-studies/kaleido': KaleidoCaseStudy,
+  '/case-studies/urgent-care': UrgentCareCaseStudy,
   '/projects/ui-refinements': UIRefinementsPage,
 };
 const path = window.location.pathname.replace(/\/$/, '');

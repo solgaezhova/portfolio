@@ -145,6 +145,12 @@
   .case-section > p { font-size: 17px; }
   .case-stat-value { font-size: 38px; }
 }
+@media (max-width: 559px) {
+  .case-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .case-stat { padding: 14px 14px; font-size: 13.5px; gap: 4px; }
+  .case-stat-value { font-size: 30px; }
+  .case-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .case-zoom { display: block; border-radius: 12px; cursor: zoom-in; }
 .case-zoom:hover img { filter: brightness(1.03); }
 .case-section > p.case-hint { font-size: 14px; color: var(--muted); margin-top: -4px; }
@@ -262,3 +268,14 @@
 .case-ba-mini .case-ba-img { position: relative; overflow: hidden; min-height: 0; }
 .case-ba-mini .case-ba-img img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); }
 @media (max-width: 700px) { .case-ba-mini .case-ba-img { aspect-ratio: 4 / 3; } }
+
+/* Urgent Care: data flow */
+.case-arch { display: flex; align-items: stretch; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.case-arch-box { flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 16px; background: var(--white); border: 1px solid oklch(0.9 0.015 215); }
+.case-arch-box b { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--ink); }
+.case-arch-box span { font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.case-arch-box--me { border: 2px solid oklch(0.6 0.11 200); background: oklch(0.97 0.025 200); }
+.case-arch-arrow { align-self: center; font-size: 20px; color: oklch(0.55 0.08 210); }
+:root[data-theme='dark'] .case-arch-box { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); }
+:root[data-theme='dark'] .case-arch-box--me { background: oklch(0.28 0.04 205); border-color: oklch(0.7 0.1 195); }
+@media (max-width: 760px) { .case-arch { flex-direction: column; } .case-arch-box { flex: none; } .case-arch-arrow { transform: rotate(90deg); } }

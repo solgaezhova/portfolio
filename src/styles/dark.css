@@ -65,13 +65,10 @@
 /* About */
 :root[data-theme='dark'] .about { background: var(--section-alt); }
 :root[data-theme='dark'] .about-portrait img { border-color: var(--bg); }
-:root[data-theme='dark'] .about-enjoy-label,
-:root[data-theme='dark'] .about-enjoy-n { color: var(--faint); }
-:root[data-theme='dark'] .about-enjoy-item { border-bottom-color: var(--line); }
+:root[data-theme='dark'] .about-enjoy-label { color: var(--faint); }
 :root[data-theme='dark'] .about-step { border-color: var(--line); }
 :root[data-theme='dark'] .about-step.is-done { background: oklch(0.36 0.05 195); }
 :root[data-theme='dark'] .about-step.is-active { border-color: var(--ink); }
-:root[data-theme='dark'] .about-card:hover { box-shadow: 0 20px 40px -20px oklch(0 0 0 / .6); }
 :root[data-theme='dark'] .about-card-icon { background: oklch(from var(--accent) 0.32 calc(c * .6) h) !important; color: oklch(from var(--accent) 0.82 c h) !important; }
 :root[data-theme='dark'] .about-card-label { color: oklch(from var(--accent) 0.8 c h) !important; }
 :root[data-theme='dark'] .about-title-accent { background-image: linear-gradient(100deg, oklch(0.78 0.11 190), oklch(0.72 0.16 258)); }
