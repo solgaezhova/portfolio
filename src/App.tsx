@@ -17,6 +17,27 @@ export default function App() {
   const wide = vw >= WIDE_MIN;
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle: toggleTheme } = useTheme();
+  // Articles stay hidden until someone picks Articles in the top navigation.
+  const [showArticles, setShowArticles] = useState(() => window.location.hash === '#articles');
+  const [articlesRequest, setArticlesRequest] = useState(() => (window.location.hash === '#articles' ? 1 : 0));
+  const openArticles = () => {
+    setShowArticles(true);
+    setArticlesRequest(n => n + 1);
+    history.replaceState(null, '', '#articles');
+  };
+
+  useEffect(() => {
+    if (!articlesRequest) return;
+    const go = (behavior: ScrollBehavior) => {
+      const el = document.getElementById('articles');
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navHeight(), behavior });
+      return el;
+    };
+    requestAnimationFrame(() => go('smooth')?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true }));
+    // Images above can still be loading and push the section down: settle on it once more.
+    const t = window.setTimeout(() => go('instant'), 1300);
+    return () => window.clearTimeout(t);
+  }, [articlesRequest]);
 
   // Arriving from another page with a #section link: scroll there once the page has rendered.
   useEffect(() => {
@@ -35,16 +56,16 @@ export default function App() {
 
   return (
     <div className="page">
-      <Nav wide={wide} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} onCloseMenu={() => setMenuOpen(false)} theme={theme} onToggleTheme={toggleTheme} />
+      <Nav wide={wide} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen(o => !o)} onCloseMenu={() => setMenuOpen(false)} onOpenArticles={openArticles} theme={theme} onToggleTheme={toggleTheme} />
       <main>
       <Hero wide={wide} theme={theme} onToggleTheme={toggleTheme} />
       <Stats vw={vw} wide={wide} />
       <About wide={wide} />
-      <Philosophy />
       <Projects narrow={!wide} theme={theme} />
+      <Philosophy />
       <Skills wide={wide} />
-      <Articles vw={vw} />
       <Testimonials />
+      {showArticles && <Articles vw={vw} />}
       <Contact />
       </main>
     </div>

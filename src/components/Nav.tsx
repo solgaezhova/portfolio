@@ -7,6 +7,7 @@ const LINKS = [
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#testimonials', label: 'Testimonials' },
+  { href: '#articles', label: 'Articles' },
 ];
 
 interface Props {
@@ -14,11 +15,14 @@ interface Props {
   menuOpen: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
+  onOpenArticles: () => void;
   theme: Theme;
   onToggleTheme: () => void;
 }
 
-export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, theme, onToggleTheme }: Props) {
+const isArticles = (href: string) => href === '#articles';
+
+export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, onOpenArticles, theme, onToggleTheme }: Props) {
   return (
     <nav className="nav">
       <div className="nav-bar">
@@ -30,7 +34,15 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, theme, onToggle
         {wide ? (
           <div className="nav-links">
             {LINKS.map(l => (
-              <a key={l.href} href={l.href} onClick={onCloseMenu} className="nav-link">
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={e => {
+                  onCloseMenu();
+                  if (isArticles(l.href)) { e.preventDefault(); onOpenArticles(); }
+                }}
+                className="nav-link"
+              >
                 {l.label}
               </a>
             ))}
@@ -47,7 +59,15 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, theme, onToggle
       {!wide && menuOpen && (
         <div className="nav-drawer">
           {LINKS.map(l => (
-            <a key={l.href} href={l.href} onClick={onCloseMenu} className="nav-drawer-link">
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={e => {
+                onCloseMenu();
+                if (isArticles(l.href)) { e.preventDefault(); onOpenArticles(); }
+              }}
+              className="nav-drawer-link"
+            >
               {l.label}
             </a>
           ))}

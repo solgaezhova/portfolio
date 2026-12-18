@@ -127,12 +127,12 @@ const MOSCOW = [
 
 /** Changes after testing, each with the evidence behind it. */
 const BEFORE_AFTER = [
-  { title: 'Completed steps show what comes next', why: 'In the first version a done step only got a checkmark. Parents come back after acting and need to know what’s next.', what: 'A done step collapses to a dated badge and one line, says what comes next, and keeps Undo visible.', img: baCompleted },
-  { title: 'Progress is marked apart from actions', why: 'A tester hit a dead end after “joined the waitlist”, which looked like an action button.', what: 'A separate “Mark your progress” area with choice chips, and different advice for a waitlist and a booked appointment.', img: baProgress },
-  { title: 'Evaluator cards say who they suit', why: 'A tester couldn’t tell which evaluator fits her concern, and waits and costs go stale quickly.', what: 'Each card names its evaluation type, adds a “Best if…” line, and says when the wait and cost were last checked.', img: baEvaluator },
-  { title: 'The school letter shows its source and limits', why: 'The letter cites a legal timeline and could read as legal advice.', what: 'A note to keep a dated copy, the 60-day rule linked to IDEA (34 CFR §300.301), and “general information, not legal advice”.', img: baLetter },
-  { title: '“Plan” became “next steps”', why: 'Two of six testers read “plan” as a paid subscription.', what: 'The tab is “My steps”, the page is “Your next steps”, and “plan” now appears only for insurance plans.', img: baRename },
-  { title: 'A Guide on ADHD and dyslexia', why: 'Three of six testers wanted to understand the conditions, and when to worry, before acting.', what: 'Common signs and a “Talk to your pediatrician if…” box for each condition, with sources from CDC, NIMH, NICHD and AAP.', img: baGuide },
+  { title: 'Completed steps show what comes next', short: 'Parents come back after acting, so a done step now shows its date and what comes next.', why: 'In the first version a done step only got a checkmark. Parents come back after acting and need to know what’s next.', what: 'A done step collapses to a dated badge and one line, says what comes next, and keeps Undo visible.', img: baCompleted },
+  { title: 'Progress is marked apart from actions', short: '“Joined the waitlist” looked like a button. Progress now has its own choice chips.', why: 'A tester hit a dead end after “joined the waitlist”, which looked like an action button.', what: 'A separate “Mark your progress” area with choice chips, and different advice for a waitlist and a booked appointment.', img: baProgress },
+  { title: 'Evaluator cards say who they suit', short: 'Testers couldn’t tell which evaluator fits. Cards now say “Best if…” and when details were last checked.', why: 'A tester couldn’t tell which evaluator fits her concern, and waits and costs go stale quickly.', what: 'Each card names its evaluation type, adds a “Best if…” line, and says when the wait and cost were last checked.', img: baEvaluator },
+  { title: 'The school letter shows its source and limits', short: 'The letter could read as legal advice. It now cites IDEA and says it isn’t legal advice.', why: 'The letter cites a legal timeline and could read as legal advice.', what: 'A note to keep a dated copy, the 60-day rule linked to IDEA (34 CFR §300.301), and “general information, not legal advice”.', img: baLetter },
+  { title: '“Plan” became “next steps”', short: 'Two of six testers read “plan” as a paid subscription.', why: 'Two of six testers read “plan” as a paid subscription.', what: 'The tab is “My steps”, the page is “Your next steps”, and “plan” now appears only for insurance plans.', img: baRename },
+  { title: 'A Guide on ADHD and dyslexia', short: 'Three of six testers wanted to understand the conditions first. A Guide now covers common signs and when to see a pediatrician.', why: 'Three of six testers wanted to understand the conditions, and when to worry, before acting.', what: 'Common signs and a “Talk to your pediatrician if…” box for each condition, with sources from CDC, NIMH, NICHD and AAP.', img: baGuide },
 ];
 
 const ROADMAP = [
@@ -329,18 +329,15 @@ export function KaleidoCaseStudy() {
         <section className="case-section">
           <span className="eyebrow">07 — VERSION 1 → VERSION 2</span>
           <h2 className="case-h2">What changed after testing</h2>
-          <p>Each change below came from usability testing or a design review. The screenshots show version 1, then version 2 after usability testing.</p>
-          <div className="case-ba-list">
+          <p>Six changes from usability testing. Each image shows version 1, then version 2.</p>
+          <div className="case-ba-grid">
             {BEFORE_AFTER.map(x => (
-              <article key={x.title} className="case-ba case-ba--split">
-                <div className="case-ba-text">
-                  <h3 className="case-fix-title">{x.title}</h3>
-                  <div className="case-fix-row"><span className="label">WHY</span><p>{x.why}</p></div>
-                  <div className="case-fix-row"><span className="label case-after">WHAT CHANGED</span><p>{x.what}</p></div>
-                </div>
+              <article key={x.title} className="case-ba-mini">
                 <a href={x.img} target="_blank" rel="noopener noreferrer" className="case-zoom case-ba-img" aria-label={`Open the version 1 and version 2 screenshots for “${x.title}” at full size`}>
                   <img src={x.img} alt={`Version 1 and version 2 after usability testing: ${x.title.toLowerCase()}`} loading="lazy" />
                 </a>
+                <h3 className="case-fix-title">{x.title}</h3>
+                <p>{x.short}</p>
               </article>
             ))}
           </div>

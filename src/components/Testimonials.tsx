@@ -21,7 +21,7 @@ export function Testimonials() {
     <section id="testimonials" className="testimonials">
       <div className="testimonials-head">
         <div className="stack-16">
-          <span className="eyebrow">05 — TESTIMONIALS</span>
+          <span className="eyebrow">04 — TESTIMONIALS</span>
           <h2 className="section-title">What my clients and colleagues say</h2>
         </div>
         <div className="testimonials-people">

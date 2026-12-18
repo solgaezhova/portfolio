@@ -18,3 +18,4 @@
 .article-tags span { padding: 5px 10px; border-radius: 999px; background: oklch(0.95 0.03 255); color: oklch(0.45 0.16 258); font-size: 12px; }
 .article-toggle { padding: 9px 16px; border-radius: 999px; border: 1px solid oklch(0.88 0.02 220); background: var(--white); color: var(--ink); font-size: 13px; font-weight: 500; }
 .article-toggle:hover { border-color: oklch(0.6 0.11 190); color: var(--teal); }
+.articles-title:focus { outline: none; }

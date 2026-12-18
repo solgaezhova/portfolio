@@ -42,8 +42,8 @@ export function Articles({ vw }: { vw: number }) {
     <section id="articles" className="articles">
       <div className="container articles-inner">
         <div className="articles-intro" style={{ position: vw >= 860 ? 'sticky' : 'static' }}>
-          <span className="eyebrow">04 — ARTICLES</span>
-          <h2 className="articles-title">Thoughts on engineering &amp; design</h2>
+          <span className="eyebrow">06 — ARTICLES</span>
+          <h2 className="articles-title" tabIndex={-1}>Thoughts on engineering &amp; design</h2>
           <p className="articles-lede">
             Posts originally published on LinkedIn - perspectives on frontend engineering, product thinking, and working at
             the intersection of design and code.

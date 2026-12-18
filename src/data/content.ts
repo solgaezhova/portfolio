@@ -16,8 +16,9 @@ import project2NewPractice from '../assets/screenshots/project2-new-practice.web
 import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
 import project2NewSearch from '../assets/screenshots/project2-new-search.webp';
 import project1Poster from '../assets/posters/project1-demo-poster.webp';
-import project1HcaHome from '../assets/posters/project1-poster.png';
+import project1Cover from '../assets/posters/project1-cover.webp';
 import project1Screenshot2SearchResults from '../assets/screenshots/project1-screenshot2-search-results.png';
+import project1HeroNearby from '../assets/screenshots/project1-hero-nearby.webp';
 import project1Screenshot3NearbyClinics from '../assets/screenshots/project1-screenshot3-nearby-clinics.png';
 import project1Screenshot4MapView from '../assets/screenshots/project1-screenshot4-map-view.png';
 import project3Screenshot1DashboardLight from '../assets/screenshots/project3-screenshot1-dashboard-light.png';
@@ -82,7 +83,7 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
-    "cover": project1HcaHome,
+    "cover": project1Cover,
     "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
@@ -683,8 +684,10 @@ export const QUOTES: Quote[] = [
 ];
 
 export const HERO_SHOTS = [
-  { src: project3Screenshot1DashboardLight, label: 'Overview' },
-  { src: project3Screenshot3DashboardDark, label: 'Dark mode' },
+  { src: project1HeroNearby, n: '01', project: 'Urgent Care Services Dashboard', label: 'Urgent Care Services Dashboard: service hours and a list of nearby clinics' },
+  { src: project2NewSearch, n: '02', project: 'Practice Information Card', label: 'Practice Information Card: search results grouped into clinics and providers' },
+  { src: kaleidoHome, n: '03', project: 'Kaleido', label: 'Kaleido: home page asking parents their child’s age to start' },
+  { src: project3Screenshot1DashboardLight, n: '04', project: 'Healthcare Clinic Dashboard', label: 'Healthcare Clinic Dashboard: patient metrics and trend chart' },
 ];
 
 export const ENJOY = [

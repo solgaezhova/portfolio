@@ -42,7 +42,7 @@ export function About({ wide }: { wide: boolean }) {
               <span className="gradient-text about-title-accent">Building the technology.</span>
             </h2>
             <p className="about-p">
-              I'm a Product Designer with <b>5+ years</b> of experience designing and building healthcare and SaaS applications.
+              I'm a Product Designer &amp; UX Engineer with <b>5+ years</b> of experience designing and building healthcare and SaaS applications.
             </p>
             <p className="about-p">
               My strength is <b>end-to-end ownership</b> - understanding the problem, designing the experience, building the
