@@ -46,6 +46,7 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, onOpenArticles,
                 {l.label}
               </a>
             ))}
+            <a href="/Olya_Ezhova_CV.pdf" target="_blank" rel="noopener noreferrer" className="nav-link">Résumé</a>
             <a href="#contact" className="nav-contact">Contact</a>
           </div>
         ) : (
@@ -71,6 +72,9 @@ export function Nav({ wide, menuOpen, onToggleMenu, onCloseMenu, onOpenArticles,
               {l.label}
             </a>
           ))}
+          <a href="/Olya_Ezhova_CV.pdf" target="_blank" rel="noopener noreferrer" onClick={onCloseMenu} className="nav-drawer-link">
+            Résumé (PDF)
+          </a>
           <a href="#contact" onClick={onCloseMenu} className="nav-drawer-contact">Contact</a>
         </div>
       )}
