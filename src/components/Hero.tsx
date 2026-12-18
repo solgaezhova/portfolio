@@ -44,10 +44,6 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
-        <p className="hero-availability">
-          <span className="hero-availability-dot" aria-hidden="true" />
-          Open to full-time and part-time roles · Houston, TX · Remote
-        </p>
       </div>
 
       <div className="hero-visual" onMouseMove={onMove} onMouseLeave={() => setTilt(null)}>
