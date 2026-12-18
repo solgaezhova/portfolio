@@ -16,7 +16,7 @@ import project2NewPractice from '../assets/screenshots/project2-new-practice.web
 import project2NewProvider from '../assets/screenshots/project2-new-provider.webp';
 import project2NewSearch from '../assets/screenshots/project2-new-search.webp';
 import project1Poster from '../assets/posters/project1-demo-poster.webp';
-import project1HcaHome from '../assets/posters/project1-poster.png';
+import project1Cover from '../assets/posters/project1-cover.webp';
 import project1Screenshot2SearchResults from '../assets/screenshots/project1-screenshot2-search-results.png';
 import project1HeroNearby from '../assets/screenshots/project1-hero-nearby.webp';
 import project1Screenshot3NearbyClinics from '../assets/screenshots/project1-screenshot3-nearby-clinics.png';
@@ -83,7 +83,7 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
-    "cover": project1HcaHome,
+    "cover": project1Cover,
     "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
