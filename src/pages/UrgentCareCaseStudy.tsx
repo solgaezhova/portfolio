@@ -14,7 +14,7 @@ const project = PROJECTS.find(p => p.title === 'Urgent Care Services Dashboard')
 
 const FACTS = [
   { label: 'MY ROLE', value: 'Product Designer & Frontend Engineer. Designed it end to end, then built the frontend' },
-  { label: 'TIMELINE', value: 'About 2 weeks from concept to production' },
+  { label: 'TIMELINE', value: 'About 1.5 months from concept to production' },
   { label: 'USERS', value: 'Call-center staff, clinic managers and operational leads' },
   { label: 'BUILT WITH', value: 'Figma Make, React 18, TypeScript, Vite, HCA’s Neutron design system, Azure Maps' },
 ];
@@ -23,7 +23,7 @@ const STATS = [
   { value: '330+', label: 'urgent care clinics, all on the dashboard at launch' },
   { value: '5,000+', label: 'people a day use HCA urgent care apps I built' },
   { value: '~30%', label: 'faster clinic and service lookups (team estimate)' },
-  { value: '~2 wks', label: 'from first design to production' },
+  { value: '~1.5 mo', label: 'from first design to production' },
 ];
 
 const NEEDS = [
@@ -70,11 +70,6 @@ const RULES = [
   'Overlapping shifts merge into clean time windows, and gaps in cover show as gaps.',
 ];
 
-const ROLES = [
-  ['Me', 'Designed the whole experience in Figma Make, got it approved by stakeholders, then built the React frontend and its logic. I also defined the data structure the API returns.'],
-  ['Director of Urgent Care', 'Brought the needs of the operations team and call center, and reviewed the design.'],
-  ['Backend developer', 'Built the APIs and the database queries behind them.'],
-];
 
 const NEXT = [
   ['Measure it', 'The 30% is an estimate. Timing real lookups before and after would turn it into a measured result.'],
@@ -212,20 +207,7 @@ export function UrgentCareCaseStudy() {
         </section>
 
         <section className="case-section">
-          <span className="eyebrow">05 — MY ROLE AND TEAM</span>
-          <h2 className="case-h2">Designed it, then built it</h2>
-          <ol className="case-timeline">
-            {ROLES.map(([t, d], i) => (
-              <li key={t}>
-                <span className="case-built-n">{String(i + 1).padStart(2, '0')}</span>
-                <div><b>{t}.</b> {d}</div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="case-section">
-          <span className="eyebrow">06 — LAUNCH</span>
+          <span className="eyebrow">05 — LAUNCH</span>
           <h2 className="case-h2">Tested, then rolled out to every clinic</h2>
           <p>
             The dashboard was tested first, then launched across HCA’s whole urgent care network of 330+ clinics. Stakeholder
@@ -235,7 +217,7 @@ export function UrgentCareCaseStudy() {
         </section>
 
         <section className="case-section">
-          <span className="eyebrow">07 — WHAT I’D DO NEXT</span>
+          <span className="eyebrow">06 — WHAT I’D DO NEXT</span>
           <h2 className="case-h2">Next steps</h2>
           <ol className="case-timeline">
             {NEXT.map(([t, d], i) => (
@@ -248,7 +230,7 @@ export function UrgentCareCaseStudy() {
         </section>
 
         <section className="case-section case-try" id="watch">
-          <span className="eyebrow">08 — TRY IT</span>
+          <span className="eyebrow">07 — TRY IT</span>
           <h2 className="case-h2">Watch the flow, then try it yourself</h2>
           <video className="case-video" src="/videos/project1-recording.mp4" poster={demoPoster} controls muted playsInline preload="metadata">
             An agent searches a clinic and a service, checks today and tomorrow, then views nearby clinics as a list and on the map.
