@@ -51,12 +51,11 @@ export function About({ wide }: { wide: boolean }) {
           </div>
           <div className="about-enjoy">
             <span className="about-enjoy-label">WHAT I ENJOY BUILDING</span>
-            {ENJOY.map((label, i) => (
-              <div key={label} className="about-enjoy-item">
-                <span>{label}</span>
-                <span className="about-enjoy-n">0{i + 1}</span>
-              </div>
-            ))}
+            <ul className="about-enjoy-list">
+              {ENJOY.map((label) => (
+                <li key={label} className="about-enjoy-item">{label}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
