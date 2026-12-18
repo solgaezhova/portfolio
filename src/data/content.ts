@@ -711,6 +711,7 @@ export const CONTACTS = [
   { label: 'olya.yezhova@gmail.com', sub: 'Preferred first contact', href: 'mailto:olya.yezhova@gmail.com' },
   { label: 'linkedin.com/in/oezhova', sub: 'Professional background', href: 'https://linkedin.com/in/oezhova' },
   { label: 'github.com/solgaezhova', sub: 'Open source & side projects', href: 'https://github.com/solgaezhova' },
+  { label: 'Résumé', sub: 'One page, with a PDF download', href: '/resume/' },
 ];
 
 export const EMAIL = 'olya.yezhova@gmail.com';
