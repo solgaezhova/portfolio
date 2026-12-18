@@ -1,5 +1,4 @@
 import { useState, type MouseEvent } from 'react';
-import olya from '../assets/olya.jpeg';
 import { EMAIL, HERO_SHOTS } from '../data/content';
 import { useInterval } from '../hooks/useInterval';
 import type { Theme } from '../hooks/useTheme';
@@ -24,13 +23,6 @@ export function Hero({ wide, theme, onToggleTheme }: { wide: boolean; theme: The
     <header id="top" className="hero">
       <div className="hero-glow" />
       <div className="hero-copy">
-        <div className="hero-hello">
-          <img src={olya} alt="Olya Ezhova" width={64} height={64} />
-          <p>
-            <span className="hero-hello-hi">Hi, I'm Olya</span>
-            <span className="hero-hello-sub">5+ years designing and building healthcare and SaaS apps</span>
-          </p>
-        </div>
         <span className="hero-title">PRODUCT DESIGNER &amp; UX ENGINEER</span>
         <h1 className="hero-name">
           Olya

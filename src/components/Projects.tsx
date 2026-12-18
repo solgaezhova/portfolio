@@ -10,7 +10,7 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
       <div className="container projects-inner">
         <div className="projects-head">
           <div className="stack-16">
-            <span className="eyebrow">01 — PROJECTS</span>
+            <span className="eyebrow">02 — PROJECTS</span>
             <h2 className="section-title">Selected work</h2>
           </div>
           <p className="projects-intro">

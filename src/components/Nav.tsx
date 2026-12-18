@@ -3,8 +3,8 @@ import { ThemeToggle } from './ThemeToggle';
 import './Nav.css';
 
 const LINKS = [
-  { href: '#projects', label: 'Projects' },
   { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#testimonials', label: 'Testimonials' },
   { href: '#articles', label: 'Articles' },

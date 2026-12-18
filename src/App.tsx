@@ -60,8 +60,8 @@ export default function App() {
       <main>
       <Hero wide={wide} theme={theme} onToggleTheme={toggleTheme} />
       <Stats vw={vw} wide={wide} />
-      <Projects narrow={!wide} theme={theme} />
       <About wide={wide} />
+      <Projects narrow={!wide} theme={theme} />
       <Philosophy />
       <Skills wide={wide} />
       <Testimonials />

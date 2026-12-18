@@ -45,9 +45,3 @@
 :root[data-theme='dark'] .hero-visual-dots span.is-on { background: oklch(0.75 0.1 195); }
 :root[data-theme='dark'] .hero-visual-caption-n { color: oklch(0.8 0.1 190); }
 
-.hero-hello { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-.hero-hello img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 3px solid var(--white); box-shadow: 0 0 0 1px oklch(0.85 0.03 205), 0 10px 24px -12px oklch(0.4 0.1 220 / .45); }
-.hero-hello p { display: flex; flex-direction: column; gap: 2px; margin: 0; }
-.hero-hello-hi { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
-.hero-hello-sub { font-size: 14px; color: var(--body); }
-:root[data-theme='dark'] .hero-hello img { border-color: oklch(0.25 0.02 230); box-shadow: 0 0 0 1px oklch(0.4 0.05 200); }

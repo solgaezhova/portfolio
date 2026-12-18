@@ -32,7 +32,7 @@ export function About({ wide }: { wide: boolean }) {
                 <img src={olya} alt="Olya Ezhova" />
               </div>
               <div className="about-greeting">
-                <span className="eyebrow">02 — ABOUT</span>
+                <span className="eyebrow">01 — ABOUT</span>
                 <span>Hi, I'm Olya</span>
               </div>
             </div>
