@@ -83,6 +83,8 @@ export const STATS: StatCard[] = [
 export const PROJECTS: Project[] = [
   {
     "title": "Urgent Care Services Dashboard",
+    "caseStudy": "/case-studies/urgent-care",
+    "caseStudyTeaser": "From calling clinics one by one to a single search, in about two weeks",
     "cover": project1Cover,
     "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
