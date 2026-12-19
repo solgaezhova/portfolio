@@ -398,7 +398,7 @@ export const PROJECTS: Project[] = [
     "impactLabel": "AT A GLANCE",
     "impact": [
       { "title": "10 findings", "sub": "On the care roadmap, ranked by impact" },
-      { "title": "12 areas", "sub": "Reviewed in the AI Story Guide" },
+      { "title": "6 groups", "sub": "Of AI Story Guide recommendations" },
       { "title": "4 care stages", "sub": "Recommended, planned, scheduled, completed" },
       { "title": "Adopted", "sub": "Most Story Guide recommendations" }
     ],
@@ -406,7 +406,7 @@ export const PROJECTS: Project[] = [
       "On my own initiative, reviewed the care roadmap hands-on, as a user and from a product perspective. MOTA found it very useful.",
       "Ranked 10 roadmap findings as major, medium or additional, each with a recommendation and why it matters.",
       "Designed a desktop concept for four care states, from recommended to completed, with a space to prepare for appointments.",
-      "MOTA then asked me to evaluate its AI Story Guide. I reviewed 12 areas, and most of my recommendations were adopted."
+      "MOTA then asked me to evaluate its AI Story Guide. I tested the interview, draft and Polish, and most of my recommendations were adopted."
     ],
     "challenges": [],
     "media": [

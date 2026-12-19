@@ -7,6 +7,11 @@ import stateRecommended from '../assets/case-studies/mota/state-recommended.webp
 import statePlanned from '../assets/case-studies/mota/state-planned.webp';
 import stateScheduled from '../assets/case-studies/mota/state-scheduled.webp';
 import stateCompleted from '../assets/case-studies/mota/state-completed.webp';
+import storyStories from '../assets/case-studies/mota/story-stories-page.webp';
+import storyAi from '../assets/case-studies/mota/story-ai-disclosure.webp';
+import storyInterview from '../assets/case-studies/mota/story-interview.webp';
+import storyDraft from '../assets/case-studies/mota/story-draft.webp';
+import storyPolished from '../assets/case-studies/mota/story-polished.webp';
 import { MoreWork } from '../components/MoreWork';
 import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -26,7 +31,7 @@ const FACTS = [
 const STATS = [
   { value: '10', label: 'findings on the care roadmap, ranked by impact' },
   { value: '5', label: 'of them major, on the screens people use most' },
-  { value: '12', label: 'areas reviewed in the AI Story Guide' },
+  { value: '6', label: 'groups of recommendations for the AI Story Guide' },
   { value: 'Most', label: 'Story Guide recommendations adopted by MOTA' },
 ];
 
@@ -77,19 +82,28 @@ const PREP = [
   ['What to ask your doctor', 'Suggested questions for the appointment, and room to add your own.'],
 ];
 
-const STORY = [
-  ['Story quality and AI', 'Short answers were dropped almost as written under preset headings, sometimes the wrong ones.', 'Expand brief answers into a coherent first-person story that keeps the user’s meaning, with each topic under the right heading.'],
-  ['Guidance before the interview', 'Users couldn’t picture how brief answers would become a full story.', 'Show one or two example stories and explain how answers are combined.'],
-  ['Previous answers', 'Skipped questions and earlier answers were hard to get back to.', 'Add “Previous topic” and a clear way to review and edit answers.'],
-  ['Preview and progress', '“Review story” appeared after the first answer, with little to review.', 'Enable the preview after several answers.'],
-  ['Answer layout', 'The answer field sat far below the question.', 'Move it closer and cut the empty space.'],
-  ['Editing and formatting', 'It wasn’t clear what could be edited or how to get back to the original draft.', 'Make editable areas obvious, clarify Undo, and let users restore or compare the original.'],
-  ['The “Polish” action', 'Small, and its effect unclear.', 'Make it visible and explain that it improves wording while keeping the meaning.'],
-  ['Privacy and autosave', 'Privacy and “All changes saved” messages were easy to miss.', 'Make privacy and AI data handling prominent and confirm that drafts are saved.'],
-  ['Submission', '“Submit my story” didn’t say whether it is published right away or reviewed.', 'Explain the review process, confirm receipt and say what happens next.'],
-  ['Accessibility', 'Small, light-gray text on a light background.', 'Stronger contrast, plus checks of keyboard use, focus states and screen-reader labels.'],
-  ['Story filters', 'Filters didn’t look interactive, and family-planning options didn’t fit every situation.', 'Label them clearly, review the categories and add “Other”.'],
-  ['Stories page', 'A tall hero, and a floating button that covered content and vanished in some views.', 'A shorter hero, a button that never covers content, and “Resume my story” when a draft exists.'],
+const CONCERNS = [
+  ['Story quality', 'The first draft reads like answers pasted under preset headings, not a story. “Polish” improves the wording but not the flow.'],
+  ['User control', 'After “Next topic” there is no way back to earlier questions, so people can skip ahead by accident or miss context.'],
+  ['Privacy and drafts', 'It isn’t clear how draft answers are processed or stored, or whether an unfinished story is still there after leaving.'],
+  ['Accessibility', 'Low-contrast supporting text and placeholders, and a progress indicator that is easy to miss.'],
+];
+
+const SHOTS = [
+  { img: storyStories, wide: true, title: 'Stories page and the way in', text: 'A tall hero, filters that don’t look interactive, and a floating “Tell my story” button that covers story content.', alt: 'MOTA Stories page with the hero, filter controls and floating Tell my story button marked. Story photos are blurred.' },
+  { img: storyAi, title: 'Choosing how to tell it', text: 'The note about sharing answers with an AI provider sits below both options, not next to “Be interviewed”.', alt: 'Story Guide choice between Be interviewed and Write it myself, with the AI provider note marked at the bottom' },
+  { img: storyInterview, title: 'The interview', text: 'No way back to a previous question, and a progress bar that is too subtle.', alt: 'Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred.' },
+  { img: storyDraft, title: 'The first draft', text: 'Short answers appear almost as written under preset headings, so the story reads as separate answers.', alt: 'Generated story draft with a heading above each short answer. The story text is blurred.' },
+  { img: storyPolished, title: 'After “Polish”', text: 'The sentences read better, but the story still doesn’t flow.', alt: 'The same story after Polish, with the same heading structure. The story text is blurred.' },
+];
+
+const STORY_RECS = [
+  ['Set people up to write a good story', 'Show an example story first, explain that answers become a first-person story rather than a transcript, and encourage context over one-line answers.'],
+  ['Make the interview flexible', 'Let people go back to any question, change answers and keep them all, with optional follow-ups about surgeries, screening and decisions.'],
+  ['Make the AI write a story, not just fix sentences', 'Make “Polish” easy to find, explain what it does, and have the AI connect answers with natural transitions.'],
+  ['Clarify privacy and let people resume', 'Put the AI-provider note next to “Be interviewed”, explain how drafts are handled and saved, and add “Resume my story” when a draft exists.'],
+  ['Keep the way in open', 'Keep “Tell my story” on featured and filtered views without covering content, and say clearly whether submitting saves privately or publishes.'],
+  ['Improve accessibility', 'Raise text and placeholder contrast to WCAG levels, make progress more visible, and check keyboard, focus and screen-reader support.'],
 ];
 
 const Dot = () => <span className="case-dot" />;
@@ -251,16 +265,31 @@ export function MotaCaseStudy() {
           <h2 className="case-h2">MOTA asked me to review the Story Guide</h2>
           <p>
             The Story Guide interviews people about their experience, and AI turns their answers into a story they can share.
-            I tested the desktop interview, story review and editing. My recommendations focused on helping people feel
+            I chose “Be interviewed” on desktop, answered the guided questions, reviewed the generated story and used “Polish”. My recommendations focused on helping people feel
             confident, stay in control and end up with a clear, authentic story.
           </p>
+          <h3 className="case-h3">Key concerns</h3>
           <div className="case-story-grid">
-            {STORY.map(([t, found, rec]) => (
-              <div key={t} className="case-principle">
-                <b>{t}</b>
-                <p>{found}</p>
-                <p><span className="case-finding-rec">Recommendation:</span> {rec}</p>
-              </div>
+            {CONCERNS.map(([t, d]) => (
+              <div key={t} className="case-principle"><b>{t}</b><p>{d}</p></div>
+            ))}
+          </div>
+          <h3 className="case-h3">What I saw in testing</h3>
+          <div className="mota-shots">
+            {SHOTS.map(sh => (
+              <figure key={sh.title} className={sh.wide ? 'mota-shot--wide' : undefined}>
+                <a href={sh.img} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label={`Open “${sh.title}” at full size`}>
+                  <img src={sh.img} alt={sh.alt} loading="lazy" />
+                </a>
+                <figcaption><b>{sh.title}.</b> {sh.text}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="case-hint">Story text, photos and names are blurred for privacy. The red labels are from my review.</p>
+          <h3 className="case-h3">Recommendations</h3>
+          <div className="case-story-grid">
+            {STORY_RECS.map(([t, d], i) => (
+              <div key={t} className="case-principle"><b>{String(i + 1).padStart(2, '0')} · {t}</b><p>{d}</p></div>
             ))}
           </div>
         </section>
