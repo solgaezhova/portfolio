@@ -289,9 +289,13 @@
 .mota-slide { display: block; border-radius: 16px; overflow: hidden; border: 1px solid oklch(0.9 0.01 80); box-shadow: 0 20px 40px -26px oklch(0.3 0.03 60 / .35); background: #faf9f7; }
 .mota-slide img, .mota-ba-img img { display: block; width: 100%; height: auto; }
 .mota-ba-img { display: block; border-radius: 20px; overflow: hidden; border: 1px solid oklch(0.9 0.012 60); }
-.mota-before { margin: 8px 0 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; }
+.mota-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 28px; align-items: start; margin-top: 8px; }
+.mota-pair figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.mota-pair figcaption { font-size: 15px; line-height: 1.55; color: var(--body); }
+.mota-pair-label { align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: oklch(0.93 0.01 60); color: oklch(0.35 0.02 60); }
+.mota-pair-label--after { background: oklch(0.94 0.04 30); color: oklch(0.45 0.14 30); }
 .mota-states { display: flex; flex-direction: column; gap: 36px; margin-top: 16px; }
 .mota-states figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.mota-states figcaption, .mota-before figcaption { font-size: 15.5px; line-height: 1.55; color: var(--body); }
-.mota-states figcaption b, .mota-before figcaption b { color: var(--ink); font-weight: 600; }
-@media (max-width: 640px) { .mota-before { grid-template-columns: 1fr; } .mota-before .mota-ba-img { max-width: 260px; } }
+.mota-states figcaption { font-size: 15.5px; line-height: 1.55; color: var(--body); }
+.mota-states figcaption b { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .mota-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .mota-pair figcaption { font-size: 13px; } }

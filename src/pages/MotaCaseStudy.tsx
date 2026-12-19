@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import roadmapBefore from '../assets/case-studies/mota/roadmap-before.webp';
+import roadmapAfter from '../assets/case-studies/mota/roadmap-after.webp';
+import afterPhone from '../assets/mobile/mota.webp';
 import statesImg from '../assets/case-studies/mota/states.webp';
 import stateRecommended from '../assets/case-studies/mota/state-recommended.webp';
 import statePlanned from '../assets/case-studies/mota/state-planned.webp';
@@ -195,12 +197,26 @@ export function MotaCaseStudy() {
             Today every action is a card with the same look and up to six buttons. I designed a desktop concept for each
             state, with sample data, to show how the recommendations work together.
           </p>
-          <figure className="mota-before">
-            <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
-              <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
-            </a>
-            <figcaption><b>Before.</b> Every card looks alike, with up to six actions each, and “How often” is in small gray text.</figcaption>
-          </figure>
+          <div className="mota-pair">
+            <figure>
+              <span className="mota-pair-label">Before</span>
+              <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
+                <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
+              </a>
+              <figcaption>A long list of cards that all look alike, with up to six actions each.</figcaption>
+            </figure>
+            <figure>
+              <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
+              <a href={roadmapAfter} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the concept roadmap at full size">
+                <picture>
+                  <source media="(max-width: 640px)" srcSet={afterPhone} />
+                  <img src={roadmapAfter} alt="Concept roadmap: tabs for each state, Your care at a glance with counts, a warning about unplanned high-priority actions, Coming up, and what the plan is personalized on" loading="lazy" />
+                </picture>
+              </a>
+              <figcaption>The plan at a glance: counts per state, what isn’t planned yet, what’s coming up, and why the plan fits this person.</figcaption>
+            </figure>
+          </div>
+          <h3 className="case-h3">Each state, in detail</h3>
           <div className="mota-states">
             {CONCEPT.map(c => (
               <figure key={c.title}>
