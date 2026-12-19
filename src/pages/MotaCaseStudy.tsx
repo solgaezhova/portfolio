@@ -183,7 +183,7 @@ export function MotaCaseStudy() {
             interviewed” on desktop, reviewed the draft and used “Polish”.
           </p>
           <div className="mota-shots">
-            <figure className="mota-shot--wide">
+            <figure>
               <Zoom src={storyStories} label="the Stories page" alt="Top of the MOTA Stories page, with the tall hero and the filter controls marked" />
               <figcaption><b>Stories page.</b> A tall hero, and filters with very light labels that don’t look interactive.</figcaption>
             </figure>
