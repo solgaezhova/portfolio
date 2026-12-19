@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import roadmapBefore from '../assets/case-studies/mota/roadmap-before.webp';
-import roadmapProposed from '../assets/case-studies/mota/roadmap-proposed.webp';
+import statesImg from '../assets/case-studies/mota/states.webp';
+import stateRecommended from '../assets/case-studies/mota/state-recommended.webp';
+import statePlanned from '../assets/case-studies/mota/state-planned.webp';
+import stateScheduled from '../assets/case-studies/mota/state-scheduled.webp';
+import stateCompleted from '../assets/case-studies/mota/state-completed.webp';
 import { MoreWork } from '../components/MoreWork';
 import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -11,7 +15,7 @@ import './CaseStudy.css';
 const project = PROJECTS.find(p => p.caseStudy === '/case-studies/mota')!;
 
 const FACTS = [
-  { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit and product recommendations' },
+  { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit, product recommendations and a design concept' },
   { label: 'CLIENT', value: 'MOTA, a care app for people with a hereditary cancer risk' },
   { label: 'SCOPE', value: 'Care roadmap (mobile) and the AI Story Guide (desktop)' },
   { label: 'OUTCOME', value: 'Most Story Guide recommendations adopted' },
@@ -59,11 +63,11 @@ const SEVERITIES: { level: string; tone: 'high' | 'medium' | 'low'; meaning: str
   },
 ];
 
-const STAGES = [
-  ['Recommended', 'What MOTA suggests for this person'],
-  ['Planned', 'Plan this action: a target date or reminder'],
-  ['Scheduled', 'Mark as scheduled: date, provider and details'],
-  ['Completed', 'Mark as completed: a record, with Undo'],
+const CONCEPT = [
+  { img: stateRecommended, title: 'Recommended: the plan at a glance', text: 'Counts per state, the high-priority actions not yet planned, what’s coming up, and what the plan is personalized on.', alt: 'Roadmap overview: counts for each state, a warning about two unplanned high-priority actions, upcoming actions and the profile the plan is based on' },
+  { img: statePlanned, title: 'Planned: intent, not an appointment', text: 'A target date and reminder, clearly labeled “not booked yet”, with questions to prepare before booking.', alt: 'A planned annual breast MRI with a target date, not booked yet, and suggested questions to ask the doctor' },
+  { img: stateScheduled, title: 'Scheduled: prepare for the visit', text: 'What, when, who and where at a glance, with reminders, contacts, how to prepare and questions to ask.', alt: 'A scheduled genetic counseling visit with date, provider, video location, reminder and questions to ask' },
+  { img: stateCompleted, title: 'Completed: a record, not a strike-through', text: 'Date, provider, result and follow-up are saved, recurring screenings show their next due date, and any completion can be edited or undone.', alt: 'Completed actions saved as records with date, provider and result, recurring ones with a next due date' },
 ];
 
 const PREP = [
@@ -115,7 +119,7 @@ export function MotaCaseStudy() {
         p={project}
         theme={theme}
         eyebrow="MOTA · CONSULTANCY · UX AUDIT · CASE STUDY"
-        lede="MOTA helps people with a hereditary cancer risk, such as a BRCA gene change, follow a personal care plan and share their story. I tested it hands-on, as a user and from a product perspective, and turned what I found into ranked recommendations."
+        lede="MOTA helps people with a hereditary cancer risk, such as a BRCA gene change, follow a personal care plan and share their story. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept."
         facts={FACTS}
         watchHref="#proposed"
       />
@@ -177,39 +181,36 @@ export function MotaCaseStudy() {
           <h2 className="case-h2">Every action says what it records</h2>
           <p>
             Findings 03, 04 and 05 share one cause: the roadmap had no clear stages. I proposed one progression for every
-            action, with a button that names exactly what the user is recording.
+            action, with a button that names exactly what the user is recording, then designed how each state looks.
           </p>
-          <div className="case-arch" role="img" aria-label="Care stages in order: Recommended, Planned, Scheduled, Completed. A recurring screening starts again with its next due date.">
-            {STAGES.map(([t, d], i) => (
-              <div key={t} style={{ display: 'contents' }}>
-                {i > 0 && <span className="case-arch-arrow" aria-hidden="true">→</span>}
-                <div className={`case-arch-box${t === 'Completed' ? ' case-arch-box--me' : ''}`}><b>{t}</b><span>{d}</span></div>
-              </div>
-            ))}
-          </div>
-          <p className="case-hint">For recurring screenings, Completed saves the visit and shows the next due date, so the action stays in the plan.</p>
+          <a href={statesImg} target="_blank" rel="noopener noreferrer" className="case-zoom mota-slide" aria-label="Open the four care states at full size">
+            <img src={statesImg} alt="Four states: Recommended, then Plan this action; Planned, then Mark as scheduled; Scheduled, then Mark as completed; Completed, with a next due date if recurring. Every step can be edited or undone." loading="lazy" />
+          </a>
         </section>
 
         <section className="case-section" id="proposed">
-          <span className="eyebrow">04 — BEFORE AND PROPOSED</span>
-          <h2 className="case-h2">The recommendations, together on one screen</h2>
-          <div className="mota-ba">
-            <figure>
-              <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
-                <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
-              </a>
-              <h3 className="case-fix-title">Before</h3>
-              <p>Every card looks alike, with up to six actions each. “How often” is in small gray text.</p>
-            </figure>
-            <figure>
-              <a href={roadmapProposed} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the proposed roadmap sketch at full size">
-                <img src={roadmapProposed} alt="Proposed roadmap: a summary of Action now, Due soon and Later, three groups, and cards with a stage, key details, one main action and Undo" loading="lazy" />
-              </a>
-              <h3 className="case-fix-title">Proposed</h3>
-              <p>A summary, three groups, care areas with icons, key details upfront, one main action per stage, and a next due date after completion.</p>
-            </figure>
+          <span className="eyebrow">04 — THE CONCEPT, STATE BY STATE</span>
+          <h2 className="case-h2">From a list of cards to a care plan</h2>
+          <p>
+            Today every action is a card with the same look and up to six buttons. I designed a desktop concept for each
+            state, with sample data, to show how the recommendations work together.
+          </p>
+          <figure className="mota-before">
+            <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
+              <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
+            </a>
+            <figcaption><b>Before.</b> Every card looks alike, with up to six actions each, and “How often” is in small gray text.</figcaption>
+          </figure>
+          <div className="mota-states">
+            {CONCEPT.map(c => (
+              <figure key={c.title}>
+                <a href={c.img} target="_blank" rel="noopener noreferrer" className="case-zoom mota-slide" aria-label={`Open “${c.title}” at full size`}>
+                  <img src={c.img} alt={c.alt} loading="lazy" />
+                </a>
+                <figcaption><b>{c.title}.</b> {c.text}</figcaption>
+              </figure>
+            ))}
           </div>
-          <p className="case-hint">The proposed screen is a concept sketch I made to show the recommendations together. It isn’t MOTA’s final design.</p>
         </section>
 
         <section className="case-section">
