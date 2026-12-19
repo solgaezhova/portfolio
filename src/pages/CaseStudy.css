@@ -319,24 +319,25 @@
 :root[data-theme='dark'] .mota-quote { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); border-left-color: var(--teal); }
 
 /* Findings & recommendations cards */
-.mota-fixes { --warn: oklch(0.5 0.15 35); --warn-bg: oklch(0.97 0.02 45); --fix-bg: oklch(0.96 0.03 190); list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.mota-fix { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: var(--white); border: 1px solid oklch(0.91 0.012 215); box-shadow: 0 1px 2px oklch(0.22 0.025 245 / .04), 0 8px 24px -16px oklch(0.22 0.025 245 / .18); }
+.mota-fixes { --warn: #a63d2e; --warn-line: #bc4837; --warn-bg: #fbefeb; --fix: #4a5a4a; --fix-line: #6a796a; --fix-bg: #eef1ec; --card: #fffdfb; --card-line: #ebe7e1; list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mota-fix { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-line); box-shadow: 0 1px 2px oklch(0.22 0.025 245 / .04), 0 8px 24px -16px oklch(0.22 0.025 245 / .18); }
 .mota-fix:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mota-fix-head { display: flex; align-items: center; gap: 12px; margin-bottom: 2px; }
-.mota-fix-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-gradient); color: oklch(0.99 0 0); font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.mota-fix-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--fix-line); color: #fff; font-family: var(--mono); font-size: 13px; font-weight: 600; }
 .mota-fix-title { margin: 0; flex: 1; font-family: var(--display); font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
-.mota-fix-tag { flex: none; padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); background: var(--warn-bg); border: 1px solid color-mix(in oklch, var(--warn) 25%, transparent); }
+.mota-fix-tag { flex: none; padding: 3px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn-line) 30%, transparent); }
 .mota-fix-block { padding: 12px 14px; border-radius: 12px; border-left: 3px solid; }
 .mota-fix-block p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
 .mota-fix-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.mota-fix-problem { background: var(--warn-bg); border-color: var(--warn); }
+.mota-fix-problem { background: var(--warn-bg); border-color: var(--warn-line); }
 .mota-fix-problem .mota-fix-label { color: var(--warn); }
 .mota-fix-problem p { color: var(--body); }
-.mota-fix-fix { background: var(--fix-bg); border-color: var(--teal); }
-.mota-fix-fix .mota-fix-label { color: var(--teal); }
+.mota-fix-fix { background: var(--fix-bg); border-color: var(--fix-line); }
+.mota-fix-fix .mota-fix-label { color: var(--fix); }
 .mota-fix-fix p { color: var(--ink); font-weight: 500; }
-:root[data-theme='dark'] .mota-fixes { --warn: oklch(0.8 0.11 45); --warn-bg: oklch(0.29 0.035 40); --fix-bg: oklch(0.29 0.035 200); }
-:root[data-theme='dark'] .mota-fix { background: oklch(0.27 0.02 240); border-color: var(--line); box-shadow: none; }
+:root[data-theme='dark'] .mota-fixes { --warn: #f0a596; --warn-line: #d9705e; --warn-bg: #3a2a27; --fix: #b9cab9; --fix-line: #8a9b8a; --fix-bg: #2b332c; --card: oklch(0.27 0.02 240); --card-line: var(--line); }
+:root[data-theme='dark'] .mota-fix { box-shadow: none; }
+:root[data-theme='dark'] .mota-fix-n { color: #1d241e; }
 @media (max-width: 760px) {
   .mota-fixes { grid-template-columns: 1fr; gap: 12px; }
   .mota-fix { padding: 14px; }
