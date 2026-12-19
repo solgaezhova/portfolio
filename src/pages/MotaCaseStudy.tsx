@@ -17,6 +17,9 @@ import './CaseStudy.css';
 
 const project = PROJECTS.find(p => p.caseStudy === '/case-studies/mota')!;
 
+/** Randi's words, from the testimonials, without the bold markers. */
+const RANDI = '“Olya did a tremendous job helping refine a key community-building feature for us on MOTA. She took a thoughtful, thorough approach that was both user-centric and helped push our business objectives forward. Her work was not only tremendously helpful in getting us to focus our efforts but also yielded the right outcomes in our funnel.”';
+
 const FACTS = [
   { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit, product recommendations and a design concept' },
   { label: 'CLIENT', value: 'MOTA, a care app for people with a hereditary cancer risk' },
@@ -51,7 +54,7 @@ const STORY = [
   ['Answers pasted, not a story', 'Short answers land under preset headings, and “Polish” fixes wording but not flow.', 'Show an example first, and have the AI connect answers into a first-person story.'],
   ['No way back', 'After “Next topic”, earlier answers can’t be revisited.', 'Let people return to any question and change answers.'],
   ['Unclear privacy and drafts', 'The AI-provider note is easy to miss, and saved drafts aren’t confirmed.', 'Put the note next to “Be interviewed”, confirm saving, add “Resume my story”.'],
-  ['Hard to read and find', 'Low-contrast text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
+  ['Hard to read and find', 'Very light filter labels and supporting text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
 ];
 
 const Zoom = ({ src, alt, label }: { src: string; alt: string; label: string }) => (
@@ -172,7 +175,7 @@ export function MotaCaseStudy() {
           <div className="mota-shots">
             <figure>
               <Zoom src={storyStories} label="the Stories page" alt="MOTA Stories page with the tall hero, filter controls and floating Tell my story button marked. Story photos are blurred." />
-              <figcaption><b>Stories page.</b> A tall hero, filters that don’t look interactive, and a floating button over the stories.</figcaption>
+              <figcaption><b>Stories page.</b> A tall hero, filters with very light labels that don’t look interactive, and a floating button over the stories.</figcaption>
             </figure>
             <figure>
               <Zoom src={storyInterview} label="the interview" alt="Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred." />
@@ -182,6 +185,11 @@ export function MotaCaseStudy() {
           <p className="case-hint">Answers, photos and names are blurred for privacy. The red labels are from my review.</p>
           <h3 className="case-h3">What I found and recommended</h3>
           <FixList rows={STORY} />
+          <p className="mota-adopted"><b>Most of my suggestions were adopted.</b></p>
+          <figure className="mota-quote">
+            <blockquote>{RANDI}</blockquote>
+            <figcaption><b>Randi Eichenbaum</b>, MOTA</figcaption>
+          </figure>
         </section>
       </main>
       <MoreWork title={project.title} />

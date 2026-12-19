@@ -320,3 +320,9 @@
   .mota-fixes li { grid-template-columns: 28px minmax(0, 1fr); }
   .mota-fixes li > :not(.mota-fix-n) { grid-column: 2; }
 }
+.mota-adopted { margin: 20px 0 0; font-size: 17px; color: var(--ink); }
+.mota-quote { margin: 16px 0 0; padding: 22px 26px; border-radius: 18px; background: var(--white); border: 1px solid oklch(0.91 0.012 215); border-left: 4px solid var(--teal); }
+.mota-quote blockquote { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em; }
+.mota-quote figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.mota-quote figcaption b { color: var(--ink); font-weight: 600; }
+:root[data-theme='dark'] .mota-quote { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); border-left-color: var(--teal); }
