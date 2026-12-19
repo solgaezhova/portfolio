@@ -279,3 +279,50 @@
 :root[data-theme='dark'] .case-arch-box { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); }
 :root[data-theme='dark'] .case-arch-box--me { background: oklch(0.28 0.04 205); border-color: oklch(0.7 0.1 195); }
 @media (max-width: 760px) { .case-arch { flex-direction: column; } .case-arch-box { flex: none; } .case-arch-arrow { transform: rotate(90deg); } }
+
+/* MOTA: recommendation label and Story Guide grid */
+.case-finding-rec { font-weight: 600; color: var(--ink); }
+.case-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.case-story-grid .case-principle b { font-size: 18px; }
+.case-story-grid .case-principle p { font-size: 15px; line-height: 1.55; }
+@media (max-width: 720px) { .case-story-grid { grid-template-columns: 1fr; } }
+.mota-slide { display: block; border-radius: 16px; overflow: hidden; border: 1px solid oklch(0.9 0.01 80); box-shadow: 0 20px 40px -26px oklch(0.3 0.03 60 / .35); background: #faf9f7; }
+.mota-slide img, .mota-ba-img img { display: block; width: 100%; height: auto; }
+.mota-ba-img { display: block; border-radius: 20px; overflow: hidden; border: 1px solid oklch(0.9 0.012 60); }
+.mota-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 28px; align-items: start; margin-top: 8px; }
+.mota-pair figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.mota-pair figcaption { font-size: 15px; line-height: 1.55; color: var(--body); }
+.mota-pair-label { align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: oklch(0.93 0.01 60); color: oklch(0.35 0.02 60); }
+.mota-pair-label--after { background: oklch(0.94 0.04 30); color: oklch(0.45 0.14 30); }
+.mota-states { display: flex; flex-direction: column; gap: 36px; margin-top: 16px; }
+.mota-states figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.mota-states figcaption { font-size: 15.5px; line-height: 1.55; color: var(--body); }
+.mota-states figcaption b { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .mota-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .mota-pair figcaption { font-size: 13px; } }
+.mota-shots { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px 28px; margin-top: 8px; align-items: start; }
+.mota-shots figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.mota-shots figcaption { font-size: 15px; line-height: 1.55; color: var(--body); }
+.mota-shots figcaption b { color: var(--ink); font-weight: 600; }
+.mota-shot--wide { grid-column: 1 / -1; }
+@media (max-width: 640px) { .mota-shots { grid-template-columns: 1fr; } }
+.mota-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-top: 8px; }
+.mota-grid figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.mota-grid figcaption { font-size: 15px; font-weight: 600; color: var(--ink); }
+.mota-fixes { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid oklch(0.9 0.012 215); }
+.mota-fixes li { display: grid; grid-template-columns: 32px minmax(0, 220px) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid oklch(0.9 0.012 215); font-size: 15px; line-height: 1.5; color: var(--body); }
+.mota-fix-n { font-family: var(--mono); font-size: 12px; color: var(--teal); }
+.mota-fixes b { color: var(--ink); font-weight: 600; font-size: 16px; }
+.mota-fix-fix { color: var(--ink); }
+.mota-fix-fix span { color: var(--teal); font-weight: 600; }
+:root[data-theme='dark'] .mota-fixes, :root[data-theme='dark'] .mota-fixes li { border-color: var(--line); }
+@media (max-width: 760px) {
+  .mota-grid { grid-template-columns: 1fr; }
+  .mota-fixes li { grid-template-columns: 28px minmax(0, 1fr); }
+  .mota-fixes li > :not(.mota-fix-n) { grid-column: 2; }
+}
+.mota-adopted { margin: 20px 0 0; font-size: 17px; color: var(--ink); }
+.mota-quote { margin: 16px 0 0; padding: 22px 26px; border-radius: 18px; background: var(--white); border: 1px solid oklch(0.91 0.012 215); border-left: 4px solid var(--teal); }
+.mota-quote blockquote { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em; }
+.mota-quote figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.mota-quote figcaption b { color: var(--ink); font-weight: 600; }
+:root[data-theme='dark'] .mota-quote { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); border-left-color: var(--teal); }
