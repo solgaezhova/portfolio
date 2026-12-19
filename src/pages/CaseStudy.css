@@ -279,3 +279,17 @@
 :root[data-theme='dark'] .case-arch-box { background: oklch(0.24 0.02 235); border-color: oklch(0.34 0.02 230); }
 :root[data-theme='dark'] .case-arch-box--me { background: oklch(0.28 0.04 205); border-color: oklch(0.7 0.1 195); }
 @media (max-width: 760px) { .case-arch { flex-direction: column; } .case-arch-box { flex: none; } .case-arch-arrow { transform: rotate(90deg); } }
+
+/* MOTA: recommendation label and Story Guide grid */
+.case-finding-rec { font-weight: 600; color: var(--ink); }
+.case-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.case-story-grid .case-principle b { font-size: 18px; }
+.case-story-grid .case-principle p { font-size: 15px; line-height: 1.55; }
+@media (max-width: 720px) { .case-story-grid { grid-template-columns: 1fr; } }
+.mota-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: start; gap: 28px 40px; margin-top: 8px; }
+.mota-ba figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.mota-ba-img { display: block; border-radius: 20px; overflow: hidden; border: 1px solid oklch(0.9 0.012 60); box-shadow: 0 20px 40px -24px oklch(0.3 0.04 50 / .35); }
+.mota-ba-img img { display: block; width: 100%; height: auto; }
+.mota-ba figure p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.mota-ba .case-fix-title { margin: 6px 0 0; font-size: 19px; }
+@media (max-width: 640px) { .mota-ba { grid-template-columns: 1fr; } .mota-ba figure { max-width: 380px; } }

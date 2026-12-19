@@ -3,6 +3,9 @@ import mobilePic from '../assets/mobile/pic.webp';
 import mobileKaleido from '../assets/mobile/kaleido.webp';
 import mobileClinic from '../assets/mobile/clinic.webp';
 import mobileMarket from '../assets/mobile/market.webp';
+import mobileMota from '../assets/mobile/mota.webp';
+import motaCover from '../assets/case-studies/mota/cover.webp';
+import motaProposed from '../assets/case-studies/mota/roadmap-proposed.webp';
 import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
 import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
@@ -372,6 +375,42 @@ export const PROJECTS: Project[] = [
         "caption": "Guide - ADHD and dyslexia explained, with when to talk to your pediatrician",
         "src": kaleidoGuide
       }
+    ]
+  },
+  {
+    "title": "MOTA Care Roadmap & Story Guide",
+    "caseStudy": "/case-studies/mota",
+    "caseStudyTeaser": "From a long checklist to a clear care plan",
+    "cover": motaCover,
+    "mobile": mobileMota,
+    "tab": "UX audit and product recommendations for a hereditary-cancer care app",
+    "kicker": "MOTA · CONSULTANCY · UX AUDIT · PRODUCT STRATEGY",
+    "desc": "A UX audit and product recommendations for MOTA, an app that helps people with a hereditary cancer risk, such as a BRCA gene change, manage their care and share their story.",
+    "role": "UX Consultant",
+    "challenge": "MOTA’s care roadmap held useful guidance but read like a long checklist, and its AI Story Guide could turn short answers into a story that felt disconnected.",
+    "stack": [
+      "Hands-on usability testing",
+      "UX audit",
+      "Severity ranking",
+      "Product strategy",
+      "Accessibility review"
+    ],
+    "impactLabel": "AT A GLANCE",
+    "impact": [
+      { "title": "10 findings", "sub": "On the care roadmap, ranked by impact" },
+      { "title": "12 areas", "sub": "Reviewed in the AI Story Guide" },
+      { "title": "4 care stages", "sub": "Recommended, planned, scheduled, completed" },
+      { "title": "Adopted", "sub": "Most Story Guide recommendations" }
+    ],
+    "built": [
+      "On my own initiative, reviewed the care roadmap hands-on, as a user and from a product perspective. MOTA found it very useful.",
+      "Ranked 10 roadmap findings as major, medium or additional, each with a recommendation and why it matters.",
+      "Proposed a clear set of care stages and a preparation space for upcoming appointments.",
+      "MOTA then asked me to evaluate its AI Story Guide. I reviewed 12 areas, and most of my recommendations were adopted."
+    ],
+    "challenges": [],
+    "media": [
+      { "caption": "Proposed care roadmap, a concept sketch of the recommendations", "src": motaProposed }
     ]
   },
   {
