@@ -141,7 +141,7 @@ export function MotaCaseStudy() {
           <div className="mota-pair">
             <figure>
               <span className="mota-pair-label">Before</span>
-              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" />
+              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before, on desktop: tabs, a guidelines note, then High Priority cards that all look alike, each with several buttons and Mark as done" />
               <figcaption>Useful guidance, but every card has the same weight and up to six actions.</figcaption>
             </figure>
             <figure>
