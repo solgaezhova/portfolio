@@ -8,7 +8,6 @@ import stateScheduled from '../assets/case-studies/mota/state-scheduled.webp';
 import stateCompleted from '../assets/case-studies/mota/state-completed.webp';
 import storyStories from '../assets/case-studies/mota/story-stories-page.webp';
 import storyInterview from '../assets/case-studies/mota/story-interview.webp';
-import storyDraft from '../assets/case-studies/mota/story-draft.webp';
 import { MoreWork } from '../components/MoreWork';
 import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -171,7 +170,7 @@ export function MotaCaseStudy() {
             interviewed” on desktop, reviewed the draft and used “Polish”.
           </p>
           <div className="mota-shots">
-            <figure className="mota-shot--wide">
+            <figure>
               <Zoom src={storyStories} label="the Stories page" alt="MOTA Stories page with the tall hero, filter controls and floating Tell my story button marked. Story photos are blurred." />
               <figcaption><b>Stories page.</b> A tall hero, filters that don’t look interactive, and a floating button over the stories.</figcaption>
             </figure>
@@ -179,12 +178,8 @@ export function MotaCaseStudy() {
               <Zoom src={storyInterview} label="the interview" alt="Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred." />
               <figcaption><b>Interview.</b> No way back to a question, and a progress bar that’s easy to miss.</figcaption>
             </figure>
-            <figure>
-              <Zoom src={storyDraft} label="the generated draft" alt="Generated story draft with a heading above each short answer. The story text is blurred." />
-              <figcaption><b>Draft.</b> Short answers under preset headings read as separate answers, not a story.</figcaption>
-            </figure>
           </div>
-          <p className="case-hint">Story text, photos and names are blurred for privacy. The red labels are from my review.</p>
+          <p className="case-hint">Answers, photos and names are blurred for privacy. The red labels are from my review.</p>
           <h3 className="case-h3">What I found and recommended</h3>
           <FixList rows={STORY} />
         </section>
