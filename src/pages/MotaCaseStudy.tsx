@@ -22,7 +22,7 @@ const RANDI = '“Olya did a tremendous job helping refine a key community-build
 
 const FACTS = [
   { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit, product recommendations and a design concept' },
-  { label: 'CLIENT', value: 'MOTA, a care app for people with a hereditary cancer risk' },
+  { label: 'CLIENT', value: 'MOTA, a digital companion for women navigating hereditary cancer risk' },
   { label: 'SCOPE', value: 'Care roadmap and the AI Story Guide, both on desktop' },
   { label: 'OUTCOME', value: 'Most Story Guide recommendations adopted' },
 ];
@@ -36,11 +36,11 @@ const STATS = [
 
 /** The five major roadmap findings, as problem → fix. */
 const FINDINGS = [
-  ['No clear hierarchy', 'Every card looks the same, so users scan the whole list.', 'A summary at the top and clear timing: action now, due soon, later.'],
+  ['Hierarchy could be clearer', 'Cards carry the same weight, so users scan the whole list.', 'A summary at the top and clear timing: action now, due soon, later.'],
   ['Mixed action types', 'Screenings, decisions and support sit in one list.', 'Separate groups for screening, decisions and support.'],
   ['Planned looks like booked', '“Schedule This Action” suggests MOTA books the visit.', 'Separate Plan, Mark as scheduled and Mark as completed.'],
-  ['“Mark as done” is final', 'Unclear meaning, and a mistake can’t be undone.', '“Mark as completed”, with Undo.'],
-  ['Recurring care disappears', 'An annual screening drops out of the plan once done.', 'Save the visit and show the next due date.'],
+  ['“Mark as done” can’t be undone', 'Its meaning is unclear, and a mistake can’t be reversed.', '“Mark as completed”, with Undo.'],
+  ['Recurring care leaves the plan', 'An annual screening drops out of the plan once done.', 'Save the visit and show the next due date.'],
 ];
 
 const STATES = [
@@ -51,10 +51,10 @@ const STATES = [
 ];
 
 const STORY = [
-  ['Answers pasted, not a story', 'Short answers land under preset headings, and “Polish” fixes wording but not flow.', 'Show an example first, and have the AI connect answers into a first-person story.'],
-  ['No way back', 'After “Next topic”, earlier answers can’t be revisited.', 'Let people return to any question and change answers.'],
-  ['Unclear privacy and drafts', 'The AI-provider note is easy to miss, and saved drafts aren’t confirmed.', 'Put the note next to “Be interviewed”, confirm saving, add “Resume my story”.'],
-  ['Hard to read and find', 'Very light filter labels and supporting text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
+  ['Draft reads as separate answers', 'Short answers land under preset headings, and “Polish” fixes wording but not flow.', 'Show an example first, and have the AI connect answers into a first-person story.'],
+  ['Going back to earlier answers', 'After “Next topic”, earlier answers can’t be revisited.', 'Let people return to any question and change answers.'],
+  ['Privacy messaging could be more visible', 'The AI-provider note is easy to miss, and saving drafts isn’t confirmed.', 'Put the note next to “Be interviewed”, confirm saving, add “Resume my story”.'],
+  ['Readability and contrast', 'Very light filter labels and supporting text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
 ];
 
 const Zoom = ({ src, alt, label }: { src: string; alt: string; label: string }) => (
@@ -102,8 +102,8 @@ export function MotaCaseStudy() {
       <ProjectHero
         p={project}
         theme={theme}
-        eyebrow="MOTA · CONSULTANCY · UX AUDIT · CASE STUDY"
-        lede="MOTA helps people with a hereditary cancer risk, such as a BRCA gene change, follow a personal care plan and share their story. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept."
+        eyebrow="MOTA · UX AUDIT · DESIGN CONCEPT · CASE STUDY"
+        lede="MOTA is a digital companion for women navigating hereditary cancer risk, such as a BRCA gene change. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept. The screens below are my design concept, with sample data."
         facts={FACTS}
         watchHref="#roadmap"
       />
@@ -128,12 +128,12 @@ export function MotaCaseStudy() {
 
         <section className="case-section" id="roadmap">
           <span className="eyebrow">02 — CARE ROADMAP</span>
-          <h2 className="case-h2">From a long checklist to a clear care plan</h2>
+          <h2 className="case-h2">Making the care plan easier to act on</h2>
           <div className="mota-pair">
             <figure>
               <span className="mota-pair-label">Before</span>
               <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" />
-              <figcaption>Cards that all look alike, with up to six actions each.</figcaption>
+              <figcaption>Useful guidance, but every card has the same weight and up to six actions.</figcaption>
             </figure>
             <figure>
               <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
@@ -163,6 +163,7 @@ export function MotaCaseStudy() {
               </figure>
             ))}
           </div>
+          <p className="case-hint">My design concept, with sample data. Not MOTA’s live product.</p>
         </section>
 
         <section className="case-section">
@@ -173,16 +174,16 @@ export function MotaCaseStudy() {
             interviewed” on desktop, reviewed the draft and used “Polish”.
           </p>
           <div className="mota-shots">
-            <figure>
-              <Zoom src={storyStories} label="the Stories page" alt="MOTA Stories page with the tall hero, filter controls and floating Tell my story button marked. Story photos are blurred." />
-              <figcaption><b>Stories page.</b> A tall hero, filters with very light labels that don’t look interactive, and a floating button over the stories.</figcaption>
+            <figure className="mota-shot--wide">
+              <Zoom src={storyStories} label="the Stories page" alt="Top of the MOTA Stories page, with the tall hero and the filter controls marked" />
+              <figcaption><b>Stories page.</b> A tall hero, and filters with very light labels that don’t look interactive.</figcaption>
             </figure>
             <figure>
               <Zoom src={storyInterview} label="the interview" alt="Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred." />
               <figcaption><b>Interview.</b> No way back to a question, and a progress bar that’s easy to miss.</figcaption>
             </figure>
           </div>
-          <p className="case-hint">Answers, photos and names are blurred for privacy. The red labels are from my review.</p>
+          <p className="case-hint">Answers are blurred for privacy. The red labels are from my review.</p>
           <h3 className="case-h3">What I found and recommended</h3>
           <FixList rows={STORY} />
           <p className="mota-adopted"><b>Most of my suggestions were adopted.</b></p>
