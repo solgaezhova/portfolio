@@ -5,7 +5,7 @@ import mobileClinic from '../assets/mobile/clinic.webp';
 import mobileMarket from '../assets/mobile/market.webp';
 import mobileMota from '../assets/mobile/mota.webp';
 import motaCover from '../assets/case-studies/mota/cover.webp';
-import motaRecommended from '../assets/case-studies/mota/state-recommended.webp';
+import motaRecommended from '../assets/case-studies/mota/roadmap-after.webp';
 import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
 import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.

@@ -3,15 +3,12 @@ import roadmapBefore from '../assets/case-studies/mota/roadmap-before.webp';
 import roadmapAfter from '../assets/case-studies/mota/roadmap-after.webp';
 import afterPhone from '../assets/mobile/mota.webp';
 import statesImg from '../assets/case-studies/mota/states.webp';
-import stateRecommended from '../assets/case-studies/mota/state-recommended.webp';
 import statePlanned from '../assets/case-studies/mota/state-planned.webp';
 import stateScheduled from '../assets/case-studies/mota/state-scheduled.webp';
 import stateCompleted from '../assets/case-studies/mota/state-completed.webp';
 import storyStories from '../assets/case-studies/mota/story-stories-page.webp';
-import storyAi from '../assets/case-studies/mota/story-ai-disclosure.webp';
 import storyInterview from '../assets/case-studies/mota/story-interview.webp';
 import storyDraft from '../assets/case-studies/mota/story-draft.webp';
-import storyPolished from '../assets/case-studies/mota/story-polished.webp';
 import { MoreWork } from '../components/MoreWork';
 import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -29,84 +26,53 @@ const FACTS = [
 ];
 
 const STATS = [
-  { value: '10', label: 'findings on the care roadmap, ranked by impact' },
-  { value: '5', label: 'of them major, on the screens people use most' },
-  { value: '6', label: 'groups of recommendations for the AI Story Guide' },
-  { value: 'Most', label: 'Story Guide recommendations adopted by MOTA' },
+  { value: '10', label: 'roadmap findings, ranked by impact' },
+  { value: '4', label: 'care states I designed, from recommended to completed' },
+  { value: '6', label: 'groups of AI Story Guide recommendations' },
+  { value: 'Most', label: 'Story Guide recommendations adopted' },
 ];
 
-type Finding = { n: string; title: string; noticed: string; rec: string };
-const SEVERITIES: { level: string; tone: 'high' | 'medium' | 'low'; meaning: string; findings: Finding[] }[] = [
-  {
-    level: 'Major',
-    tone: 'high',
-    meaning: 'Biggest impact on the roadmap experience',
-    findings: [
-      { n: '01', title: 'The roadmap needs a clearer hierarchy', noticed: 'Priority sections exist, but every card looks the same, so users scan the whole list to see what needs attention.', rec: 'A summary at the top, actions grouped by care area, and clear timing: Action now, Due soon, Due later.' },
-      { n: '02', title: 'Different types of actions are mixed together', noticed: 'Screenings, decisions to think about and support resources sit in one list, though each asks for something different.', rec: 'Three groups: Screening & Care, Decisions to Explore, and Family & Support.' },
-      { n: '03', title: 'Planned and scheduled look the same', noticed: '“Schedule This Action” suggests MOTA books the appointment. Users can’t tell if they are planning or recording a real one.', rec: 'Separate actions for each: Plan this action, Mark as scheduled, Mark as completed.' },
-      { n: '04', title: '“Mark as done” is unclear and can’t be undone', noticed: 'It isn’t clear whether done means scheduled or completed, and a mistake can’t be reversed.', rec: '“Mark as completed”, with Undo.' },
-      { n: '05', title: 'Recurring screenings disappear when completed', noticed: 'An annual screening moves to Completed at the bottom and drops out of the active plan.', rec: 'Record the visit and show the next due date, so ongoing care stays visible.' },
-    ],
-  },
-  {
-    level: 'Medium',
-    tone: 'medium',
-    meaning: 'Make the roadmap clearer and easier to manage',
-    findings: [
-      { n: '06', title: 'Key care details are hard to find', noticed: '“How often” is in very small text, and the practical details sit below the explanation.', rec: 'What, when, how often and which specialist, upfront on every card. “Read more” only for background.' },
-      { n: '07', title: 'Too many competing actions on a card', noticed: 'Up to six controls per card: Read more, Get started, View other specialists, Add to schedule, Remind me, Mark as done.', rec: 'One primary action that changes with the stage, with the rest as secondary links.' },
-      { n: '08', title: 'Completed care keeps no record', noticed: 'Completing an action just crosses it out.', rec: 'Capture the date, specialist, notes or results, and any follow-up.' },
-    ],
-  },
-  {
-    level: 'Additional',
-    tone: 'low',
-    meaning: 'Details that affect trust and scanning',
-    findings: [
-      { n: '09', title: 'It doesn’t show why the plan is personal', noticed: 'The plan cites clinical guidance but not how age, BRCA status, surgeries or family history shape it.', rec: 'A short “Your plan is personalized based on…” line with the key profile details.' },
-      { n: '10', title: 'Text alone makes the list hard to scan', noticed: 'Care areas and actions are told apart only by text.', rec: 'Simple, consistent icons beside care-area labels and key actions, supporting the text.' },
-    ],
-  },
+/** The five major roadmap findings, as problem → fix. */
+const FINDINGS = [
+  ['No clear hierarchy', 'Every card looks the same, so users scan the whole list.', 'A summary at the top and clear timing: action now, due soon, later.'],
+  ['Mixed action types', 'Screenings, decisions and support sit in one list.', 'Separate groups for screening, decisions and support.'],
+  ['Planned looks like booked', '“Schedule This Action” suggests MOTA books the visit.', 'Separate Plan, Mark as scheduled and Mark as completed.'],
+  ['“Mark as done” is final', 'Unclear meaning, and a mistake can’t be undone.', '“Mark as completed”, with Undo.'],
+  ['Recurring care disappears', 'An annual screening drops out of the plan once done.', 'Save the visit and show the next due date.'],
 ];
 
-const CONCEPT = [
-  { img: stateRecommended, title: 'Recommended: the plan at a glance', text: 'Counts per state, the high-priority actions not yet planned, what’s coming up, and what the plan is personalized on.', alt: 'Roadmap overview: counts for each state, a warning about two unplanned high-priority actions, upcoming actions and the profile the plan is based on' },
-  { img: statePlanned, title: 'Planned: intent, not an appointment', text: 'A target date and reminder, clearly labeled “not booked yet”, with questions to prepare before booking.', alt: 'A planned annual breast MRI with a target date, not booked yet, and suggested questions to ask the doctor' },
-  { img: stateScheduled, title: 'Scheduled: prepare for the visit', text: 'What, when, who and where at a glance, with reminders, contacts, how to prepare and questions to ask.', alt: 'A scheduled genetic counseling visit with date, provider, video location, reminder and questions to ask' },
-  { img: stateCompleted, title: 'Completed: a record, not a strike-through', text: 'Date, provider, result and follow-up are saved, recurring screenings show their next due date, and any completion can be edited or undone.', alt: 'Completed actions saved as records with date, provider and result, recurring ones with a next due date' },
+const STATES = [
+  { img: statesImg, title: 'Four states', alt: 'Recommended, Planned, Scheduled and Completed, each with its next step. Every step can be edited or undone.' },
+  { img: statePlanned, title: 'Planned: intent, not an appointment', alt: 'A planned annual breast MRI with a target date, not booked yet, and questions to ask the doctor' },
+  { img: stateScheduled, title: 'Scheduled: prepare for the visit', alt: 'A scheduled genetic counseling visit with date, provider, location, reminder and questions to ask' },
+  { img: stateCompleted, title: 'Completed: a record, not a strike-through', alt: 'Completed actions saved with date, provider and result; recurring ones show the next due date' },
 ];
 
-const PREP = [
-  ['Everything in one place', 'What, when, who, status, notes, reminders and follow-up for each upcoming visit.'],
-  ['What to ask your doctor', 'Suggested questions for the appointment, and room to add your own.'],
+const STORY = [
+  ['Answers pasted, not a story', 'Short answers land under preset headings, and “Polish” fixes wording but not flow.', 'Show an example first, and have the AI connect answers into a first-person story.'],
+  ['No way back', 'After “Next topic”, earlier answers can’t be revisited.', 'Let people return to any question and change answers.'],
+  ['Unclear privacy and drafts', 'The AI-provider note is easy to miss, and saved drafts aren’t confirmed.', 'Put the note next to “Be interviewed”, confirm saving, add “Resume my story”.'],
+  ['Hard to read and find', 'Low-contrast text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
 ];
 
-const CONCERNS = [
-  ['Story quality', 'The first draft reads like answers pasted under preset headings, not a story. “Polish” improves the wording but not the flow.'],
-  ['User control', 'After “Next topic” there is no way back to earlier questions, so people can skip ahead by accident or miss context.'],
-  ['Privacy and drafts', 'It isn’t clear how draft answers are processed or stored, or whether an unfinished story is still there after leaving.'],
-  ['Accessibility', 'Low-contrast supporting text and placeholders, and a progress indicator that is easy to miss.'],
-];
+const Zoom = ({ src, alt, label }: { src: string; alt: string; label: string }) => (
+  <a href={src} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label={`Open ${label} at full size`}>
+    <img src={src} alt={alt} loading="lazy" />
+  </a>
+);
 
-const SHOTS = [
-  { img: storyStories, wide: true, title: 'Stories page and the way in', text: 'A tall hero, filters that don’t look interactive, and a floating “Tell my story” button that covers story content.', alt: 'MOTA Stories page with the hero, filter controls and floating Tell my story button marked. Story photos are blurred.' },
-  { img: storyAi, title: 'Choosing how to tell it', text: 'The note about sharing answers with an AI provider sits below both options, not next to “Be interviewed”.', alt: 'Story Guide choice between Be interviewed and Write it myself, with the AI provider note marked at the bottom' },
-  { img: storyInterview, title: 'The interview', text: 'No way back to a previous question, and a progress bar that is too subtle.', alt: 'Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred.' },
-  { img: storyDraft, title: 'The first draft', text: 'Short answers appear almost as written under preset headings, so the story reads as separate answers.', alt: 'Generated story draft with a heading above each short answer. The story text is blurred.' },
-  { img: storyPolished, title: 'After “Polish”', text: 'The sentences read better, but the story still doesn’t flow.', alt: 'The same story after Polish, with the same heading structure. The story text is blurred.' },
-];
-
-const STORY_RECS = [
-  ['Set people up to write a good story', 'Show an example story first, explain that answers become a first-person story rather than a transcript, and encourage context over one-line answers.'],
-  ['Make the interview flexible', 'Let people go back to any question, change answers and keep them all, with optional follow-ups about surgeries, screening and decisions.'],
-  ['Make the AI write a story, not just fix sentences', 'Make “Polish” easy to find, explain what it does, and have the AI connect answers with natural transitions.'],
-  ['Clarify privacy and let people resume', 'Put the AI-provider note next to “Be interviewed”, explain how drafts are handled and saved, and add “Resume my story” when a draft exists.'],
-  ['Keep the way in open', 'Keep “Tell my story” on featured and filtered views without covering content, and say clearly whether submitting saves privately or publishes.'],
-  ['Improve accessibility', 'Raise text and placeholder contrast to WCAG levels, make progress more visible, and check keyboard, focus and screen-reader support.'],
-];
-
-const Dot = () => <span className="case-dot" />;
+const FixList = ({ rows }: { rows: string[][] }) => (
+  <ol className="mota-fixes">
+    {rows.map(([t, problem, fix], i) => (
+      <li key={t}>
+        <span className="mota-fix-n">{String(i + 1).padStart(2, '0')}</span>
+        <b>{t}</b>
+        <span className="mota-fix-problem">{problem}</span>
+        <span className="mota-fix-fix"><span aria-hidden="true">→ </span>{fix}</span>
+      </li>
+    ))}
+  </ol>
+);
 
 export function MotaCaseStudy() {
   const { theme, toggle } = useTheme();
@@ -137,21 +103,16 @@ export function MotaCaseStudy() {
         eyebrow="MOTA · CONSULTANCY · UX AUDIT · CASE STUDY"
         lede="MOTA helps people with a hereditary cancer risk, such as a BRCA gene change, follow a personal care plan and share their story. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept."
         facts={FACTS}
-        watchHref="#proposed"
+        watchHref="#roadmap"
       />
 
       <main className="container case-body">
         <section className="case-section">
-          <span className="eyebrow">01 — THE CONTEXT</span>
-          <h2 className="case-h2">Useful guidance that read like a long checklist</h2>
+          <span className="eyebrow">01 — THE RESULT</span>
+          <h2 className="case-h2">A review I started that led to a second one</h2>
           <p>
-            The care roadmap is the heart of MOTA: screenings, decisions and support, based on the person’s situation. I
-            reviewed it on my own initiative. It already held very useful guidance, but it felt more like a long checklist
-            than a clear care plan.
-          </p>
-          <p>
-            The biggest opportunity was to help people see what to do next, what can wait, and where they are in their care
-            journey. MOTA found the review very useful, then asked me to evaluate its AI Story Guide too.
+            I reviewed the care roadmap on my own initiative. MOTA found it very useful and asked me to evaluate its new AI
+            Story Guide, then adopted most of those recommendations.
           </p>
           <div className="case-stats">
             {STATS.map(s => (
@@ -163,144 +124,69 @@ export function MotaCaseStudy() {
           </div>
         </section>
 
-        <section className="case-section">
-          <span className="eyebrow">02 — ROADMAP FINDINGS</span>
-          <h2 className="case-h2">Ten findings, ranked by impact</h2>
-          <p>Each finding pairs what I noticed with a recommendation, starting with the ones that change the experience most.</p>
-          <div className="case-severities">
-            {SEVERITIES.map(s => (
-              <div key={s.level} className={`case-severity case-severity--${s.tone}`}>
-                <div className="case-severity-head">
-                  <h3 className="case-severity-badge">{s.level}</h3>
-                  <span className="case-severity-count">{s.findings.length} findings</span>
-                  <span className="case-severity-meaning">{s.meaning}</span>
-                </div>
-                <div className="case-findings">
-                  {s.findings.map(f => (
-                    <div key={f.n} className="case-finding">
-                      <span className={`case-ref case-ref--${s.tone}`}>{f.n}</span>
-                      <div className="case-finding-body">
-                        <b>{f.title}</b>
-                        <p>{f.noticed}</p>
-                        <p><span className="case-finding-rec">Recommendation:</span> {f.rec}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="case-section">
-          <span className="eyebrow">03 — CARE STAGES</span>
-          <h2 className="case-h2">Every action says what it records</h2>
-          <p>
-            Findings 03, 04 and 05 share one cause: the roadmap had no clear stages. I proposed one progression for every
-            action, with a button that names exactly what the user is recording, then designed how each state looks.
-          </p>
-          <a href={statesImg} target="_blank" rel="noopener noreferrer" className="case-zoom mota-slide" aria-label="Open the four care states at full size">
-            <img src={statesImg} alt="Four states: Recommended, then Plan this action; Planned, then Mark as scheduled; Scheduled, then Mark as completed; Completed, with a next due date if recurring. Every step can be edited or undone." loading="lazy" />
-          </a>
-        </section>
-
-        <section className="case-section" id="proposed">
-          <span className="eyebrow">04 — THE CONCEPT, STATE BY STATE</span>
-          <h2 className="case-h2">From a list of cards to a care plan</h2>
-          <p>
-            Today every action is a card with the same look and up to six buttons. I designed a desktop concept for each
-            state, with sample data, to show how the recommendations work together.
-          </p>
+        <section className="case-section" id="roadmap">
+          <span className="eyebrow">02 — CARE ROADMAP</span>
+          <h2 className="case-h2">From a long checklist to a clear care plan</h2>
           <div className="mota-pair">
             <figure>
               <span className="mota-pair-label">Before</span>
-              <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
-                <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
-              </a>
-              <figcaption>Part of the desktop roadmap: a long list of cards that all look alike, with up to six actions each.</figcaption>
+              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" />
+              <figcaption>Cards that all look alike, with up to six actions each.</figcaption>
             </figure>
             <figure>
               <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
               <a href={roadmapAfter} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the concept roadmap at full size">
                 <picture>
                   <source media="(max-width: 640px)" srcSet={afterPhone} />
-                  <img src={roadmapAfter} alt="Concept roadmap: tabs for each state, Your care at a glance with counts, a warning about unplanned high-priority actions, Coming up, and what the plan is personalized on" loading="lazy" />
+                  <img src={roadmapAfter} alt="Concept roadmap: tabs for each state, Your care at a glance with counts, unplanned high-priority actions, Coming up, and what the plan is personalized on" loading="lazy" />
                 </picture>
               </a>
-              <figcaption>The plan at a glance: counts per state, what isn’t planned yet, what’s coming up, and why the plan fits this person.</figcaption>
+              <figcaption>The plan at a glance: counts per state, what isn’t planned yet, what’s next, and why the plan fits this person.</figcaption>
             </figure>
           </div>
-          <h3 className="case-h3">Each state, in detail</h3>
-          <div className="mota-states">
-            {CONCEPT.map(c => (
-              <figure key={c.title}>
-                <a href={c.img} target="_blank" rel="noopener noreferrer" className="case-zoom mota-slide" aria-label={`Open “${c.title}” at full size`}>
-                  <img src={c.img} alt={c.alt} loading="lazy" />
+
+          <h3 className="case-h3">The five major findings</h3>
+          <FixList rows={FINDINGS} />
+          <p className="case-hint">Plus three medium and two smaller findings, such as key details hidden in small text and no explanation of why the plan is personal.</p>
+
+          <h3 className="case-h3">The concept, state by state</h3>
+          <p>Findings 3 to 5 share one cause: no clear stages. I designed one progression for every action, with sample data.</p>
+          <div className="mota-grid">
+            {STATES.map(s => (
+              <figure key={s.title}>
+                <a href={s.img} target="_blank" rel="noopener noreferrer" className="case-zoom mota-slide" aria-label={`Open “${s.title}” at full size`}>
+                  <img src={s.img} alt={s.alt} loading="lazy" />
                 </a>
-                <figcaption><b>{c.title}.</b> {c.text}</figcaption>
+                <figcaption>{s.title}</figcaption>
               </figure>
             ))}
           </div>
         </section>
 
         <section className="case-section">
-          <span className="eyebrow">05 — PRODUCT OPPORTUNITY</span>
-          <h2 className="case-h2">Help people prepare, not just remember</h2>
+          <span className="eyebrow">03 — AI STORY GUIDE</span>
+          <h2 className="case-h2">Helping people tell a clear, authentic story</h2>
           <p>
-            Once someone decides to act, a reminder isn’t enough. I recommended turning “My Scheduled Actions” into a space
-            to prepare for each appointment and follow up afterward.
+            MOTA asked me to test its new Story Guide, where AI turns interview answers into a story to share. I chose “Be
+            interviewed” on desktop, reviewed the draft and used “Polish”.
           </p>
-          <div className="case-principles">
-            {PREP.map(([t, d]) => (
-              <div key={t} className="case-principle">
-                <b>{t}</b>
-                <p>{d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="case-section">
-          <span className="eyebrow">06 — AI STORY GUIDE</span>
-          <h2 className="case-h2">MOTA asked me to review the Story Guide</h2>
-          <p>
-            The Story Guide interviews people about their experience, and AI turns their answers into a story they can share.
-            I chose “Be interviewed” on desktop, answered the guided questions, reviewed the generated story and used “Polish”. My recommendations focused on helping people feel
-            confident, stay in control and end up with a clear, authentic story.
-          </p>
-          <h3 className="case-h3">Key concerns</h3>
-          <div className="case-story-grid">
-            {CONCERNS.map(([t, d]) => (
-              <div key={t} className="case-principle"><b>{t}</b><p>{d}</p></div>
-            ))}
-          </div>
-          <h3 className="case-h3">What I saw in testing</h3>
           <div className="mota-shots">
-            {SHOTS.map(sh => (
-              <figure key={sh.title} className={sh.wide ? 'mota-shot--wide' : undefined}>
-                <a href={sh.img} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label={`Open “${sh.title}” at full size`}>
-                  <img src={sh.img} alt={sh.alt} loading="lazy" />
-                </a>
-                <figcaption><b>{sh.title}.</b> {sh.text}</figcaption>
-              </figure>
-            ))}
+            <figure className="mota-shot--wide">
+              <Zoom src={storyStories} label="the Stories page" alt="MOTA Stories page with the tall hero, filter controls and floating Tell my story button marked. Story photos are blurred." />
+              <figcaption><b>Stories page.</b> A tall hero, filters that don’t look interactive, and a floating button over the stories.</figcaption>
+            </figure>
+            <figure>
+              <Zoom src={storyInterview} label="the interview" alt="Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred." />
+              <figcaption><b>Interview.</b> No way back to a question, and a progress bar that’s easy to miss.</figcaption>
+            </figure>
+            <figure>
+              <Zoom src={storyDraft} label="the generated draft" alt="Generated story draft with a heading above each short answer. The story text is blurred." />
+              <figcaption><b>Draft.</b> Short answers under preset headings read as separate answers, not a story.</figcaption>
+            </figure>
           </div>
           <p className="case-hint">Story text, photos and names are blurred for privacy. The red labels are from my review.</p>
-          <h3 className="case-h3">Recommendations</h3>
-          <div className="case-story-grid">
-            {STORY_RECS.map(([t, d], i) => (
-              <div key={t} className="case-principle"><b>{String(i + 1).padStart(2, '0')} · {t}</b><p>{d}</p></div>
-            ))}
-          </div>
-        </section>
-
-        <section className="case-section">
-          <span className="eyebrow">07 — OUTCOME</span>
-          <h2 className="case-h2">Most recommendations were adopted</h2>
-          <ul className="case-changes">
-            <li><Dot /><span><b>Story Guide.</b> MOTA adopted most of my recommendations.</span></li>
-            <li><Dot /><span><b>Care roadmap.</b> A review I started myself, which MOTA found very useful and which led to the Story Guide request.</span></li>
-          </ul>
+          <h3 className="case-h3">What I found and recommended</h3>
+          <FixList rows={STORY} />
         </section>
       </main>
       <MoreWork title={project.title} />
