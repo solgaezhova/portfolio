@@ -63,14 +63,23 @@ const Zoom = ({ src, alt, label }: { src: string; alt: string; label: string }) 
   </a>
 );
 
-const FixList = ({ rows }: { rows: string[][] }) => (
+const FixList = ({ rows, tag }: { rows: string[][]; tag?: string }) => (
   <ol className="mota-fixes">
     {rows.map(([t, problem, fix], i) => (
-      <li key={t}>
-        <span className="mota-fix-n">{String(i + 1).padStart(2, '0')}</span>
-        <b>{t}</b>
-        <span className="mota-fix-problem">{problem}</span>
-        <span className="mota-fix-fix"><span aria-hidden="true">→ </span>{fix}</span>
+      <li key={t} className="mota-fix">
+        <div className="mota-fix-head">
+          <span className="mota-fix-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h4 className="mota-fix-title">{t}</h4>
+          {tag && <span className="mota-fix-tag">{tag}</span>}
+        </div>
+        <div className="mota-fix-block mota-fix-problem">
+          <span className="mota-fix-label">Issue</span>
+          <p>{problem}</p>
+        </div>
+        <div className="mota-fix-block mota-fix-fix">
+          <span className="mota-fix-label">Recommendation</span>
+          <p>{fix}</p>
+        </div>
       </li>
     ))}
   </ol>
@@ -148,7 +157,7 @@ export function MotaCaseStudy() {
           </div>
 
           <h3 className="case-h3">The five major findings</h3>
-          <FixList rows={FINDINGS} />
+          <FixList rows={FINDINGS} tag="Major" />
           <p className="case-hint">Plus three medium and two smaller findings, such as key details hidden in small text and no explanation of why the plan is personal.</p>
 
           <h3 className="case-h3">The concept, state by state</h3>
@@ -186,6 +195,7 @@ export function MotaCaseStudy() {
           <p className="case-hint">Answers are blurred for privacy. The red labels are from my review.</p>
           <h3 className="case-h3">What I found and recommended</h3>
           <FixList rows={STORY} />
+          <h3 className="case-h3">Client feedback</h3>
           <p className="mota-adopted"><b>Most of my suggestions were adopted.</b></p>
           <figure className="mota-quote">
             <blockquote>{RANDI}</blockquote>
