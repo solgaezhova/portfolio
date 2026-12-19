@@ -19,7 +19,7 @@ const project = PROJECTS.find(p => p.caseStudy === '/case-studies/mota')!;
 const FACTS = [
   { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit, product recommendations and a design concept' },
   { label: 'CLIENT', value: 'MOTA, a care app for people with a hereditary cancer risk' },
-  { label: 'SCOPE', value: 'Care roadmap (mobile) and the AI Story Guide (desktop)' },
+  { label: 'SCOPE', value: 'Care roadmap and the AI Story Guide, both on desktop' },
   { label: 'OUTCOME', value: 'Most Story Guide recommendations adopted' },
 ];
 
@@ -203,7 +203,7 @@ export function MotaCaseStudy() {
               <a href={roadmapBefore} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the current roadmap screenshot at full size">
                 <img src={roadmapBefore} alt="MOTA’s roadmap before: High Priority cards that all look alike, each with several buttons and Mark as done" loading="lazy" />
               </a>
-              <figcaption>A long list of cards that all look alike, with up to six actions each.</figcaption>
+              <figcaption>Part of the desktop roadmap: a long list of cards that all look alike, with up to six actions each.</figcaption>
             </figure>
             <figure>
               <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
