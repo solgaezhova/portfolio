@@ -756,6 +756,15 @@ export const ENJOY = [
 
 export const STEPS = ['Research', 'Design', 'Code', 'Test', 'Ship'];
 
+/** One-line description of each step in "How I work". */
+export const STEP_NOTES = [
+  'Talk to users and map the real workflow',
+  'Flows, prototypes and design-system screens',
+  'Production React and TypeScript',
+  'Usability tests, accessibility and QA',
+  'Launch, measure and iterate',
+];
+
 export const SKILLS = [
   { n: '01', title: 'Frontend Engineering', text: 'Building modern, responsive, accessible web applications using React, TypeScript, JavaScript, HTML, CSS, and REST APIs.' },
   { n: '02', title: 'UI/UX Design', text: 'Designing intuitive interfaces, simplifying complex workflows, creating wireframes, prototypes, and dashboards.' },

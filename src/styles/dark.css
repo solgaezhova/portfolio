@@ -169,4 +169,4 @@
 :root[data-theme='dark'] .project-card-facts { border-color: var(--line); }
 :root[data-theme='dark'] .project-demo { border-color: oklch(0.5 0.07 195); }
 :root[data-theme='dark'] .project-card-tag { border-color: var(--line); color: var(--body); }
-:root[data-theme='dark'] .about-process { border-color: var(--line); }
+:root[data-theme='dark'] .about-process-dot { background: var(--section-alt); }

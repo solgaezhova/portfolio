@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import olya from '../assets/olya.jpeg';
-import { ENJOY, STEPS } from '../data/content';
+import { ENJOY, STEPS, STEP_NOTES } from '../data/content';
 import './About.css';
 
 const HIGHLIGHTS = [
@@ -64,9 +64,9 @@ export function About(_props: { wide?: boolean }) {
           <ol className="about-process-list">
             {STEPS.map((label, i) => (
               <li key={label} className="about-process-step">
-                <span className="about-process-n">0{i + 1}</span>
+                <span className="about-process-dot" aria-hidden="true">0{i + 1}</span>
                 <span className="about-process-name">{label}</span>
-                {i < STEPS.length - 1 && <span className="about-process-arrow" aria-hidden="true" />}
+                <span className="about-process-note">{STEP_NOTES[i]}</span>
               </li>
             ))}
           </ol>
