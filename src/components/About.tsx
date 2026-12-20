@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import olya from '../assets/olya.jpeg';
 import { ENJOY, STEPS } from '../data/content';
 import './About.css';
@@ -18,8 +18,7 @@ const HIGHLIGHTS = [
   },
 ];
 
-export function About({ wide }: { wide: boolean }) {
-  const [step, setStep] = useState(4);
+export function About(_props: { wide?: boolean }) {
 
   return (
     <section id="about" className="about">
@@ -59,20 +58,19 @@ export function About({ wide }: { wide: boolean }) {
           </div>
         </div>
 
-        {/* The Research → Ship flow is hidden on phones. */}
-        {wide && (
-          <div className="about-steps">
-            {STEPS.map((label, i) => {
-              const state = i === step ? 'is-active' : i < step ? 'is-done' : '';
-              return (
-                <button key={label} className={`about-step ${state}`} onMouseEnter={() => setStep(i)} onClick={() => setStep(i)}>
-                  <span className="about-step-n">0{i + 1}</span>
-                  <span className="about-step-label">{label}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {/* How I work: a static end-to-end process, not controls. */}
+        <div className="about-process">
+          <span className="about-process-label">How I work · end to end</span>
+          <ol className="about-process-list">
+            {STEPS.map((label, i) => (
+              <li key={label} className="about-process-step">
+                <span className="about-process-n">0{i + 1}</span>
+                <span className="about-process-name">{label}</span>
+                {i < STEPS.length - 1 && <span className="about-process-arrow" aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <div className="about-highlights">
           {HIGHLIGHTS.map(h => (
