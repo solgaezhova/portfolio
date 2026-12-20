@@ -40,7 +40,8 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
                   <h3 className="project-card-title">{p.title}</h3>
                   {p.tab && <p className="project-card-desc">{p.tab}</p>}
                   <dl className="project-card-facts">
-                    <div><dt>Type</dt><dd className="project-card-kicker">{p.kicker}</dd></div>
+                    {p.client && <div><dt>Client</dt><dd>{p.client}</dd></div>}
+                    <div><dt>Type</dt><dd>{p.type ?? p.kicker}</dd></div>
                     {p.role && <div><dt>Role</dt><dd>{p.role}</dd></div>}
                   </dl>
                   {(p.live || flowOf(p)) && (

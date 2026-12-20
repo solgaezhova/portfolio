@@ -120,10 +120,9 @@
 .project-card-title { margin: 0; font-family: var(--display); font-size: clamp(26px, 2.4vw, 32px); font-weight: 650; line-height: 1.08; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
 .project-card-desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--body); text-wrap: pretty; }
 .project-card-facts { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid oklch(0.9 0.015 215); display: grid; gap: 6px; }
-.project-card-facts div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: baseline; }
+.project-card-facts div { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: baseline; }
 .project-card-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .project-card-facts dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
-.project-card-facts .project-card-kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; }
 .project-card-cta { margin-top: auto; padding-top: 8px; display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 16px; color: oklch(0.45 0.16 258); }
 .project-card-link:hover .project-card-cta span { transform: translateX(3px); }
 .project-card-cta span { transition: transform .2s; }

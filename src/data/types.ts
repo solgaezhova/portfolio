@@ -24,6 +24,10 @@ export interface Project {
   /** One short line shown under the title in the project tabs. */
   tab?: string;
   kicker: string;
+  /** Who the work was for, shown on the home project cards. */
+  client?: string;
+  /** Kind of work, shown on the home project cards. */
+  type?: string;
   desc: string;
   role?: string;
   live?: string;
