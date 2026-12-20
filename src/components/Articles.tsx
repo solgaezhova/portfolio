@@ -3,7 +3,30 @@ import { ARTICLES } from '../data/content';
 import { navHeight } from '../utils/scroll';
 import './Articles.css';
 
-const readTime = (body: string[]) => Math.max(1, Math.round(body.join(' ').split(/\s+/).length / 200)) + ' MIN READ';
+/** Turns **bold** marks into <b>. */
+const rich = (text: string) =>
+  text.split(/(\*\*[^*]+\*\*)/).map((part, k) =>
+    part.startsWith('**') && part.endsWith('**') ? <b key={k}>{part.slice(2, -2)}</b> : part);
+
+const NUMBERED = /^\d+\.\s+/;
+const BULLET = /^•\s+/;
+
+/** Paragraphs, with runs of "1. …" or "• …" lines grouped into real lists. */
+function Body({ body }: { body: string[] }) {
+  const out: JSX.Element[] = [];
+  for (let j = 0; j < body.length; ) {
+    const re = NUMBERED.test(body[j]) ? NUMBERED : BULLET.test(body[j]) ? BULLET : null;
+    if (!re) { out.push(<p key={j}>{rich(body[j])}</p>); j++; continue; }
+    const start = j;
+    const items: string[] = [];
+    while (j < body.length && re.test(body[j])) items.push(body[j++].replace(re, ''));
+    const lis = items.map((t, k) => <li key={k}>{rich(t)}</li>);
+    out.push(re === NUMBERED ? <ol key={start}>{lis}</ol> : <ul key={start}>{lis}</ul>);
+  }
+  return <>{out}</>;
+}
+
+const readTime = (body: string[]) => Math.max(1, Math.round(body.join(' ').replace(/\*\*/g, '').split(/\s+/).length / 200)) + ' MIN READ';
 
 export function Articles({ vw }: { vw: number }) {
   const [openArt, setOpenArt] = useState<number | null>(null);
@@ -61,10 +84,11 @@ export function Articles({ vw }: { vw: number }) {
                   <span>LINKEDIN · {String(i + 1).padStart(2, '0')}</span>
                   <span>{readTime(a.body)}</span>
                 </div>
+                {a.series && <span className="article-series">{a.series}</span>}
                 <h3 className="article-title">{a.title}</h3>
                 {open ? (
                   <div className="article-body">
-                    {a.body.map((para, j) => <p key={j}>{para}</p>)}
+                    <Body body={a.body} />
                   </div>
                 ) : (
                   <p className="article-preview">{a.preview}</p>
