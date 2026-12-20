@@ -293,7 +293,7 @@
 .mota-pair figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .mota-pair figcaption { font-size: 15px; line-height: 1.55; color: var(--body); }
 .mota-pair-label { align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: oklch(0.93 0.01 60); color: oklch(0.35 0.02 60); }
-.mota-pair-label--after { background: oklch(0.94 0.04 30); color: oklch(0.45 0.14 30); }
+.mota-pair-label--after { background: #e3ebdf; color: #3e4f3e; }
 .mota-states { display: flex; flex-direction: column; gap: 36px; margin-top: 16px; }
 .mota-states figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .mota-states figcaption { font-size: 15.5px; line-height: 1.55; color: var(--body); }
