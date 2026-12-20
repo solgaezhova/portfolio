@@ -26,6 +26,9 @@ function Body({ body }: { body: string[] }) {
   return <>{out}</>;
 }
 
+/** Articles shown before "View all": the Practical Healthcare UX Insights series. */
+const SHOWN = 3;
+
 const readTime = (body: string[]) => Math.max(1, Math.round(body.join(' ').replace(/\*\*/g, '').split(/\s+/).length / 200)) + ' MIN READ';
 
 export function Articles({ vw }: { vw: number }) {
@@ -57,7 +60,7 @@ export function Articles({ vw }: { vw: number }) {
   };
 
   const toggleAll = () => {
-    if (showAll && openArt !== null && openArt > 0) setOpenArt(null);
+    if (showAll && openArt !== null && openArt >= SHOWN) setOpenArt(null);
     setShowAll(!showAll);
   };
 
@@ -65,7 +68,7 @@ export function Articles({ vw }: { vw: number }) {
     <section id="articles" className="articles">
       <div className="container articles-inner">
         <div className="articles-intro" style={{ position: vw >= 860 ? 'sticky' : 'static' }}>
-          <span className="eyebrow">06 — ARTICLES</span>
+          <span className="eyebrow">05 — ARTICLES</span>
           <h2 className="articles-title" tabIndex={-1}>Thoughts on engineering &amp; design</h2>
           <p className="articles-lede">
             Posts originally published on LinkedIn - practical healthcare UX insights, perspectives on frontend engineering
@@ -76,7 +79,7 @@ export function Articles({ vw }: { vw: number }) {
           </button>
         </div>
         <div className="articles-list">
-          {ARTICLES.slice(0, showAll ? ARTICLES.length : 1).map((a, i) => {
+          {ARTICLES.slice(0, showAll ? ARTICLES.length : SHOWN).map((a, i) => {
             const open = openArt === i;
             return (
               <article key={a.title} id={'article-' + i} className="article">

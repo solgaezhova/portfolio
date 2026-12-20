@@ -17,11 +17,9 @@ export default function App() {
   const wide = vw >= WIDE_MIN;
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle: toggleTheme } = useTheme();
-  // Articles stay hidden until someone picks Articles in the top navigation.
-  const [showArticles, setShowArticles] = useState(() => window.location.hash === '#articles');
+  // Picking Articles in the top navigation scrolls to the section and focuses its heading.
   const [articlesRequest, setArticlesRequest] = useState(() => (window.location.hash === '#articles' ? 1 : 0));
   const openArticles = () => {
-    setShowArticles(true);
     setArticlesRequest(n => n + 1);
     history.replaceState(null, '', '#articles');
   };
@@ -65,7 +63,7 @@ export default function App() {
       <Philosophy />
       <Skills wide={wide} />
       <Testimonials />
-      {showArticles && <Articles vw={vw} />}
+      <Articles vw={vw} />
       <Contact />
       </main>
     </div>
