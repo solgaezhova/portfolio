@@ -56,8 +56,8 @@
 .about-process-step { transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * .3s + .1s); }
 .about-process:not(.is-in) .about-process-step { opacity: 0; transform: translateY(10px); }
 .about-process-dot { transition: background-color .4s, color .4s, box-shadow .4s; transition-delay: calc(var(--i) * .3s + .3s); }
-.about-process.is-in .about-process-dot { background: var(--teal); color: #fff; box-shadow: 0 0 0 6px color-mix(in oklch, var(--teal) 15%, transparent); }
-.about-process.is-in .about-process-step:last-child .about-process-dot { background: var(--brand-gradient); }
+.about-process.is-in .about-process-dot { background: oklch(0.9 0.06 190); color: var(--teal); box-shadow: 0 0 0 6px color-mix(in oklch, var(--teal) 15%, transparent); }
+.about-process.is-in .about-process-step:last-child .about-process-dot { background: var(--brand-gradient); color: #fff; }
 .about-process-pulse { position: absolute; z-index: 0; top: calc(var(--dot) / 2 - 5px); left: 0; width: 10px; height: 10px; border-radius: 50%; background: oklch(0.6 0.17 230); box-shadow: 0 0 12px 4px oklch(0.6 0.17 230 / .45); opacity: 0; pointer-events: none; }
 .about-process.is-in .about-process-pulse { animation: about-pulse 4.5s 2s ease-in-out infinite; }
 @keyframes about-pulse { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
