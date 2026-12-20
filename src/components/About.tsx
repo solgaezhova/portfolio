@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import olya from '../assets/olya.jpeg';
 import { ENJOY, STEPS, STEP_NOTES } from '../data/content';
 import './About.css';
@@ -19,6 +19,16 @@ const HIGHLIGHTS = [
 ];
 
 export function About(_props: { wide?: boolean }) {
+  // Plays the How I work animation once it scrolls into view.
+  const processRef = useRef<HTMLDivElement>(null);
+  const [processIn, setProcessIn] = useState(false);
+  useEffect(() => {
+    const el = processRef.current;
+    if (!el || !('IntersectionObserver' in window)) { setProcessIn(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setProcessIn(true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section id="about" className="about">
@@ -59,11 +69,12 @@ export function About(_props: { wide?: boolean }) {
         </div>
 
         {/* How I work: a static end-to-end process, not controls. */}
-        <div className="about-process">
+        <div ref={processRef} className={`about-process ${processIn ? 'is-in' : ''}`}>
           <span className="about-process-label">How I work · end to end</span>
           <ol className="about-process-list">
+            <span className="about-process-pulse" aria-hidden="true" />
             {STEPS.map((label, i) => (
-              <li key={label} className="about-process-step">
+              <li key={label} className="about-process-step" style={{ '--i': i } as CSSProperties}>
                 <span className="about-process-dot" aria-hidden="true">0{i + 1}</span>
                 <span className="about-process-name">{label}</span>
                 <span className="about-process-note">{STEP_NOTES[i]}</span>
