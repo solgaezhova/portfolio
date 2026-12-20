@@ -68,8 +68,8 @@ export function Articles({ vw }: { vw: number }) {
           <span className="eyebrow">06 — ARTICLES</span>
           <h2 className="articles-title" tabIndex={-1}>Thoughts on engineering &amp; design</h2>
           <p className="articles-lede">
-            Posts originally published on LinkedIn - perspectives on frontend engineering, product thinking, and working at
-            the intersection of design and code.
+            Posts originally published on LinkedIn - practical healthcare UX insights, perspectives on frontend engineering
+            and product thinking, and working at the intersection of design and code.
           </p>
           <button onClick={toggleAll} aria-expanded={showAll} className="btn btn-outline articles-all">
             {showAll ? 'Show fewer articles ↑' : `View all articles (${ARTICLES.length}) →`}
