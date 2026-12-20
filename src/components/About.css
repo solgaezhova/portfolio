@@ -1,4 +1,4 @@
-.about { background: oklch(0.965 0.012 205); padding: clamp(48px, 6vw, 80px) 0; }
+.about { background: oklch(0.965 0.012 205); padding: clamp(40px, 5vw, 64px) 0; }
 .about-inner { display: flex; flex-direction: column; gap: 64px; }
 .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; }
 
@@ -18,12 +18,6 @@
 .about-enjoy-item { position: relative; padding-left: 22px; font-size: 18px; line-height: 1.45; color: var(--body); }
 .about-enjoy-item::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
 
-.about-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
-.about-step { text-align: left; padding: 20px 18px; border-radius: 16px; border: 1px solid oklch(0.9 0.015 215); background: var(--white); color: var(--muted); display: flex; flex-direction: column; gap: 18px; transition: all .25s; }
-.about-step.is-done { background: oklch(0.93 0.035 195); color: var(--teal); }
-.about-step.is-active { background: var(--ink); color: var(--on-dark); border-color: var(--ink); }
-.about-step-n { font-family: var(--mono); font-size: 12px; }
-.about-step-label { font-family: var(--display); font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; }
 
 .about-highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .about-card { padding: 28px; border-radius: 20px; background: var(--white); display: flex; flex-direction: column; gap: 14px; transition: transform .25s, box-shadow .25s; }
@@ -32,7 +26,7 @@
 .about-card p { margin: 0; font-size: 16px; line-height: 1.6; }
 .about-card b { font-weight: 600; }
 
-.philosophy { max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter); }
+.philosophy { max-width: 1240px; margin: 0 auto; padding: clamp(16px, 2vw, 24px) var(--gutter); }
 .philosophy-quote { margin: 20px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -.025em; max-width: 26ch; text-wrap: balance; }
 .philosophy-quote span { background-image: linear-gradient(100deg, oklch(0.55 0.11 190), oklch(0.5 0.19 258)); }
 
@@ -43,3 +37,47 @@
   .about-card-label { align-self: end; }
   .about-card p { font-size: 14.5px; line-height: 1.5; }
 }
+/* How I work: a static timeline, nothing to click */
+.about-process { display: flex; flex-direction: column; gap: 20px; }
+.about-process-label { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.about-process-list { --dot: 40px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.about-process-list::before { content: ''; position: absolute; left: calc(var(--dot) / 2); right: 6px; top: calc(var(--dot) / 2 - 1px); height: 2px; background: linear-gradient(90deg, oklch(0.68 0.12 185), oklch(0.52 0.19 258)); }
+.about-process-list::after { content: ''; position: absolute; right: 2px; top: calc(var(--dot) / 2); width: 10px; height: 10px; border-top: 2px solid oklch(0.52 0.19 258); border-right: 2px solid oklch(0.52 0.19 258); transform: translateY(-50%) rotate(45deg); }
+.about-process-step { position: relative; display: flex; flex-direction: column; gap: 6px; cursor: default; }
+.about-process-dot { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); margin-bottom: 8px; border-radius: 50%; background: oklch(0.965 0.012 205); border: 2px solid var(--teal); font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--teal); }
+.about-process-step:last-child .about-process-dot { background: var(--brand-gradient); border-color: transparent; color: #fff; }
+.about-process-name { font-family: var(--display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.about-process-note { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 22ch; }
+/* Motion: the line draws, steps light up in order, then a soft pulse travels the line */
+.about-process-list::before { transform-origin: left center; transition: transform 1.6s cubic-bezier(.4,0,.2,1); }
+.about-process:not(.is-in) .about-process-list::before { transform: scaleX(0); }
+.about-process-list::after { transition: opacity .3s 1.5s; }
+.about-process:not(.is-in) .about-process-list::after { opacity: 0; }
+.about-process-step { transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * .3s + .1s); }
+.about-process:not(.is-in) .about-process-step { opacity: 0; transform: translateY(10px); }
+.about-process-dot { transition: background-color .4s, color .4s, box-shadow .4s; transition-delay: calc(var(--i) * .3s + .3s); }
+.about-process.is-in .about-process-dot { background: oklch(0.9 0.06 190); color: var(--teal); box-shadow: 0 0 0 6px color-mix(in oklch, var(--teal) 15%, transparent); }
+.about-process.is-in .about-process-step:last-child .about-process-dot { background: var(--brand-gradient); color: #fff; }
+.about-process-pulse { position: absolute; z-index: 0; top: calc(var(--dot) / 2 - 5px); left: 0; width: 10px; height: 10px; border-radius: 50%; background: oklch(0.6 0.17 230); box-shadow: 0 0 12px 4px oklch(0.6 0.17 230 / .45); opacity: 0; pointer-events: none; }
+.about-process.is-in .about-process-pulse { animation: about-pulse 4.5s 2s ease-in-out infinite; }
+@keyframes about-pulse { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-process-list::before, .about-process-list::after, .about-process-step, .about-process-dot { transition: none; }
+  .about-process:not(.is-in) .about-process-list::before { transform: none; }
+  .about-process:not(.is-in) .about-process-step { opacity: 1; transform: none; }
+  .about-process-pulse { display: none; }
+}
+@media (max-width: 760px) {
+  .about-process-list { --dot: 32px; grid-template-columns: 1fr; gap: 14px; }
+  .about-process-list::before { left: calc(var(--dot) / 2 - 1px); right: auto; top: 4px; bottom: 4px; width: 2px; height: auto; background: linear-gradient(180deg, oklch(0.68 0.12 185), oklch(0.52 0.19 258)); }
+  .about-process-list::after { content: none; }
+  .about-process-list::before { transform-origin: top center; }
+  .about-process:not(.is-in) .about-process-list::before { transform: scaleY(0); }
+  .about-process-pulse { top: 0; left: calc(var(--dot) / 2 - 5px); }
+  .about-process.is-in .about-process-pulse { animation-name: about-pulse-v; }
+  .about-process-step { display: grid; grid-template-columns: var(--dot) 1fr; column-gap: 14px; row-gap: 2px; }
+  .about-process-dot { grid-row: span 2; margin: 0; font-size: 11px; }
+  .about-process-name { font-size: 18px; }
+  .about-process-note { max-width: none; }
+}
+@keyframes about-pulse-v { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }

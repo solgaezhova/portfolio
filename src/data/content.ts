@@ -527,6 +527,7 @@ export const PROJECTS: Project[] = [
     "role": "UI/UX Designer & Frontend Engineer",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
+    "cover": project4Screenshot1MarketToday,
     "liveLabel": "Try the demo",
     "demo": {
       "note": "All clinics and figures are fictional sample data.",
@@ -584,6 +585,11 @@ export const PROJECTS: Project[] = [
       }
     ],
     "media": [
+      {
+        "caption": "The flow in the demo: the Monthly trend, switch to Today, sort clinics, scan exceptions, then change market",
+        "video": "/videos/project6-market-flow.mp4",
+        "poster": project4Screenshot2MarketMonthly
+      },
       {
         "caption": "Today view - market health score, live KPIs, clinic performance table, exception panel, and visit distribution",
         "src": project4Screenshot1MarketToday
@@ -742,7 +748,8 @@ export const HERO_SHOTS = [
   { src: project1HeroNearby, n: '01', project: 'Urgent Care Services Dashboard', label: 'Urgent Care Services Dashboard: service hours and a list of nearby clinics' },
   { src: project2NewSearch, n: '02', project: 'Practice Information Card', label: 'Practice Information Card: search results grouped into clinics and providers' },
   { src: kaleidoHome, n: '03', project: 'Kaleido', label: 'Kaleido: home page asking parents their child’s age to start' },
-  { src: project3Screenshot1DashboardLight, n: '04', project: 'Healthcare Clinic Dashboard', label: 'Healthcare Clinic Dashboard: patient metrics and trend chart' },
+  { src: motaCover, n: '04', project: 'MOTA Care Roadmap & Story Guide', label: 'MOTA care roadmap concept: your care at a glance, with counts per stage and what is coming up' },
+  { src: project3Screenshot1DashboardLight, n: '05', project: 'Healthcare Clinic Dashboard', label: 'Healthcare Clinic Dashboard: patient metrics and trend chart' },
 ];
 
 export const ENJOY = [
@@ -754,6 +761,15 @@ export const ENJOY = [
 ];
 
 export const STEPS = ['Research', 'Design', 'Code', 'Test', 'Ship'];
+
+/** One-line description of each step in "How I work". */
+export const STEP_NOTES = [
+  'Talk to users and map the real workflow',
+  'Flows, prototypes and design-system screens',
+  'Production React and TypeScript',
+  'Usability tests, accessibility and QA',
+  'Launch, measure and iterate',
+];
 
 export const SKILLS = [
   { n: '01', title: 'Frontend Engineering', text: 'Building modern, responsive, accessible web applications using React, TypeScript, JavaScript, HTML, CSS, and REST APIs.' },

@@ -1,4 +1,4 @@
-.articles { background: oklch(0.965 0.012 205); padding: clamp(48px, 6vw, 80px) 0; }
+.articles { background: oklch(0.965 0.012 205); padding: clamp(40px, 5vw, 64px) 0; }
 .articles-inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: start; }
 .articles-intro { display: flex; flex-direction: column; gap: 18px; top: 96px; }
 .articles-title { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -.035em; }

@@ -141,7 +141,7 @@ export function MotaCaseStudy() {
         p={project}
         theme={theme}
         eyebrow="MOTA · UX AUDIT · DESIGN CONCEPT · CASE STUDY"
-        lede="MOTA is a digital companion for women navigating hereditary cancer risk, such as a BRCA gene change. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept. The redesigned screens are my design concept, with sample data."
+        lede={<>MOTA is a digital companion for women navigating hereditary cancer risk, such as a BRCA gene change. I tested it hands-on, as a user and from a product perspective, then turned what I found into ranked recommendations and a design concept. <span className="phero-lede-strong">The redesigned screens are my design concept, with sample data.</span></>}
         facts={FACTS}
         watchHref="#roadmap"
       />
