@@ -3,6 +3,9 @@ import mobilePic from '../assets/mobile/pic.webp';
 import mobileKaleido from '../assets/mobile/kaleido.webp';
 import mobileClinic from '../assets/mobile/clinic.webp';
 import mobileMarket from '../assets/mobile/market.webp';
+import mobileMota from '../assets/mobile/mota.webp';
+import motaCover from '../assets/case-studies/mota/cover.webp';
+import motaRecommended from '../assets/case-studies/mota/roadmap-after.webp';
 import uiSchedAfter from '../assets/case-studies/ui-refinements/sched-after.webp';
 import uiSchedCover from '../assets/case-studies/ui-refinements/sched-cover.webp';
 // Site copy: projects, articles, testimonials, stats, skills and contacts.
@@ -89,6 +92,8 @@ export const PROJECTS: Project[] = [
     "mobile": mobileUrgent,
     "tab": "Helps call-center teams find clinic services faster",
     "kicker": "HCA HEALTHCARE · PRODUCT DESIGN · DESIGN ENGINEERING · FRONTEND",
+    "client": "HCA Healthcare",
+    "type": "Product design · Design engineering",
     "desc": "A production healthcare application that helps call-center teams find clinic services and availability faster.",
     "role": "Product Designer & Frontend Engineer",
     "live": "https://solgaezhova.github.io/servicesdashboard/",
@@ -188,6 +193,8 @@ export const PROJECTS: Project[] = [
     "mobile": mobilePic,
     "tab": "UX audit and redesign of a provider lookup tool",
     "kicker": "HCA HEALTHCARE · RE-DESIGN",
+    "client": "HCA Healthcare",
+    "type": "UX audit · Redesign",
     "desc": "A UX redesign that makes provider and practice information faster to find, easier to scan, and more accessible.",
     "role": "UX Researcher & UI/UX Designer",
     "live": "https://provider-lookup-tool.vercel.app/",
@@ -284,6 +291,8 @@ export const PROJECTS: Project[] = [
     "mobile": mobileKaleido,
     "tab": "Helps parents find the next step for a child’s focus or reading",
     "kicker": "PERSONAL PROJECT · UX RESEARCH · DESIGN & BUILD",
+    "client": "Personal project",
+    "type": "UX research · Design & build",
     "desc": "A free web app that helps parents worried about their child’s focus or reading find the next step: the school, the pediatrician or a specialist.",
     "role": "UX Researcher, Product Designer & Engineer",
     "live": "https://kaleido-next-step.vercel.app/",
@@ -375,11 +384,51 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    "title": "MOTA Care Roadmap & Story Guide",
+    "caseStudy": "/case-studies/mota",
+    "caseStudyTeaser": "Making a care plan easier to act on",
+    "cover": motaCover,
+    "mobile": mobileMota,
+    "tab": "UX audit and design concept for a hereditary cancer care companion",
+    "kicker": "MOTA · UX AUDIT · DESIGN CONCEPT",
+    "client": "MOTA",
+    "type": "UX audit · Design concept",
+    "desc": "A UX audit, product recommendations and a design concept for MOTA, a digital companion for women navigating hereditary cancer risk.",
+    "role": "UX Consultant",
+    "challenge": "MOTA’s care roadmap held useful guidance that could be easier to act on, and its new AI Story Guide could help people turn short answers into a fuller story.",
+    "stack": [
+      "Hands-on usability testing",
+      "UX audit",
+      "Severity ranking",
+      "Product strategy",
+      "Accessibility review"
+    ],
+    "impactLabel": "AT A GLANCE",
+    "impact": [
+      { "title": "10 findings", "sub": "On the care roadmap, ranked by impact" },
+      { "title": "6 groups", "sub": "Of AI Story Guide recommendations" },
+      { "title": "4 care stages", "sub": "Recommended, planned, scheduled, completed" },
+      { "title": "Adopted", "sub": "Most Story Guide recommendations" }
+    ],
+    "built": [
+      "On my own initiative, reviewed the care roadmap hands-on, as a user and from a product perspective. MOTA found it very useful.",
+      "Ranked 10 roadmap findings as major, medium or additional, each with a recommendation and why it matters.",
+      "Designed a desktop concept for four care states, from recommended to completed, with a space to prepare for appointments.",
+      "MOTA then asked me to evaluate its AI Story Guide. I tested the interview, draft and Polish, and most of my recommendations were adopted."
+    ],
+    "challenges": [],
+    "media": [
+      { "caption": "Roadmap concept: the plan at a glance, with counts per care state", "src": motaRecommended }
+    ]
+  },
+  {
     "title": "Healthcare Clinic Dashboard",
     "mobile": mobileClinic,
     "cover": project3Screenshot1DashboardLight,
     "tab": "Accessible charts and tables for clinic operations",
     "kicker": "OPEN SOURCE · PERSONAL PROJECT · DESIGN & BUILD",
+    "client": "Personal project · Open source",
+    "type": "Design & build",
     "desc": "A personal healthcare dashboard exploring accessible data visualization, reusable UI patterns, and responsive clinical workflows.",
     "role": "Healthcare UI/UX Designer & Frontend Engineer",
     "live": "https://solgaezhova.github.io/shadcn-dashboard/",
@@ -473,6 +522,8 @@ export const PROJECTS: Project[] = [
     "mobile": mobileMarket,
     "tab": "Multi-clinic performance and exceptions in one view",
     "kicker": "PERSONAL PROJECT · CONCEPT · DESIGN & BUILD",
+    "client": "Personal project",
+    "type": "Concept · Design & build",
     "role": "UI/UX Designer & Frontend Engineer",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
@@ -548,6 +599,8 @@ export const PROJECTS: Project[] = [
     "hidden": true,
     "tab": "Before-and-after redesigns of three production apps",
     "kicker": "MAJOR US HEALTHCARE SYSTEM · UI DESIGN · BEFORE & AFTER",
+    "client": "Major US healthcare system",
+    "type": "UI design · Before & after",
     "desc": "Refinements to three production apps used every day across clinics: a scheduling system, a mobile operations app and a clinic dashboard. Same data and workflows, clearer screens.",
     "role": "UI/UX Designer & Frontend Engineer",
     "page": "/projects/ui-refinements",

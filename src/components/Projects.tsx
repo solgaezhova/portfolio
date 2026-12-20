@@ -14,7 +14,7 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
             <h2 className="section-title">Selected work</h2>
           </div>
           <p className="projects-intro">
-            Five projects in healthcare and beyond. Three include a full case study with research, design decisions and results.
+            Six projects in healthcare and beyond. Four include a full case study with research, design decisions and results.
           </p>
         </div>
 
@@ -40,7 +40,8 @@ export function Projects({ theme }: { narrow?: boolean; theme: Theme }) {
                   <h3 className="project-card-title">{p.title}</h3>
                   {p.tab && <p className="project-card-desc">{p.tab}</p>}
                   <dl className="project-card-facts">
-                    <div><dt>Type</dt><dd className="project-card-kicker">{p.kicker}</dd></div>
+                    {p.client && <div><dt>Client</dt><dd>{p.client}</dd></div>}
+                    <div><dt>Type</dt><dd>{p.type ?? p.kicker}</dd></div>
                     {p.role && <div><dt>Role</dt><dd>{p.role}</dd></div>}
                   </dl>
                   {(p.live || flowOf(p)) && (
