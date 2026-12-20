@@ -56,9 +56,23 @@ const STORY = [
   ['Readability and contrast', 'Very light filter labels and supporting text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
 ];
 
-const Zoom = ({ src, alt, label }: { src: string; alt: string; label: string }) => (
+/** Numbered markers on the roadmap screens; numbers match the findings. [n, left %, top %] */
+type Pin = [number, number, number];
+const BEFORE_PINS: Pin[] = [[1, 22.8, 38], [2, 39, 32.6], [3, 75.5, 71.8], [4, 75.5, 53.8]];
+const AFTER_PINS: Pin[] = [[1, 25.2, 20.7], [2, 55.5, 83.5], [3, 75.5, 14.1], [4, 74.5, 26.8]];
+
+const Pins = ({ pins, kind }: { pins: Pin[]; kind: 'before' | 'after' }) => (
+  <>
+    {pins.map(([n, x, y]) => (
+      <span key={n} className={`mota-pin mota-pin--${kind}`} style={{ left: `${x}%`, top: `${y}%` }} aria-hidden="true">{n}</span>
+    ))}
+  </>
+);
+
+const Zoom = ({ src, alt, label, pins }: { src: string; alt: string; label: string; pins?: Pin[] }) => (
   <a href={src} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label={`Open ${label} at full size`}>
     <img src={src} alt={alt} loading="lazy" />
+    {pins && <Pins pins={pins} kind="before" />}
   </a>
 );
 
@@ -67,7 +81,7 @@ const FixList = ({ rows, tag }: { rows: string[][]; tag?: string }) => (
     {rows.map(([t, problem, fix], i) => (
       <li key={t} className="mota-fix">
         <div className="mota-fix-head">
-          <span className="mota-fix-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span className="mota-fix-n" aria-hidden="true">{i + 1}</span>
           <h4 className="mota-fix-title">{t}</h4>
           {tag && <span className="mota-fix-tag">{tag}</span>}
         </div>
@@ -137,12 +151,20 @@ export function MotaCaseStudy() {
         <section className="case-section" id="roadmap">
           <span className="eyebrow">02 — CARE ROADMAP</span>
           <h2 className="case-h2">Making the care plan easier to act on</h2>
+          <p>
+            The roadmap is MOTA’s personal care plan: screenings, specialist visits and decisions, based on a person’s
+            BRCA result. I went through it as a user would, logged 10 issues and ranked them by impact. Then I designed a
+            concept that answers the biggest ones. <b>The numbers on both screens match the findings below.</b>
+          </p>
           <div className="mota-pair">
             <figure>
               <span className="mota-pair-label">Before</span>
-              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before, on desktop: tabs, a guidelines note, then three High Priority cards that all look alike, each with several buttons and Mark as done" />
-              <figcaption>Useful guidance, but every card has the same weight and its own stack of actions.</figcaption>
+              <Zoom src={roadmapBefore} pins={BEFORE_PINS} label="the current roadmap" alt="MOTA’s roadmap before, on desktop: tabs, a guidelines note, then three High Priority cards that all look alike, each with several buttons and Mark as done" />
+              <figcaption>Useful guidance, but a long list where every card looks equally urgent, and each one has its own stack of buttons.</figcaption>
             </figure>
+            <span className="mota-pair-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
             <figure>
               <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
               <a href={roadmapAfter} target="_blank" rel="noopener noreferrer" className="case-zoom mota-ba-img" aria-label="Open the concept roadmap at full size">
@@ -150,12 +172,13 @@ export function MotaCaseStudy() {
                   <source media="(max-width: 640px)" srcSet={afterPhone} />
                   <img src={roadmapAfter} alt="Concept roadmap: tabs for each state, Your care at a glance with counts, unplanned high-priority actions, Coming up, and what the plan is personalized on" loading="lazy" />
                 </picture>
+                <Pins pins={AFTER_PINS} kind="after" />
               </a>
-              <figcaption>The plan at a glance: counts per state, what isn’t planned yet, what’s next, and why the plan fits this person.</figcaption>
+              <figcaption>One summary first: what’s left to plan, what’s coming up, and a clear stage for every action.</figcaption>
             </figure>
           </div>
 
-          <h3 className="case-h3">Key major findings</h3>
+          <h3 className="case-h3">What I found, and what I changed</h3>
           <FixList rows={FINDINGS} tag="Major" />
           <p className="case-hint">Plus one more major, three medium and two smaller findings, such as key details hidden in small text and no explanation of why the plan is personal.</p>
 
