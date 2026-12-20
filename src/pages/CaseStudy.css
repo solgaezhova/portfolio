@@ -350,3 +350,7 @@
 @media (max-width: 640px) { .mota-pin { width: 22px; height: 22px; font-size: 11px; } .mota-pin--after { display: none; } }
 .mota-pair-arrow { align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #4a5a4a; color: #fff; box-shadow: 0 4px 14px -4px rgb(0 0 0 / .35); }
 :root[data-theme='dark'] .mota-pair-arrow { background: #8a9b8a; color: #1d241e; }
+/* Small inline note under screenshots */
+.case-section > p.mota-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; font-size: 13.5px; line-height: 1.5; font-style: italic; color: var(--muted); }
+.mota-note b { font-style: normal; font-weight: 600; color: var(--ink); }
+.mota-note-icon { flex: none; margin-top: 3px; color: var(--muted); }

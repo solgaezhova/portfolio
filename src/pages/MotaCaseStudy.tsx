@@ -194,7 +194,7 @@ export function MotaCaseStudy() {
               </figure>
             ))}
           </div>
-          <p className="case-hint">My design concept, with sample data. Not MOTA’s live product.</p>
+          <p className="mota-note"><svg className="mota-note-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M8 7.2v3.8M8 4.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg><span><b>Note:</b> My design concept, with sample data. Not MOTA’s live product.</span></p>
         </section>
 
         <section className="case-section">
@@ -214,7 +214,7 @@ export function MotaCaseStudy() {
               <figcaption><b>Interview.</b> No way back to a question, and a progress bar that’s easy to miss.</figcaption>
             </figure>
           </div>
-          <p className="case-hint">Answers are blurred for privacy. The red labels are from my review.</p>
+          <p className="mota-note"><svg className="mota-note-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M8 7.2v3.8M8 4.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg><span><b>Note:</b> Answers are blurred for privacy. The red labels are from my review.</span></p>
           <h3 className="case-h3">What I found and recommended</h3>
           <FixList rows={STORY} />
           <h3 className="case-h3">Client feedback</h3>
