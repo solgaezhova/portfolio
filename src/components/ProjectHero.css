@@ -23,3 +23,4 @@
 :root[data-theme='dark'] .phero-stage { background: radial-gradient(120% 100% at 50% 0%, oklch(0.34 0.03 220), oklch(0.24 0.02 240)); }
 :root[data-theme='dark'] .phero-laptop { filter: drop-shadow(0 24px 30px oklch(0 0 0 / .5)); }
 :root[data-theme='dark'] .phero-laptop-lid, :root[data-theme='dark'] .phero-phone { background: oklch(0.14 0.01 245); box-shadow: inset 0 0 0 1px oklch(0.42 0.02 245); }
+.phero-lede-strong { font-weight: 600; color: var(--ink); }
