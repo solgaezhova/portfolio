@@ -527,6 +527,7 @@ export const PROJECTS: Project[] = [
     "role": "UI/UX Designer & Frontend Engineer",
     "desc": "A personal concept exploring how healthcare leaders can monitor multi-clinic performance, identify exceptions, and spot trends in one view.",
     "live": "https://solgaezhova.github.io/market-dashboard/",
+    "cover": project4Screenshot1MarketToday,
     "liveLabel": "Try the demo",
     "demo": {
       "note": "All clinics and figures are fictional sample data.",
@@ -584,6 +585,11 @@ export const PROJECTS: Project[] = [
       }
     ],
     "media": [
+      {
+        "caption": "The flow in the demo: the Monthly trend, switch to Today, sort clinics, scan exceptions, then change market",
+        "video": "/videos/project6-market-flow.mp4",
+        "poster": project4Screenshot2MarketMonthly
+      },
       {
         "caption": "Today view - market health score, live KPIs, clinic performance table, exception panel, and visit distribution",
         "src": project4Screenshot1MarketToday
