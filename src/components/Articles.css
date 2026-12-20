@@ -22,3 +22,10 @@
 .article-series { margin-bottom: -8px; font-size: 13px; font-weight: 600; color: var(--teal); }
 .article-body ol, .article-body ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.65; color: var(--body); }
 .article-body b { color: var(--ink); font-weight: 600; }
+/* Collapsed cards stay short: title, a one-line summary, Read more. */
+.article:not(.is-open) { gap: 10px; padding: clamp(18px, 2.2vw, 24px) clamp(20px, 2.6vw, 28px); }
+.article:not(.is-open) .article-title { font-size: clamp(18px, 1.8vw, 22px); }
+.article-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+@media (max-width: 640px) { .article-preview { -webkit-line-clamp: 2; line-clamp: 2; } }
+.article:not(.is-open) .article-foot { justify-content: flex-start; }
+.article:not(.is-open) .article-toggle { padding: 7px 14px; }
