@@ -60,6 +60,8 @@ export interface Project {
 }
 
 export interface Article {
+  /** Series label shown above the title, e.g. "Practical Healthcare UX Insights #1". */
+  series?: string;
   title: string;
   tags: string[];
   preview: string;

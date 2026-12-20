@@ -623,6 +623,107 @@ export const PROJECTS: Project[] = [
 
 export const ARTICLES: Article[] = [
   {
+    "series": "Practical Healthcare UX Insights #1",
+    "title": "A Patient Questionnaire Is More Than a Form. It's Their Story.",
+    "tags": [
+      "#HealthcareUX",
+      "#DigitalHealth",
+      "#PatientExperience",
+      "#UXDesign",
+      "#HealthTech"
+    ],
+    "preview": "I recently evaluated a story-sharing experience for women with hereditary cancer risk, as a product designer and as a woman who lives with that risk. Here are the 10 questions I use to evaluate any patient questionnaire.",
+    "body": [
+      "I recently evaluated a story-sharing experience for women with hereditary cancer risk. **I saw it through two lenses: as a product designer and as a woman who lives with that risk.**",
+      "MOTA does important work supporting women with hereditary cancer risk, helping them navigate their journey and connect through shared stories. Its new \"My Story\" feature guides women through questions that help them shape and share their story. **It's a questionnaire, but one where every answer is part of someone's life.** I'm grateful to MOTA and its inspiring founder Randi Eichenbaum for her openness and for trusting me with this UI/UX evaluation, which drew on my 3.5 years designing and building healthcare products at HCA Healthcare.",
+      "The review reminded me how important patient questionnaires are across digital health. They're often treated as just another form, but **a good questionnaire is a great starting point for building trust with patients.** When it's designed around the person filling it in, it pays off: **more patients finish it, answers are more accurate, staff spend less time on follow-up calls, and patients feel heard.**",
+      "Here are the **10 essential questions** I use to evaluate any patient questionnaire or digital health form:",
+      "1. **Is every question necessary?** Ask only what serves a clear purpose.",
+      "2. **Do patients know what to expect?** Share the purpose and time needed upfront.",
+      "3. **Is privacy clear?** Say who sees their answers and whether they may be published.",
+      "4. **Does the language feel human?** Use warm wording and let patients skip painful questions.",
+      "5. **Do answer options fit every patient?** Include \"Other\" or \"Prefer not to say\" so no one is forced into a box that doesn't fit.",
+      "6. **Can patients pause and come back?** Save progress automatically and let them know it's saved.",
+      "7. **Can patients review and edit their answers?** Let them check and change everything before submitting.",
+      "8. **Do patients stay in control of the final result?** If answers are summarized or rewritten, by AI or by staff, let patients review and approve the final version.",
+      "9. **Is it clear what happens next?** Explain how answers will be used and what they mean for their care.",
+      "10. **Is it accessible?** Check readability, contrast, screen-reader support, and clear error messages.",
+      "In my review for MOTA, question 2 led to one of my recommendations: show one or two example stories before the interview, so women can see how their answers come together into a complete story and feel encouraged to share more context.",
+      "**Designers:** what would you add to this list?",
+      "**Founders and product leaders:** if you're building a product in healthcare or digital health, I'm always happy to chat."
+    ]
+  },
+  {
+    "series": "Practical Healthcare UX Insights #2",
+    "title": "The Most Important Part of a Clinical Form Happens After Submit.",
+    "tags": [
+      "#HealthcareUX",
+      "#DigitalHealth",
+      "#PatientExperience",
+      "#UXDesign",
+      "#HealthTech",
+      "#PatientSafety"
+    ],
+    "preview": "Clinic quality-control logs are forms patients never see, yet their quality affects every patient. A nicer-looking digital form fixes none of the problems. The real work starts after someone taps Submit.",
+    "body": [
+      "My first post in this series was about patient questionnaires. This one is about the forms patients never see. **Yet their quality still affects every patient.**",
+      "These forms are a clinic's early warning system. Every day, staff record safety checks in quality control logs: fridge temperatures, humidity, equipment tests. When a check is missed or done wrong, a fridge holding lab samples or vaccines can drift out of range, or an X-ray machine can be used out of calibration before anyone notices. **That can mean wrong test results, vaccines that have to be thrown away, or even a patient put at risk.**",
+      "**What goes wrong with paper logs**",
+      "• Busy staff forget or skip checks.",
+      "• When a value is out of range, the fix is buried in long, overwhelming paper instructions.",
+      "• Managers can't see which checks are done or where the problems are.",
+      "• At audit time, pulling records together from paper takes hours.",
+      "**A nicer-looking digital form fixes none of that. The real work starts after someone taps Submit.**",
+      "At HCA Healthcare, I worked on moving paper logs online for **330+ urgent care clinics**. I started by visiting a clinic, going through the paper forms, and talking with lab staff and quality managers.",
+      "**The key decision was to design one system, not a separate digital form for every log.**",
+      "Here are the **5 questions** I asked, and how our system answered them:",
+      "1. **Does it record who and when?** Every entry is stamped automatically, with no extra typing.",
+      "2. **What happens when a value is out of range?** It's flagged right away, and staff get clear steps on screen instead of a paper binder.",
+      "3. **How do managers find out?** Reports build themselves from what staff entered.",
+      "4. **Is it audit-ready?** Every check, issue and fix is recorded and easy to show.",
+      "5. **Can new logs be added easily?** For simple forms, yes: leaders can add and edit them in an editor, no developer needed.",
+      "The result: **much less time spent on paperwork, more accurate data, easier audits, and clear fix-it steps staff could actually follow.**",
+      "**My main rule: always design the system, not the screens.** Being both the designer and the front-end engineer helped a lot here. I could follow the whole process, from the first tap to the manager's report, and see where it might break.",
+      "**Designers:** when you digitize a form, do you also design what happens after Submit?",
+      "**Founders and healthcare leaders:** what paper or manual process is still hiding in your product or your clinics? If you're turning clinical forms into digital tools, I'm always happy to chat."
+    ]
+  },
+  {
+    "series": "Practical Healthcare UX Insights #3",
+    "title": "In Healthcare Apps, Search Has to Work at the Speed of a Phone Call.",
+    "tags": [
+      "#HealthcareUX",
+      "#DigitalHealth",
+      "#UXDesign",
+      "#HealthTech",
+      "#Accessibility",
+      "#PatientExperience"
+    ],
+    "preview": "A patient calls urgent care: \"Can I get an X-ray today, somewhere close to home?\" How fast the agent finds the answer depends on how well search is designed. Here are 10 search patterns I used.",
+    "body": [
+      "A patient calls urgent care: \"Can I get an X-ray today, somewhere close to home?\" The agent has the patient on the line. **How fast they find the answer depends on how well search is designed.** If it takes too long, the patient may hang up and go somewhere else.",
+      "**Search matters to everyone in healthcare:** agents finding clinics, patients finding doctors, staff finding records. I treat search as **a feature**, not just a box. Sometimes it's one field, sometimes a few, like a clinic and a service.",
+      "At HCA Healthcare, I worked on search in two internal tools used across 330+ urgent care clinics:",
+      "• **A services lookup tool.** Agents had to call clinics one by one to check who offered a service today.",
+      "• **A clinic and provider directory.** Search only worked with the exact name, and details were buried in long tables.",
+      "Here's how I solved it:",
+      "1. **The right control.** Short list: a dropdown. Long list: search with suggestions.",
+      "2. **Results after 3 characters.** A placeholder shows what to search for, and help text says: \"Type at least 3 characters of the clinic name.\" No need for the full, exact name.",
+      "3. **Matching characters highlighted,** so agents see why each result came up.",
+      "4. **Keyboard navigation.** Arrow keys and Enter, no mouse in the middle of a call.",
+      "5. **Grouped results.** One search box found both clinics and providers. Splitting results into Clinics and Providers made the biggest difference.",
+      "6. **Key details in the results.** Clinics show their ID and specialty; providers show their specialty and clinic. Often no need to open the record.",
+      "7. **Filter chips.** \"Clinic Only\" or \"Provider Only\" in one click.",
+      "8. **Recently viewed.** Frequent clinics and providers, one click away.",
+      "9. **No empty searches.** When search needs two fields, like a clinic and a service, the Search button stays disabled until both are filled.",
+      "10. **One-click reset.** An \"X\" button clears the search, so agents can start over right away.",
+      "**The result:** much faster search for the people answering patient calls.",
+      "**My main rule:** design search for the moment people actually use it. For call-center agents, that moment is a live phone call.",
+      "**Designers:** what's one search pattern you always use?",
+      "**Founders and healthcare leaders:** if search in your app is slowing your team down, I'm always happy to chat."
+    ]
+  },
+  {
     "title": "Being product-oriented is becoming more important for frontend engineers than being great at React, Angular, or Vue.",
     "tags": [
       "#FrontendEngineering",

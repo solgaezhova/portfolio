@@ -19,3 +19,6 @@
 .article-toggle { padding: 9px 16px; border-radius: 999px; border: 1px solid oklch(0.88 0.02 220); background: var(--white); color: var(--ink); font-size: 13px; font-weight: 500; }
 .article-toggle:hover { border-color: oklch(0.6 0.11 190); color: var(--teal); }
 .articles-title:focus { outline: none; }
+.article-series { margin-bottom: -8px; font-size: 13px; font-weight: 600; color: var(--teal); }
+.article-body ol, .article-body ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.65; color: var(--body); }
+.article-body b { color: var(--ink); font-weight: 600; }

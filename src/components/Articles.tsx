@@ -3,7 +3,33 @@ import { ARTICLES } from '../data/content';
 import { navHeight } from '../utils/scroll';
 import './Articles.css';
 
-const readTime = (body: string[]) => Math.max(1, Math.round(body.join(' ').split(/\s+/).length / 200)) + ' MIN READ';
+/** Turns **bold** marks into <b>. */
+const rich = (text: string) =>
+  text.split(/(\*\*[^*]+\*\*)/).map((part, k) =>
+    part.startsWith('**') && part.endsWith('**') ? <b key={k}>{part.slice(2, -2)}</b> : part);
+
+const NUMBERED = /^\d+\.\s+/;
+const BULLET = /^•\s+/;
+
+/** Paragraphs, with runs of "1. …" or "• …" lines grouped into real lists. */
+function Body({ body }: { body: string[] }) {
+  const out: JSX.Element[] = [];
+  for (let j = 0; j < body.length; ) {
+    const re = NUMBERED.test(body[j]) ? NUMBERED : BULLET.test(body[j]) ? BULLET : null;
+    if (!re) { out.push(<p key={j}>{rich(body[j])}</p>); j++; continue; }
+    const start = j;
+    const items: string[] = [];
+    while (j < body.length && re.test(body[j])) items.push(body[j++].replace(re, ''));
+    const lis = items.map((t, k) => <li key={k}>{rich(t)}</li>);
+    out.push(re === NUMBERED ? <ol key={start}>{lis}</ol> : <ul key={start}>{lis}</ul>);
+  }
+  return <>{out}</>;
+}
+
+/** Articles shown before "View all": the Practical Healthcare UX Insights series. */
+const SHOWN = 3;
+
+const readTime = (body: string[]) => Math.max(1, Math.round(body.join(' ').replace(/\*\*/g, '').split(/\s+/).length / 200)) + ' MIN READ';
 
 export function Articles({ vw }: { vw: number }) {
   const [openArt, setOpenArt] = useState<number | null>(null);
@@ -34,7 +60,7 @@ export function Articles({ vw }: { vw: number }) {
   };
 
   const toggleAll = () => {
-    if (showAll && openArt !== null && openArt > 0) setOpenArt(null);
+    if (showAll && openArt !== null && openArt >= SHOWN) setOpenArt(null);
     setShowAll(!showAll);
   };
 
@@ -42,18 +68,18 @@ export function Articles({ vw }: { vw: number }) {
     <section id="articles" className="articles">
       <div className="container articles-inner">
         <div className="articles-intro" style={{ position: vw >= 860 ? 'sticky' : 'static' }}>
-          <span className="eyebrow">06 — ARTICLES</span>
+          <span className="eyebrow">05 — ARTICLES</span>
           <h2 className="articles-title" tabIndex={-1}>Thoughts on engineering &amp; design</h2>
           <p className="articles-lede">
-            Posts originally published on LinkedIn - perspectives on frontend engineering, product thinking, and working at
-            the intersection of design and code.
+            Posts originally published on LinkedIn - practical healthcare UX insights, perspectives on frontend engineering
+            and product thinking, and working at the intersection of design and code.
           </p>
           <button onClick={toggleAll} aria-expanded={showAll} className="btn btn-outline articles-all">
             {showAll ? 'Show fewer articles ↑' : `View all articles (${ARTICLES.length}) →`}
           </button>
         </div>
         <div className="articles-list">
-          {ARTICLES.slice(0, showAll ? ARTICLES.length : 1).map((a, i) => {
+          {ARTICLES.slice(0, showAll ? ARTICLES.length : SHOWN).map((a, i) => {
             const open = openArt === i;
             return (
               <article key={a.title} id={'article-' + i} className="article">
@@ -61,10 +87,11 @@ export function Articles({ vw }: { vw: number }) {
                   <span>LINKEDIN · {String(i + 1).padStart(2, '0')}</span>
                   <span>{readTime(a.body)}</span>
                 </div>
+                {a.series && <span className="article-series">{a.series}</span>}
                 <h3 className="article-title">{a.title}</h3>
                 {open ? (
                   <div className="article-body">
-                    {a.body.map((para, j) => <p key={j}>{para}</p>)}
+                    <Body body={a.body} />
                   </div>
                 ) : (
                   <p className="article-preview">{a.preview}</p>
