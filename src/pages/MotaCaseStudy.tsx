@@ -6,8 +6,6 @@ import statesImg from '../assets/case-studies/mota/states.webp';
 import statePlanned from '../assets/case-studies/mota/state-planned.webp';
 import stateScheduled from '../assets/case-studies/mota/state-scheduled.webp';
 import stateCompleted from '../assets/case-studies/mota/state-completed.webp';
-import storyStories from '../assets/case-studies/mota/story-stories-page.webp';
-import storyInterview from '../assets/case-studies/mota/story-interview.webp';
 import { MoreWork } from '../components/MoreWork';
 import { ProjectHero } from '../components/ProjectHero';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -18,7 +16,14 @@ import './CaseStudy.css';
 const project = PROJECTS.find(p => p.caseStudy === '/case-studies/mota')!;
 
 /** Randi's words, from the testimonials, without the bold markers. */
-const RANDI = '“Olya did a tremendous job helping refine a key community-building feature for us on MOTA. She took a thoughtful, thorough approach that was both user-centric and helped push our business objectives forward. Her work was not only tremendously helpful in getting us to focus our efforts but also yielded the right outcomes in our funnel.”';
+const RANDI = (
+  <>
+    Olya did a tremendous job <mark>helping refine a key community-building feature</mark> for us on MOTA. She took a
+    thoughtful, thorough approach that was both <mark>user-centric and helped push our business objectives forward</mark>.
+    Her work was not only tremendously helpful in getting us to focus our efforts but also <mark>yielded the right
+    outcomes in our funnel</mark>.
+  </>
+);
 
 const FACTS = [
   { label: 'MY ROLE', value: 'UX Consultant. Hands-on testing, UX audit, product recommendations and a design concept' },
@@ -49,11 +54,21 @@ const STATES = [
   { img: stateCompleted, title: 'Completed: a record, not a strike-through', alt: 'Completed actions saved with date, provider and result; recurring ones show the next due date' },
 ];
 
+/** Story Guide flow, step by step, as tested on desktop. */
+const FLOW = [
+  ['Stories page', 'Browse members’ stories, then select “Tell My Story”.'],
+  ['Choose how to start', 'Two ways to begin. I chose “Be interviewed” by the AI guide.'],
+  ['Interview', '10 topics, about 10 minutes, no writing required.'],
+  ['AI draft', 'The AI turns the answers into a story to review and edit.'],
+  ['Polish and submit', '“Polish” improves the wording. The story stays private until published.'],
+];
+
+/** Story Guide findings: title, issue, recommendation, where in the flow. */
 const STORY = [
-  ['Draft reads as separate answers', 'Short answers land under preset headings, and “Polish” fixes wording but not flow.', 'Show an example first, and have the AI connect answers into a first-person story.'],
-  ['Going back to earlier answers', 'After “Next topic”, earlier answers can’t be revisited.', 'Let people return to any question and change answers.'],
-  ['Privacy messaging could be more visible', 'The AI-provider note is easy to miss, and saving drafts isn’t confirmed.', 'Put the note next to “Be interviewed”, confirm saving, add “Resume my story”.'],
-  ['Readability and contrast', 'Very light filter labels and supporting text, a subtle progress bar, and a floating button over content.', 'WCAG contrast, visible progress, and a button that never covers content.'],
+  ['The draft reads like separate answers', 'The AI drops each answer under a preset heading, so the draft reads like a transcript, not a story. “Polish” fixes grammar but doesn’t connect the parts.', 'Show an example story first, explain that answers become one first-person story, and have the AI write it with natural transitions.', 'Steps 4–5'],
+  ['No way back to earlier answers', 'After “Next topic”, earlier questions can’t be reopened, so one early click loses the chance to add context. The thin progress bar makes it hard to tell how far along you are.', 'Let people return to any question and edit answers, and make progress clearly visible.', 'Step 3'],
+  ['Privacy and drafts aren’t clear', 'The note about the AI provider sits below both options instead of next to “Be interviewed”, and it’s unclear whether an unfinished story is saved.', 'Put the note next to “Be interviewed”, explain how answers are stored, and add “Resume my story” when a draft exists.', 'Steps 2 and 5'],
+  ['Hard to read and to reach', 'A tall hero pushes stories down, very light filter labels don’t look clickable, and the floating “Tell My Story” button can cover content. Supporting text and placeholders have low contrast.', 'A shorter hero, clear filter controls, a button that never covers content, and WCAG AA contrast throughout.', 'Steps 1 and 3'],
 ];
 
 /** Numbered markers on the roadmap screens; numbers match the findings. [n, left %, top %] */
@@ -78,12 +93,13 @@ const Zoom = ({ src, alt, label, pins }: { src: string; alt: string; label: stri
 
 const FixList = ({ rows, tag }: { rows: string[][]; tag?: string }) => (
   <ol className="mota-fixes">
-    {rows.map(([t, problem, fix], i) => (
+    {rows.map(([t, problem, fix, where], i) => (
       <li key={t} className="mota-fix">
         <div className="mota-fix-head">
           <span className="mota-fix-n" aria-hidden="true">{i + 1}</span>
           <h4 className="mota-fix-title">{t}</h4>
           {tag && <span className="mota-fix-tag">{tag}</span>}
+          {where && <span className="mota-fix-tag mota-fix-tag--where">{where}</span>}
         </div>
         <div className="mota-fix-block mota-fix-problem">
           <span className="mota-fix-label">Issue</span>
@@ -201,21 +217,21 @@ export function MotaCaseStudy() {
           <span className="eyebrow">03 — AI STORY GUIDE</span>
           <h2 className="case-h2">Helping people tell a clear, authentic story</h2>
           <p>
-            MOTA asked me to test its new Story Guide, where AI turns interview answers into a story to share. I chose “Be
-            interviewed” on desktop, reviewed the draft and used “Polish”.
+            MOTA asked me to test its new Story Guide, where an AI interview helps members write their BRCA story to share
+            with others. I went through the whole flow on desktop, as a BRCA1 user and from a product perspective.
           </p>
-          <div className="mota-shots">
-            <figure>
-              <Zoom src={storyStories} label="the Stories page" alt="Top of the MOTA Stories page, with the tall hero and the filter controls marked" />
-              <figcaption><b>Stories page.</b> A tall hero, and filters with very light labels that don’t look interactive.</figcaption>
-            </figure>
-            <figure>
-              <Zoom src={storyInterview} label="the interview" alt="Interview screen, Topic 2 of 10, with the thin progress bar and the Next topic and Review story buttons marked. Answers are blurred." />
-              <figcaption><b>Interview.</b> No way back to a question, and a progress bar that’s easy to miss.</figcaption>
-            </figure>
-          </div>
-          <p className="mota-note"><svg className="mota-note-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M8 7.2v3.8M8 4.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg><span><b>Note:</b> Answers are blurred for privacy. The red labels are from my review.</span></p>
-          <h3 className="case-h3">What I found and recommended</h3>
+          <h3 className="case-h3">The flow I tested</h3>
+          <ol className="mota-flow">
+            {FLOW.map(([t, d], i) => (
+              <li key={t}>
+                <span className="mota-flow-n" aria-hidden="true">{i + 1}</span>
+                <b>{t}</b>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mota-note"><svg className="mota-note-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M8 7.2v3.8M8 4.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg><span><b>Note:</b> Screens aren’t shown to protect members’ privacy and the product’s confidentiality.</span></p>
+          <h3 className="case-h3">What I found, and where in the flow</h3>
           <FixList rows={STORY} />
           <h3 className="case-h3">Client feedback</h3>
           <p className="mota-adopted"><b>Most of my suggestions were adopted.</b></p>
