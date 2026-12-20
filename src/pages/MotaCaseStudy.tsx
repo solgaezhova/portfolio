@@ -65,10 +65,10 @@ const FLOW = [
 
 /** Story Guide findings: title, issue, recommendation, where in the flow. */
 const STORY = [
-  ['The draft reads like separate answers', 'The AI drops each answer under a preset heading, so the draft reads like a transcript, not a story. “Polish” fixes grammar but doesn’t connect the parts.', 'Show an example story first, explain that answers become one first-person story, and have the AI write it with natural transitions.', 'Steps 4–5'],
-  ['No way back to earlier answers', 'After “Next topic”, earlier questions can’t be reopened, so one early click loses the chance to add context. The thin progress bar makes it hard to tell how far along you are.', 'Let people return to any question and edit answers, and make progress clearly visible.', 'Step 3'],
-  ['Privacy and drafts aren’t clear', 'The note about the AI provider sits below both options instead of next to “Be interviewed”, and it’s unclear whether an unfinished story is saved.', 'Put the note next to “Be interviewed”, explain how answers are stored, and add “Resume my story” when a draft exists.', 'Steps 2 and 5'],
   ['Hard to read and to reach', 'A tall hero pushes stories down, very light filter labels don’t look clickable, and the floating “Tell My Story” button can cover content. Supporting text and placeholders have low contrast.', 'A shorter hero, clear filter controls, a button that never covers content, and WCAG AA contrast throughout.', 'Steps 1 and 3'],
+  ['Privacy and drafts aren’t clear', 'The note about the AI provider sits below both options instead of next to “Be interviewed”, and it’s unclear whether an unfinished story is saved.', 'Put the note next to “Be interviewed”, explain how answers are stored, and add “Resume my story” when a draft exists.', 'Steps 2 and 5'],
+  ['No way back to earlier answers', 'After “Next topic”, earlier questions can’t be reopened, so one early click loses the chance to add context. The thin progress bar makes it hard to tell how far along you are.', 'Let people return to any question and edit answers, and make progress clearly visible.', 'Step 3'],
+  ['The draft reads like separate answers', 'The AI drops each answer under a preset heading, so the draft reads like a transcript, not a story. “Polish” fixes grammar but doesn’t connect the parts.', 'Show an example story first, explain that answers become one first-person story, and have the AI write it with natural transitions.', 'Steps 4–5'],
 ];
 
 /** Numbered markers on the roadmap screens; numbers match the findings. [n, left %, top %] */
@@ -234,7 +234,7 @@ export function MotaCaseStudy() {
           <h3 className="case-h3">What I found, and where in the flow</h3>
           <FixList rows={STORY} />
           <h3 className="case-h3">Client feedback</h3>
-          <p className="mota-adopted"><b>Most of my suggestions were adopted.</b></p>
+          <p className="mota-adopted">Most of my suggestions were adopted.</p>
           <figure className="mota-quote">
             <blockquote>{RANDI}</blockquote>
             <figcaption><b>Randi Eichenbaum</b>, MOTA</figcaption>
