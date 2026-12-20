@@ -1,6 +1,6 @@
 .contact { background: oklch(0.2 0.03 230); color: oklch(0.96 0.005 220); position: relative; overflow: hidden; }
 .contact-glow { position: absolute; bottom: -260px; left: -120px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, oklch(0.5 0.1 200 / .35), transparent 65%); pointer-events: none; }
-.contact-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--gutter) 40px; display: flex; flex-direction: column; gap: 64px; }
+.contact-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter) 40px; display: flex; flex-direction: column; gap: 64px; }
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: end; }
 
 .contact-intro { display: flex; flex-direction: column; gap: 24px; }
