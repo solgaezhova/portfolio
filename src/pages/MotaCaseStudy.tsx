@@ -34,13 +34,12 @@ const STATS = [
   { value: 'Most', label: 'Story Guide recommendations adopted' },
 ];
 
-/** The five major roadmap findings, as problem → fix. */
+/** Four of the five major roadmap findings, as problem → fix. */
 const FINDINGS = [
   ['Hierarchy could be clearer', 'Cards carry the same weight, so users scan the whole list.', 'A summary at the top and clear timing: action now, due soon, later.'],
   ['Mixed action types', 'Screenings, decisions and support sit in one list.', 'Separate groups for screening, decisions and support.'],
   ['Planned looks like booked', '“Schedule This Action” suggests MOTA books the visit.', 'Separate Plan, Mark as scheduled and Mark as completed.'],
   ['“Mark as done” can’t be undone', 'Its meaning is unclear, and a mistake can’t be reversed.', '“Mark as completed”, with Undo.'],
-  ['Recurring care leaves the plan', 'An annual screening drops out of the plan once done.', 'Save the visit and show the next due date.'],
 ];
 
 const STATES = [
@@ -141,8 +140,8 @@ export function MotaCaseStudy() {
           <div className="mota-pair">
             <figure>
               <span className="mota-pair-label">Before</span>
-              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before, on desktop: tabs, a guidelines note, then four High Priority cards that all look alike, each with several buttons and Mark as done" />
-              <figcaption>Useful guidance, but every card has the same weight and up to six actions.</figcaption>
+              <Zoom src={roadmapBefore} label="the current roadmap" alt="MOTA’s roadmap before, on desktop: tabs, a guidelines note, then three High Priority cards that all look alike, each with several buttons and Mark as done" />
+              <figcaption>Useful guidance, but every card has the same weight and its own stack of actions.</figcaption>
             </figure>
             <figure>
               <span className="mota-pair-label mota-pair-label--after">After · my concept</span>
@@ -156,12 +155,12 @@ export function MotaCaseStudy() {
             </figure>
           </div>
 
-          <h3 className="case-h3">The five major findings</h3>
+          <h3 className="case-h3">Key major findings</h3>
           <FixList rows={FINDINGS} tag="Major" />
-          <p className="case-hint">Plus three medium and two smaller findings, such as key details hidden in small text and no explanation of why the plan is personal.</p>
+          <p className="case-hint">Plus one more major, three medium and two smaller findings, such as key details hidden in small text and no explanation of why the plan is personal.</p>
 
           <h3 className="case-h3">The concept, state by state</h3>
-          <p>Findings 3 to 5 share one cause: no clear stages. I designed one progression for every action, with sample data.</p>
+          <p>Findings 3 and 4 share one cause: no clear stages. I designed one progression for every action, with sample data.</p>
           <div className="mota-grid">
             {STATES.map(s => (
               <figure key={s.title}>
