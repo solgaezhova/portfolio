@@ -82,7 +82,7 @@ export function Articles({ vw }: { vw: number }) {
           {ARTICLES.slice(0, showAll ? ARTICLES.length : SHOWN).map((a, i) => {
             const open = openArt === i;
             return (
-              <article key={a.title} id={'article-' + i} className="article">
+              <article key={a.title} id={'article-' + i} className={open ? 'article is-open' : 'article'}>
                 <div className="article-meta">
                   <span>LINKEDIN · {String(i + 1).padStart(2, '0')}</span>
                   <span>{readTime(a.body)}</span>
@@ -97,11 +97,13 @@ export function Articles({ vw }: { vw: number }) {
                   <p className="article-preview">{a.preview}</p>
                 )}
                 <div className="article-foot">
-                  <div className="article-tags">
-                    {a.tags.map(t => <span key={t}>{t}</span>)}
-                  </div>
+                  {open && (
+                    <div className="article-tags">
+                      {a.tags.map(t => <span key={t}>{t}</span>)}
+                    </div>
+                  )}
                   <button onClick={() => toggle(i)} aria-expanded={open} className="article-toggle">
-                    {open ? 'Collapse −' : 'Read full article +'}
+                    {open ? 'Collapse −' : 'Read more +'}
                   </button>
                 </div>
               </article>
